@@ -434,7 +434,7 @@ function viewAllena(sub = 'settimana', arg) {
 function allenaSettimana() {
   const m = monday(today()), tpls = allTpls();
   return `<div class="card"><label>Modello <select data-ch="weekPreset">${Object.entries(F_WEEKS).map(([k, w]) => opt(k, w.n, S.weekPreset)).join('')}${opt('custom', 'Personalizzata', S.weekPreset)}</select></label>
-  <p class="hint">Cambia la scheda di ogni giorno qui sotto. Le giornate di calcetto della squadra puoi segnarle come «Calcetto / partita».</p></div>
+  <p class="hint">Cambia la scheda di ogni giorno qui sotto. Le partite di calcetto puoi segnarle come «Calcetto / partita».</p></div>
   <div class="card list">${GIORNI.map((g, i) => {
     const d = addDays(m, i), done = S.sessions.filter((s) => s.date === d), isT = d === today();
     return `<div class="dayrow ${isT ? 'today' : ''}"><div class="dl"><b>${g}</b><span class="muted small">${fmtShort(d)}${done.length ? ` · ✓ ${esc(done.map((s) => s.n).join(', '))}` : ''}</span></div>
