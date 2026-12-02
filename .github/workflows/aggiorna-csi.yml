@@ -1,5 +1,7 @@
 name: Aggiorna dati CSI
 
+# Legge risultati e classifica del CSI e allinea date e orari delle partite in programma.
+
 # Ogni mattina alle 8:00 ora italiana. GitHub usa l'ora UTC: le due righe coprono ora solare e legale,
 # e il passo "orario" lascia proseguire quelle che cadono tra le 8 e mezzogiorno in Italia
 # (GitHub spesso le avvia con 1-2 ore di ritardo; se gira due volte, il sito cambia solo con dati nuovi).
@@ -26,6 +28,12 @@ jobs:
       - name: leggi i dati CSI
         if: steps.orario.outputs.vai == 'si'
         run: python3 scripts/aggiorna_csi.py
+      - name: allinea il calendario
+        if: steps.orario.outputs.vai == 'si'
+        continue-on-error: true
+        env:
+          QUINTO_STAFF_PASSWORD: ${{ secrets.QUINTO_STAFF_PASSWORD }}
+        run: python3 scripts/sincronizza_calendario.py
       - name: pubblica
         if: steps.orario.outputs.vai == 'si'
         run: |
