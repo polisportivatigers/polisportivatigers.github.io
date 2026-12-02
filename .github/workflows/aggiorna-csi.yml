@@ -20,7 +20,7 @@ jobs:
         id: orario
         run: |
           ORA=$(TZ=Europe/Rome date +%H)
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$ORA" -ge 8 ] && [ "$ORA" -le 11 ]; then echo "vai=si" >> "$GITHUB_OUTPUT"; else echo "vai=no" >> "$GITHUB_OUTPUT"; fi
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || { [ "$ORA" -ge 8 ] && [ "$ORA" -le 11 ]; }; then echo "vai=si" >> "$GITHUB_OUTPUT"; else echo "vai=no" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/checkout@v4
         if: steps.orario.outputs.vai == 'si'
       - name: leggi i dati CSI
