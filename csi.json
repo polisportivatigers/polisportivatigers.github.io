@@ -1,10 +1,22 @@
 {
- "checkedAt": "2026-11-29T22:08:12.959Z",
+ "checkedAt": "2026-12-01T22:05:49.675Z",
  "source": "Portale CSI tramite automazione ChatGPT",
  "standings": [
   {
-   "name": "Daniel San Zelo",
+   "name": "U.S. i Dispettosi",
    "position": 1,
+   "points": 18,
+   "played": 7,
+   "wins": 6,
+   "draws": 0,
+   "losses": 1,
+   "gf": 37,
+   "ga": 11,
+   "notes": ""
+  },
+  {
+   "name": "Daniel San Zelo",
+   "position": 2,
    "points": 18,
    "played": 6,
    "wins": 6,
@@ -15,27 +27,15 @@
    "notes": ""
   },
   {
-   "name": "U.S. i Dispettosi",
-   "position": 2,
-   "points": 15,
-   "played": 6,
-   "wins": 5,
-   "draws": 0,
-   "losses": 1,
-   "gf": 34,
-   "ga": 10,
-   "notes": ""
-  },
-  {
    "name": "Atletico Gerre",
    "position": 3,
    "points": 13,
-   "played": 6,
+   "played": 7,
    "wins": 4,
    "draws": 1,
-   "losses": 1,
-   "gf": 18,
-   "ga": 14,
+   "losses": 2,
+   "gf": 19,
+   "ga": 17,
    "notes": ""
   },
   {
@@ -87,8 +87,20 @@
    "notes": ""
   },
   {
-   "name": "Lodifutsal 2009",
+   "name": "Atalantina",
    "position": 8,
+   "points": 8,
+   "played": 7,
+   "wins": 2,
+   "draws": 2,
+   "losses": 3,
+   "gf": 27,
+   "ga": 28,
+   "notes": ""
+  },
+  {
+   "name": "Lodifutsal 2009",
+   "position": 9,
    "points": 6,
    "played": 5,
    "wins": 2,
@@ -96,18 +108,6 @@
    "losses": 3,
    "gf": 23,
    "ga": 21,
-   "notes": ""
-  },
-  {
-   "name": "Atalantina",
-   "position": 9,
-   "points": 5,
-   "played": 6,
-   "wins": 1,
-   "draws": 2,
-   "losses": 3,
-   "gf": 18,
-   "ga": 26,
    "notes": ""
   },
   {
@@ -138,12 +138,12 @@
    "name": "Marescoglio",
    "position": 12,
    "points": 0,
-   "played": 6,
+   "played": 7,
    "wins": 0,
    "draws": 0,
-   "losses": 6,
-   "gf": 17,
-   "ga": 51,
+   "losses": 7,
+   "gf": 19,
+   "ga": 60,
    "notes": ""
   }
  ],
@@ -357,6 +357,18 @@
    2,
    "2026-11-27",
    "22:00"
+  ],
+  "2615A37": [
+   1,
+   3,
+   "2026-11-30",
+   "21:00"
+  ],
+  "2615A39": [
+   2,
+   9,
+   "2026-12-01",
+   "21:15"
   ]
  }
 }
