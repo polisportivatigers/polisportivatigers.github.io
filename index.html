@@ -887,6 +887,244 @@ html.gaming,html.gaming body{overflow:hidden}
 .tr-chorus.acid .tr-hey{background:#fff}
 .tr-ransom .l.p{background:none;box-shadow:none;clip-path:none;padding:0 .02em;margin-left:-.04em;font-family:var(--f-display)!important}
 .tr-qa3 .tr-board{transform:rotate(-2deg) scale(1.08)}
+/* ===== Trailer, tema GTA: tramonto della Florida, neon, poster dei giocatori ===== */
+.th-gta{background:#1a0b2e;--gpink:#FF4FA3;--gcyan:#3FF0E0;--gsun:#FFB347;--gnight:#1a0b2e}
+.th-gta::before,.th-gta .tr-bg,.th-gta .tr-flash{display:none}
+.gt-scene{position:absolute;inset:0;overflow:hidden;display:grid;place-items:center;text-align:center}
+.gt-sky{position:absolute;inset:0;background:linear-gradient(180deg,#2b1055 0%,#7a2a8c 30%,#ff4fa3 58%,#ffb347 78%,#ffd27f 100%)}
+.gt-sun{position:absolute;left:50%;top:56%;width:min(70vw,420px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:linear-gradient(180deg,#fff2a8,#ffb347 55%,#ff4fa3);-webkit-mask:repeating-linear-gradient(180deg,#000 0 14px,transparent 14px 20px);mask:repeating-linear-gradient(180deg,#000 0 14px,transparent 14px 20px);opacity:.9}
+.gt-palms{position:absolute;left:0;right:0;bottom:0;width:100%;height:42%}
+.gt-night{background:linear-gradient(180deg,#05030f,#1a0b2e 60%,#3b1360)}
+.gt-moon{position:absolute;right:16%;top:14%;width:70px;height:70px;border-radius:50%;box-shadow:16px -10px 0 0 #f4f1ff;filter:drop-shadow(0 0 18px rgba(244,241,255,.6))}
+.gt-neon{position:relative;z-index:2;margin:0;font-family:'Kaushan Script',cursive;font-weight:400;font-size:clamp(40px,12vw,110px);line-height:1;color:#fff;padding:0 16px}
+.gt-neon.pink{text-shadow:0 0 6px #fff,0 0 14px var(--gpink),0 0 30px var(--gpink),0 0 60px var(--gpink)}
+.gt-neon.cyan{text-shadow:0 0 6px #fff,0 0 14px var(--gcyan),0 0 30px var(--gcyan),0 0 60px var(--gcyan)}
+.gt-brush{position:relative;z-index:2;margin:0;font-family:'Permanent Marker',cursive;font-weight:400;text-transform:uppercase;font-size:clamp(64px,19vw,190px);line-height:.95;color:#fff;background:linear-gradient(180deg,#fff7d6 10%,#ffb347 55%,#ff4fa3 95%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(4px 5px 0 #1a0b2e) drop-shadow(0 0 22px rgba(255,79,163,.55));transform:rotate(-4deg);padding:0 .12em}
+.gt-brush.small{font-size:clamp(40px,12vw,120px)}
+.gt-sub{position:relative;z-index:2;font-family:'Bebas Neue',var(--f-display);font-size:clamp(22px,6vw,46px);letter-spacing:.22em;color:#fff;text-shadow:0 2px 0 #1a0b2e}
+.gt-tag{position:relative;z-index:2;font-family:'Bebas Neue',var(--f-display);font-size:clamp(18px,4.6vw,30px);letter-spacing:.14em;color:#1a0b2e;background:var(--gcyan);padding:6px 14px 3px;transform:rotate(-2deg);margin-top:10px}
+.gt-intro-txt{position:relative;z-index:2;display:grid;justify-items:center;gap:6px;margin-top:-12vh}
+.gt-radio{position:absolute;z-index:3;top:calc(70px + env(safe-area-inset-top,0px));left:50%;translate:-50% 0;display:flex;align-items:baseline;gap:10px;padding:8px 18px;border-radius:12px;background:rgba(10,5,25,.7);border:2px solid rgba(63,240,224,.5);font-family:'Bebas Neue',var(--f-display);color:var(--gcyan);letter-spacing:.12em}
+.gt-radio b{font-size:34px;font-weight:400;min-width:4ch}.gt-radio span{font-size:16px}.gt-radio i{font-style:normal;font-size:18px;color:#fff}
+.gt-radio.on b{text-shadow:0 0 12px var(--gcyan)}
+.gt-section{gap:4px}.gt-section .gt-brush{font-size:clamp(56px,16vw,170px)}
+.gt-line{position:relative;z-index:2;width:50vw;height:5px;background:linear-gradient(90deg,transparent,var(--gcyan),var(--gpink),transparent)}
+/* giocatore: il poster si allarga a ogni parola */
+.gt-person .gt-poster{position:absolute;z-index:1;inset:0;overflow:hidden}
+.gt-person .gt-poster img{position:absolute;left:50%;top:0;height:100%;width:auto;max-width:none;translate:-50% 0;transform-origin:50% 12%;transform:scale(var(--s));transition:transform .55s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 0 4px #1a0b2e,0 0 60px rgba(255,79,163,.5)}
+@media (min-aspect-ratio:2/3){.gt-person .gt-poster img{height:auto;width:100%;top:50%;translate:-50% -50%}}
+.gt-num{position:relative;z-index:2;font-family:'Bebas Neue',var(--f-display);font-size:clamp(150px,52vw,420px);line-height:.8;color:transparent;-webkit-text-stroke:3px #fff;text-shadow:0 0 30px var(--gpink),0 0 60px var(--gpink)}
+.gt-flash{position:absolute;inset:0;z-index:3;background:#fff;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){.gt-flash{animation:gtflash .45s ease-out both}}
+@keyframes gtflash{from{opacity:.85}to{opacity:0}}
+.gt-lower{position:absolute;z-index:4;left:0;right:0;bottom:calc(14vh + env(safe-area-inset-bottom,0px));display:grid;justify-items:center;gap:2px}
+.gt-lower.low{bottom:auto;top:calc(16px + env(safe-area-inset-top,0px))}
+.gt-role{font-family:'Bebas Neue',var(--f-display);font-size:clamp(16px,4.4vw,26px);letter-spacing:.3em;color:#1a0b2e;background:var(--gcyan);padding:4px 12px 1px}
+.gt-first{font-family:'Kaushan Script',cursive;font-size:clamp(34px,10vw,80px);color:#fff;text-shadow:0 0 10px var(--gpink),3px 3px 0 #1a0b2e}
+.gt-last{font-family:'Permanent Marker',cursive;text-transform:uppercase;font-size:clamp(48px,14vw,130px);line-height:1;color:#fff;text-shadow:4px 4px 0 #1a0b2e,0 0 24px var(--gpink);transform:rotate(-3deg)}
+.gt-count{position:absolute;z-index:4;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));font-family:'Bebas Neue',var(--f-display);letter-spacing:.2em;font-size:18px;color:#fff;text-shadow:0 0 8px #1a0b2e}
+/* cruscotto, colpo, notte */
+.gt-dash,.gt-heist{align-content:center;gap:2vh}
+.gt-gauge{position:relative;z-index:2;width:min(80vw,460px)}
+.gt-gauge .arc{fill:none;stroke:rgba(255,255,255,.25);stroke-width:12;stroke-linecap:round}.gt-gauge .arc.on{stroke:var(--gcyan);filter:drop-shadow(0 0 8px var(--gcyan))}
+.gt-gauge .needle{stroke:var(--gpink);stroke-width:6;stroke-linecap:round}.gt-gauge .hub{fill:#fff}
+.gt-stars{position:relative;z-index:3;display:flex;gap:8px;justify-content:center}
+.gt-stars svg{width:clamp(36px,10vw,64px);height:auto;fill:rgba(255,255,255,.15);stroke:#1a0b2e;stroke-width:1.2}
+.gt-stars svg.on{fill:#fff;filter:drop-shadow(0 0 8px #fff)}
+@media (prefers-reduced-motion:no-preference){.gt-stars svg.on{animation:gtstar .4s cubic-bezier(.2,1.6,.3,1) calc(var(--i)*.06s) both}}
+@keyframes gtstar{from{transform:scale(0) rotate(-90deg)}}
+.gt-night{align-content:center;gap:2vh}
+/* ritornello */
+.gt-chant{background:var(--gnight)}
+.gt-police{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,rgba(255,30,60,.35),transparent 40%,transparent 60%,rgba(40,90,255,.35));mix-blend-mode:screen}
+@media (prefers-reduced-motion:no-preference){.gt-police{animation:gtpolice .5s steps(1) infinite}}
+@keyframes gtpolice{50%{background:linear-gradient(90deg,rgba(40,90,255,.35),transparent 40%,transparent 60%,rgba(255,30,60,.35))}}
+.gt-panels{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;transform:skewX(-6deg) scale(1.12)}
+.gt-panel{overflow:hidden;border:3px solid #1a0b2e}
+.gt-panel img{width:100%;height:100%;object-fit:cover;object-position:50% 15%;filter:saturate(1.2) brightness(.8)}
+@media (prefers-reduced-motion:no-preference){.gt-panel{animation:gtpanel .5s cubic-bezier(.2,.8,.2,1) calc(var(--i)*.08s) both}}
+@keyframes gtpanel{from{transform:translateY(100%)}}
+.gt-cover{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(5,1fr);grid-auto-flow:dense;gap:4px;background:#1a0b2e}
+.gt-tile{overflow:hidden}.gt-tile img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;filter:brightness(.78)}
+.gt-tile:nth-child(1){grid-column:span 2;grid-row:span 2}.gt-tile:nth-child(6){grid-column:span 2}.gt-tile:nth-child(11){grid-column:span 2}.gt-tile:nth-child(14){grid-column:span 2}
+@media (prefers-reduced-motion:no-preference){.gt-tile{animation:gttile .4s cubic-bezier(.2,.8,.2,1) calc(var(--i)*.05s) both}}
+@keyframes gttile{from{opacity:0;transform:scale(1.3)}}
+.gt-chant-txt,.gt-final-txt{position:relative;z-index:3;display:grid;justify-items:center;gap:1vh;padding:3vh 0;width:100%;background:linear-gradient(180deg,transparent,rgba(26,11,46,.82) 20%,rgba(26,11,46,.82) 80%,transparent)}
+.gt-chant .gt-brush{font-size:clamp(54px,15vw,160px)}
+.gt-resp{font-family:'Bebas Neue',var(--f-display);font-size:clamp(28px,8vw,64px);letter-spacing:.12em;color:#1a0b2e;background:var(--gcyan);padding:4px 16px 0;transform:rotate(2deg)}
+.gt-final .gt-cover.big .gt-tile img{filter:brightness(.6)}
+@media (prefers-reduced-motion:no-preference){
+  .gt-in{animation:trin .5s cubic-bezier(.2,.8,.2,1) both}
+  .gt-slam{animation:gtslam .45s cubic-bezier(.2,1.4,.3,1) both}
+}
+@keyframes gtslam{from{opacity:0;transform:scale(2.2) rotate(-4deg)}to{opacity:1;transform:rotate(-4deg)}}
+.gt-person .gt-poster img.bg{left:0;top:0;width:100%;height:100%;translate:none;transform:scale(1.15);object-fit:cover;filter:blur(18px) brightness(.7)}
+.gt-person .gt-poster.full img.fg{top:50%;height:auto;width:100%;translate:-50% -50%;transform:none;box-shadow:0 0 0 3px #1a0b2e,0 20px 60px rgba(0,0,0,.6)}
+@media (min-aspect-ratio:2/3){.gt-person .gt-poster.full img.fg{width:auto;height:100%}}
+/* GTA con i giocatori ritagliati */
+.gt-palmw{position:absolute;inset:0;pointer-events:none}.gt-palmw .gt-palms{height:42%}
+.gt-sky.dusk{background:linear-gradient(180deg,#120a2e 0%,#3b1360 35%,#a3317d 62%,#ff7a59 85%,#ffb347 100%)}
+.gt-bignum{position:absolute;z-index:1;top:8vh;left:0;right:0;text-align:center;font-family:'Bebas Neue',var(--f-display);font-size:clamp(200px,70vw,560px);line-height:.8;color:transparent;-webkit-text-stroke:3px rgba(255,255,255,.55);text-shadow:0 0 40px rgba(255,79,163,.6)}
+.gt-cut{position:absolute;z-index:2;left:50%;bottom:0;height:min(74vh,92vw*1.5);max-width:110vw;translate:-50% 0;transform:translateX(calc(var(--side)*(var(--k)*4% - 2%))) scale(calc(1.02 + var(--k)*.08));transform-origin:50% 100%;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 24px rgba(255,79,163,.55)) drop-shadow(0 18px 30px rgba(0,0,0,.5))}
+@media (prefers-reduced-motion:no-preference){.gt-rise{animation:gtrise .6s cubic-bezier(.2,.9,.2,1) both}}
+@keyframes gtrise{from{opacity:0;translate:-50% 18%}}
+.gt-person .gt-lower{z-index:4;bottom:calc(5vh + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,transparent,rgba(26,11,46,.85) 35%);padding-top:6vh;left:0;right:0}
+.gt-nick{font-family:'Permanent Marker',cursive;text-transform:uppercase;font-size:clamp(70px,22vw,200px);line-height:.95;background:linear-gradient(180deg,#fff7d6 10%,#ffb347 50%,#ff4fa3 95%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(4px 5px 0 #1a0b2e) drop-shadow(0 0 22px rgba(255,79,163,.6));transform:rotate(-5deg);margin-top:-2vh;padding:0 .1em}
+.gt-person.nicked .gt-last{display:none}
+.gt-squad{position:absolute;z-index:1;left:0;right:0;bottom:0;height:64vh}
+.gt-squad img{position:absolute;bottom:-2vh;height:auto;width:40vw;left:calc(var(--i) * 6.2vw - 8vw);filter:drop-shadow(0 0 2px #fff) drop-shadow(0 10px 18px rgba(0,0,0,.5));z-index:calc(10 - (var(--i) % 4))}
+.gt-squad img:nth-child(odd){bottom:15vh;width:34vw;z-index:0}.gt-squad img:nth-child(even){z-index:1}
+.gt-squad.all{height:60vh}
+@media (prefers-reduced-motion:no-preference){.gt-squad img{animation:gtrise2 .5s cubic-bezier(.2,.9,.2,1) calc(var(--i)*.05s) both}}
+@keyframes gtrise2{from{opacity:0;transform:translateY(30%)}}
+.gt-trio{position:absolute;z-index:1;left:0;right:0;bottom:0;height:70vh;display:flex;justify-content:center;align-items:flex-end}
+.gt-trio img{height:auto;width:52vw;margin:0 -10vw;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 20px rgba(255,79,163,.5))}
+.gt-trio img:nth-child(2){width:60vw;z-index:2}
+@media (prefers-reduced-motion:no-preference){.gt-trio img{animation:gtrise2 .5s cubic-bezier(.2,.9,.2,1) calc(var(--i)*.1s) both}}
+.gt-chant .gt-chant-txt{align-self:start;margin-top:8vh}
+.gt-final{background:#1a0b2e}.gt-final .gt-final-txt{align-self:start;margin-top:10vh}
+/* ===== Trailer GTA v2: cinema (bande nere, grana, camera lenta), tipografia nostra ===== */
+.g2{position:absolute;inset:0;overflow:hidden;background:#07040d;--gp:#FF4FA3;--go:#FF9A3C;--gv:#7B5CFF;--gc:#3FF0E0}
+.g2-scene{position:absolute;inset:0;overflow:hidden}
+.g2-art{position:absolute;inset:0;overflow:hidden}
+.g2-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;transform-origin:50% 14%}
+.g2-intro{position:absolute;inset:0;transform-origin:50% 60%}
+.g2-bars{position:absolute;inset:0;pointer-events:none;z-index:20;background:linear-gradient(#000 0,#000 7.5%,transparent 7.5%,transparent 92.5%,#000 92.5%)}
+.g2-grain{position:absolute;inset:-10%;z-index:18;pointer-events:none;opacity:.13;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.g2-vig{position:absolute;inset:0;z-index:17;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(0,0,0,.55))}
+.g2-black{position:absolute;inset:0;z-index:30;background:#000;pointer-events:none}
+.g2-flash{position:absolute;inset:0;z-index:6;background:#fff;pointer-events:none}
+.g2-center{position:absolute;inset:0;z-index:8;display:grid;place-items:center;align-content:center;gap:1.6vh;text-align:center;padding:0 18px}
+.g2-center.top{align-content:start;padding-top:16vh}
+/* logo */
+.g2-logo{display:grid;justify-items:center;line-height:.82;transform:scale(calc(1.4 - .4 * var(--k)));opacity:var(--k)}
+.g2-logo .w{font-family:'Bebas Neue',var(--f-display);font-size:clamp(70px,24vw,240px);letter-spacing:.06em;color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.5)}
+.g2-logo .n{font-family:'Bebas Neue',var(--f-display);font-size:clamp(150px,52vw,520px);line-height:.78;background:linear-gradient(160deg,#FFD36E 5%,var(--go) 30%,var(--gp) 60%,var(--gv) 95%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 6px 24px rgba(255,79,163,.45))}
+.g2-sweep{width:min(70vw,520px);height:3px;background:linear-gradient(90deg,transparent,#fff,transparent);transform:scaleX(var(--p));opacity:calc(1 - var(--p) * .4)}
+.g2-cap{font:700 clamp(13px,3.6vw,20px)/1.2 var(--f-data);letter-spacing:.22em;text-transform:uppercase;color:#fff;opacity:.92}
+.g2-date{font-family:'Kaushan Script',cursive;font-size:clamp(24px,7vw,48px);color:var(--go);text-shadow:0 0 18px rgba(255,154,60,.5)}
+/* autoradio e sottotitoli */
+.g2-radio{position:absolute;z-index:9;top:calc(10% + 8px);left:50%;translate:-50% 0;display:flex;align-items:baseline;gap:10px;padding:8px 16px;border-radius:8px;background:rgba(8,4,16,.72);border:1px solid rgba(63,240,224,.45);font-family:'Bebas Neue',var(--f-display);color:var(--gc);letter-spacing:.1em}
+.g2-radio b{font-size:30px;font-weight:400;min-width:4ch;text-shadow:0 0 10px var(--gc)}.g2-radio span{font-size:14px}.g2-radio i{font-style:normal;color:#fff;font-size:16px}
+.g2-subt{position:absolute;z-index:9;left:0;right:0;bottom:14%;text-align:center;padding:0 22px;font:600 clamp(20px,5.6vw,34px)/1.25 var(--f-body);color:#fff;text-shadow:0 2px 8px #000,0 0 2px #000}
+@media (prefers-reduced-motion:no-preference){.g2-subt{animation:trin .35s ease-out both}}
+/* capitoli */
+.g2-kick{font:700 clamp(13px,3.6vw,18px) var(--f-data);letter-spacing:.35em;text-transform:uppercase;color:var(--gp)}
+.g2-title{margin:0;font-family:'Bebas Neue',var(--f-display);font-weight:400;font-size:clamp(64px,20vw,190px);line-height:.85;color:#fff;letter-spacing:.02em}
+/* giocatori */
+.g2-num{position:absolute;z-index:5;inset:0;display:grid;place-items:center;font-family:'Bebas Neue',var(--f-display);font-size:clamp(200px,68vw,600px);color:transparent;-webkit-text-stroke:3px rgba(255,255,255,.85);text-shadow:0 0 50px rgba(255,79,163,.6);pointer-events:none}
+.g2-card{position:absolute;z-index:9;left:max(18px,env(safe-area-inset-left,0px));right:18px;bottom:calc(7.5% + 3vh);display:grid;justify-items:start;gap:0;text-align:left}
+.g2-card::before{content:"";position:absolute;inset:-12vh -18px -8vh -18px;z-index:-1;background:linear-gradient(180deg,transparent,rgba(7,4,13,.85) 55%)}
+.g2-tag{font:700 clamp(12px,3.4vw,17px) var(--f-data);letter-spacing:.26em;text-transform:uppercase;color:#07040d;background:var(--gc);padding:4px 10px 3px;margin-bottom:8px}
+.g2-first{font-family:'Bebas Neue',var(--f-display);font-size:clamp(34px,10vw,90px);line-height:.9;color:#fff;letter-spacing:.04em}
+.g2-last{font-family:'Bebas Neue',var(--f-display);font-size:clamp(58px,17vw,160px);line-height:.85;color:#fff;letter-spacing:.02em}
+.g2-nick{position:absolute;right:-4px;bottom:1.55em;font-family:'Kaushan Script',cursive;font-size:clamp(70px,24vw,200px);line-height:1;transform-origin:100% 100%;background:linear-gradient(170deg,#FFE08A 10%,var(--go) 45%,var(--gp) 85%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(3px 4px 0 #07040d) drop-shadow(0 0 18px rgba(255,79,163,.55));padding:0 .15em}
+.g2-count{position:absolute;z-index:21;left:18px;bottom:calc(2.2% + 2px);font:700 13px var(--f-data);letter-spacing:.25em;color:rgba(255,255,255,.75)}
+.g2-hud{position:absolute;z-index:21;right:18px;top:calc(2% + 2px)}
+.g2-wanted{display:flex;gap:5px}
+.g2-wanted svg,.g2-bigstars svg{width:20px;fill:rgba(255,255,255,.18);stroke:#000;stroke-width:1.2}
+.g2-wanted svg.on,.g2-bigstars svg.on{fill:#fff;filter:drop-shadow(0 0 6px #fff)}
+.g2-who{position:absolute;z-index:21;left:18px;bottom:calc(2.2% + 2px);font:700 13px var(--f-data);letter-spacing:.25em;text-transform:uppercase;color:rgba(255,255,255,.8)}
+/* strada al neon */
+.g2-road{position:absolute;inset:0;background:#0b0520}
+.g2-rsky{position:absolute;left:0;right:0;top:0;height:55%;background:linear-gradient(180deg,#1b0b3a,#6d1f7a 55%,#ff4fa3 85%,#ff9a3c)}
+.g2-road.night .g2-rsky{background:linear-gradient(180deg,#02010a,#120a30 60%,#3b1360)}
+.g2-rsun{position:absolute;left:50%;bottom:-18%;width:min(64vw,400px);aspect-ratio:1;translate:-50% 0;border-radius:50%;background:linear-gradient(180deg,#fff0a0,#ff9a3c 50%,#ff4fa3);-webkit-mask:repeating-linear-gradient(180deg,#000 0 12px,transparent 12px 18px);mask:repeating-linear-gradient(180deg,#000 0 12px,transparent 12px 18px)}
+.g2-road.night .g2-rsun{background:#f4f1ff;opacity:.85;width:min(30vw,180px);bottom:30%}
+.g2-sky2{position:absolute;left:0;right:0;top:42%;height:13%;width:100%;fill:#0b0520}
+.g2-grid{position:absolute;left:0;right:0;bottom:0;top:55%;width:100%;height:45%}
+.g2-grid line{stroke:var(--gp);stroke-width:1.6;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 2px var(--gp))}
+.g2-road.night .g2-grid line{stroke:var(--gc)}
+.g2-q{margin:0;font-family:'Kaushan Script',cursive;font-weight:400;font-size:clamp(40px,12vw,100px);line-height:1.05;color:#fff;text-shadow:0 0 8px #fff,0 0 22px var(--gp),0 0 44px var(--gp)}
+.g2-a{margin:0;filter:drop-shadow(0 4px 0 #07040d) drop-shadow(0 0 30px rgba(0,0,0,.8));font-family:'Bebas Neue',var(--f-display);font-weight:400;font-size:clamp(90px,30vw,280px);line-height:.85;background:linear-gradient(170deg,#FFE08A,var(--go) 45%,var(--gp));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 4px 0 #07040d)}
+.g2-bigstars{display:flex;gap:10px}.g2-bigstars svg{width:clamp(40px,11vw,70px)}
+/* ritornello */
+.g2-police{position:absolute;inset:0;z-index:4;pointer-events:none;mix-blend-mode:screen}
+.g2-police.r{background:linear-gradient(90deg,rgba(255,30,60,.9),transparent 55%)}
+.g2-police.b{background:linear-gradient(270deg,rgba(40,90,255,.9),transparent 55%)}
+.g2-chant{position:absolute;inset:0;z-index:9;background:radial-gradient(ellipse 80% 38% at 50% 50%,rgba(7,4,13,.78),transparent 75%);display:grid;place-items:center;align-content:center;gap:1vh;text-align:center;padding:0 14px}
+.g2-big{margin:0;font-family:'Bebas Neue',var(--f-display);font-weight:400;font-size:clamp(76px,23vw,220px);line-height:.85;color:#fff;letter-spacing:.02em;text-shadow:0 6px 30px rgba(0,0,0,.6)}
+.g2-script{margin:0;font-family:'Kaushan Script',cursive;font-weight:400;font-size:clamp(60px,18vw,170px);line-height:1;transform:rotate(-6deg);background:linear-gradient(170deg,#FFE08A 10%,var(--go) 45%,var(--gp) 85%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(3px 4px 0 #07040d) drop-shadow(0 0 20px rgba(255,79,163,.6));padding:0 .15em}
+.g2-resp{font:700 clamp(18px,5vw,30px) var(--f-data);letter-spacing:.24em;text-transform:uppercase;color:#07040d;background:var(--gc);padding:6px 14px 4px;margin-top:1vh}
+@media (prefers-reduced-motion:no-preference){.g2-big{animation:gtslam2 .35s cubic-bezier(.2,1.4,.3,1) both}.g2-script{animation:gtslam .4s cubic-bezier(.2,1.4,.3,1) both}}
+@keyframes gtslam2{from{opacity:0;transform:scale(1.9)}}
+/* titolo finale */
+.g2-strip{position:absolute;top:0;bottom:0;left:0;display:flex;height:100%;width:max-content}
+.g2-strip img{height:100%;width:auto;filter:saturate(1.2)}
+.g2-darken{position:absolute;inset:0;background:rgba(7,4,13,.62)}
+.g2-intro.dim::after{content:"";position:absolute;inset:0;background:rgba(7,4,13,.62)}
+/* ===== Trailer GTA v3: diretta social (presentazioni) + copertina del gioco (drop e finale) ===== */
+.g3{position:absolute;inset:0;overflow:hidden;background:#0b0b0f;font-family:'Inter',var(--f-body);--pk:#FF2D6F;--yl:#FFD23F;--ink:#0b0b0f}
+.g3-scene{position:absolute;inset:0;overflow:hidden}
+.g3-bg{position:absolute;inset:0;overflow:hidden}
+.g3-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 8%;transform-origin:50% 25%}
+.g3-bg.blur img{filter:blur(14px) brightness(.55) saturate(1.3);transform:scale(1.15)}
+.g3-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),transparent 18%,transparent 52%,rgba(0,0,0,.82))}
+.g3-top{position:absolute;z-index:6;top:calc(26px + env(safe-area-inset-top,0px));left:14px;right:64px;display:flex;align-items:center;gap:8px;color:#fff;font:600 14px 'Inter',sans-serif}
+.g3-live{background:var(--pk);font-weight:800;padding:3px 8px;border-radius:4px;letter-spacing:.04em}
+.g3-eye{display:inline-flex;align-items:center;gap:4px;background:rgba(0,0,0,.45);padding:3px 8px;border-radius:4px}.g3-eye svg{width:15px;fill:#fff}
+.g3-handle{margin-left:auto;display:inline-flex;align-items:center;gap:6px}.g3-handle img{width:22px;height:22px;border-radius:50%;background:#fff}
+.g3-prog{position:absolute;z-index:6;top:calc(12px + env(safe-area-inset-top,0px));left:12px;right:12px;display:flex;gap:4px}
+.g3-prog i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden}.g3-prog b{display:block;height:100%;background:#fff}
+.g3-mid{position:absolute;z-index:5;left:0;right:0;top:44%;display:grid;justify-items:center;gap:6px;text-align:center;padding:0 16px}
+.g3-pre{font:400 clamp(26px,8vw,52px) 'Permanent Marker',cursive;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.7);transform:rotate(-4deg)}
+.g3-surname{font:800 clamp(22px,6.4vw,40px)/1.1 'Inter',sans-serif;color:#fff;background:rgba(0,0,0,.72);padding:6px 14px;border-radius:6px}
+.g3-nickband{font:400 clamp(84px,27vw,230px)/1 'Anton',sans-serif;color:#fff;background:var(--pk);padding:2px 22px 6px;letter-spacing:.01em;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.g3-side{position:absolute;z-index:6;right:10px;bottom:170px;display:grid;gap:16px;color:#fff;text-align:center;font:700 12.5px 'Inter',sans-serif;text-shadow:0 1px 4px #000}
+.g3-side i{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:rgba(0,0,0,.35);margin:0 auto 4px}.g3-side svg{width:24px;fill:#fff}
+.g3-side div:first-child svg{fill:var(--pk)}
+.g3-comments{position:absolute;z-index:6;left:12px;right:80px;bottom:120px;display:grid;gap:6px;justify-items:start}
+.g3-cmt{font:500 14px/1.3 'Inter',sans-serif;color:#fff;background:rgba(0,0,0,.42);padding:6px 10px;border-radius:14px;max-width:100%}.g3-cmt b{font-weight:800}
+.g3-user{position:absolute;z-index:6;left:14px;right:80px;bottom:calc(46px + env(safe-area-inset-bottom,0px));display:grid;gap:4px;color:#fff;text-shadow:0 1px 4px #000}
+.g3-user b{font:800 17px 'Inter',sans-serif}.g3-user span{font:400 14px/1.35 'Inter',sans-serif}
+.g3-hearts{position:absolute;inset:0;z-index:7;pointer-events:none}
+.g3-hearts i{position:absolute;width:38px}.g3-hearts svg{width:100%;fill:var(--pk);filter:drop-shadow(0 2px 4px rgba(0,0,0,.4))}
+/* intro */
+.g3-wall{position:absolute;inset:-60px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.g3-wall img{width:100%;height:100%;object-fit:cover;object-position:50% 10%}
+.g3-dim{position:absolute;inset:0;background:rgba(10,8,16,.66);backdrop-filter:blur(3px)}
+.g3-host{position:absolute;z-index:5;left:0;right:0;top:22%;display:grid;justify-items:center;gap:4px;color:#fff}
+.g3-ring{width:118px;height:118px;border-radius:50%;padding:5px;background:conic-gradient(var(--pk),var(--yl),var(--pk));display:grid;place-items:center}
+.g3-ring img{width:100%;height:100%;border-radius:50%;background:#fff;border:4px solid #0b0b0f}
+.g3-ring.sm{width:40px;height:40px;padding:2px}.g3-ring.sm img{border-width:2px}
+.g3-host b{font:800 24px 'Inter',sans-serif;margin-top:8px}.g3-host span{font:600 14px 'Inter',sans-serif;color:var(--pk);text-transform:uppercase;letter-spacing:.12em}
+.g3-cc{position:absolute;z-index:5;left:16px;right:16px;bottom:24%;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.g3-cc span{font:800 clamp(24px,7vw,40px)/1.1 'Inter',sans-serif;color:#fff;background:#000;padding:4px 10px}
+.g3-cc span:last-child{background:var(--yl);color:#000}
+.g3-band{position:absolute;z-index:5;left:0;right:0;bottom:20%;display:grid;justify-items:center;gap:0}
+.g3-band em{font:400 clamp(28px,8vw,50px) 'Permanent Marker',cursive;font-style:normal;color:#fff;transform:rotate(-4deg)}
+.g3-band b{font:400 clamp(90px,30vw,260px)/1 'Anton',sans-serif;color:#fff;background:var(--pk);padding:0 24px 6px;font-weight:400}
+.g3-notif{position:absolute;z-index:8;top:calc(66px + env(safe-area-inset-top,0px));left:12px;right:12px;display:flex;align-items:center;gap:10px;background:rgba(245,245,250,.94);color:#111;border-radius:18px;padding:12px 14px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.g3-notif img{width:38px;height:38px;border-radius:9px;background:#fff}.g3-notif div{display:grid;flex:1}.g3-notif b{font:800 15px 'Inter',sans-serif}.g3-notif span{font:500 14px 'Inter',sans-serif}.g3-notif i{font:500 12px 'Inter',sans-serif;font-style:normal;color:#666;align-self:start}
+/* reparto */
+.g3-swipe{position:absolute;inset:0;z-index:4;display:grid;place-items:center;align-content:center;gap:12px;text-align:center}
+.g3-hash{margin:0;font:400 clamp(58px,17vw,170px)/1 'Anton',sans-serif;color:#fff;background:var(--pk);padding:4px 18px 8px;transform:rotate(-3deg)}
+.g3-small{font:700 14px 'Inter',sans-serif;color:#fff;letter-spacing:.14em;text-transform:uppercase}
+/* chat */
+.g3-chat{background:linear-gradient(180deg,#1d1030,#3a1450 55%,#ff6b8b);display:grid;grid-template-rows:auto 1fr auto}
+.g3-chathead{display:flex;align-items:center;gap:10px;padding:calc(18px + env(safe-area-inset-top,0px)) 16px 12px;background:rgba(10,8,16,.7);color:#fff}
+.g3-chathead div{display:grid}.g3-chathead b{font:800 17px 'Inter',sans-serif}.g3-chathead span{font:500 13px 'Inter',sans-serif;color:#9fe8c4}
+.g3-msgs{display:flex;flex-direction:column;justify-content:flex-end;gap:12px;padding:16px}
+.g3-msg{max-width:80%;font:600 clamp(24px,7vw,40px)/1.2 'Inter',sans-serif;padding:12px 18px;border-radius:22px;animation:trin .3s ease-out both}
+.g3-msg.them{align-self:flex-start;background:#fff;color:#111;border-bottom-left-radius:6px}.g3-msg.them b{display:block;font:800 13px 'Inter',sans-serif;color:var(--pk);margin-bottom:2px}
+.g3-msg.me{align-self:flex-end;background:#2f7cff;color:#fff;border-bottom-right-radius:6px;font-weight:800;text-transform:uppercase}
+.g3-msg.typing{display:flex;gap:6px;padding:18px 22px}.g3-msg.typing i{width:10px;height:10px;border-radius:50%;background:#fff;animation:gttype 1s infinite}.g3-msg.typing i:nth-child(2){animation-delay:.15s}.g3-msg.typing i:nth-child(3){animation-delay:.3s}
+@keyframes gttype{50%{opacity:.3}}
+.g3-input{margin:0 12px calc(40px + env(safe-area-inset-bottom,0px));padding:14px 18px;border-radius:24px;background:rgba(255,255,255,.9);color:#777;font:500 15px 'Inter',sans-serif}
+/* copertina */
+.g3-drop{background:#0b0b0f}
+.g3-cover{position:absolute;inset:0}
+.g3-panel{position:absolute;border:7px solid #0b0b0f;overflow:hidden;background:#222;box-shadow:0 6px 16px rgba(0,0,0,.5)}
+.g3-panel img{width:100%;height:100%;object-fit:cover;object-position:50% 10%}
+.g3-title{position:absolute;z-index:5;left:0;right:0;bottom:9%;display:grid;justify-items:center;gap:8px;text-align:center;padding:0 10px}
+.g3-title b{font:400 clamp(64px,19vw,190px)/.95 'Anton',sans-serif;color:#fff;-webkit-text-stroke:5px #0b0b0f;paint-order:stroke;text-shadow:6px 6px 0 #0b0b0f;text-transform:uppercase;font-weight:400}
+.g3-title.end{bottom:auto;top:50%;transform:translateY(-50%)}
+.g3-title.end b{font-size:clamp(110px,34vw,300px)}
+.g3-strip{font:700 clamp(20px,6vw,40px)/1 'Oswald',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#0b0b0f;background:var(--yl);padding:8px 16px 7px;box-shadow:4px 4px 0 #0b0b0f}
+.g3-strip.alt{background:#fff}
+@media (prefers-reduced-motion:no-preference){.g3-title b,.g3-strip{animation:gtslam2 .3s cubic-bezier(.2,1.4,.3,1) both}}
+.g3-zoom{position:absolute;inset:-4%;transform-origin:50% 50%}
+.g3-comments{bottom:118px}.g3-cmt{max-width:min(100%,330px)}
 </style>
 <div id="app"></div>
 <script src="https://unpkg.com/htm@3.1.1/preact/standalone.umd.js"></script>
@@ -2985,6 +3223,7 @@ async function loadTrailerIndex() {
 function hasTrailer(id) { return !!(TRAILER_INDEX && TRAILER_INDEX[id]); }
 /* tema "punk" (pop punk): carattere a pennarello e scritte con lettere ritagliate come un collage */
 function trailerFont(theme) {
+  if (theme === 'gta' && !document.getElementById('tr-font-gta')) { const g = document.createElement('link'); g.id = 'tr-font-gta'; g.rel = 'stylesheet'; g.href = 'https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&family=Oswald:wght@500;700&family=Kaushan+Script&family=Permanent+Marker&family=Bebas+Neue&display=swap'; document.head.appendChild(g); g.onload = () => { if (document.fonts) ['Anton', 'Inter', 'Oswald', 'Permanent Marker'].forEach((f) => document.fonts.load('40px "' + f + '"', 'TIGERS').catch(() => {})); }; return; }
   if (theme !== 'punk' || document.getElementById('tr-font-punk')) return;
   const l = document.createElement('link'); l.id = 'tr-font-punk'; l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Bungee&family=Permanent+Marker&family=Rubik+Mono+One&family=Special+Elite&display=swap'; document.head.appendChild(l);
   // caricati subito, così le scritte non cambiano misura mentre il video scorre
@@ -3030,12 +3269,13 @@ function Trailer({ id, onClose }) {
   const [d, setD] = useState(null), [err, setErr] = useState(''), [started, setStarted] = useState(false);
   const [scene, setScene] = useState({ kind: 'intro' }), [stage, setStage] = useState(0);
   const audio = useRef(), root = useRef(), raf = useRef();
-  useEffect(() => { fetch(TRAILER_INDEX[id], { cache: 'no-cache' }).then((r) => r.json()).then((x) => { trailerFont(x.theme); (x.people || []).forEach((p) => { if (p.img) { const im = new Image(); im.src = p.img; } }); setD(x); }).catch(() => setErr('Trailer non disponibile: controlla la connessione.')); }, [id]);
+  useEffect(() => { fetch(TRAILER_INDEX[id], { cache: 'no-cache' }).then((r) => r.json()).then((x) => { trailerFont(x.theme); (x.people || []).forEach((p) => { [p.img, p.art, p.poster && !p.art && p.poster.replace('/gta/', '/gta/cut/')].forEach((u) => { if (u) { const im = new Image(); im.src = u; } }); }); setD(x); }).catch(() => setErr('Trailer non disponibile: controlla la connessione.')); }, [id]);
   useEffect(() => { const k = (e) => { if (e.key === 'Escape') close(); }; addEventListener('keydown', k); document.body.style.overflow = 'hidden'; return () => { removeEventListener('keydown', k); document.body.style.overflow = ''; cancelAnimationFrame(raf.current); }; }, []);
   const close = () => { try { audio.current && audio.current.pause(); } catch (e) {} cancelAnimationFrame(raf.current); onClose(); };
   const loop = () => {
     const a = audio.current; if (!a || !d) return;
     const t = window.__trailerT != null ? window.__trailerT : a.currentTime;
+    if (d.theme === 'gta') { setStage(Math.floor(t * 30)); const el0 = root.current; if (el0) el0.style.setProperty('--prog', Math.min(1, t / d.end).toFixed(4)); raf.current = requestAnimationFrame(loop); return; }
     const sc = trailerScene(d, t);
     // sotto-fasi della scena: numero → nome → cognome → nick
     let st = 0;
@@ -3061,8 +3301,8 @@ function Trailer({ id, onClose }) {
   };
   const start = () => { const a = audio.current; if (!a) return; a.currentTime = 0; a.play().then(() => { setStarted(true); cancelAnimationFrame(raf.current); raf.current = requestAnimationFrame(loop); }).catch(() => setErr('Il browser ha bloccato l’audio: tocca di nuovo Play.')); };
   useEffect(() => { if (d && window.__trailerT != null) { setStarted(true); raf.current = requestAnimationFrame(loop); } }, [d]);
-  const I = d && d.intro, punk = d && d.theme === 'punk';
-  return html`<div class=${'trailer' + (punk ? ' th-punk' : '')} ref=${root} role="dialog" aria-label="Trailer della partita">
+  const I = d && d.intro, punk = d && d.theme === 'punk', gta = d && d.theme === 'gta';
+  return html`<div class=${'trailer' + (punk ? ' th-punk' : '') + (gta ? ' th-gta' : '')} ref=${root} role="dialog" aria-label="Trailer della partita">
     <div class="tr-bg"><${Stripes} seed=${5} count=${20} alpha=${.06}/></div>
     ${punk && html`<div class="tr-zine" aria-hidden="true"><i class="tape a"></i><i class="tape b"></i><i class="tape c"></i><svg class="scrib" viewBox="0 0 400 300" preserveAspectRatio="none"><path d="M10 40 C80 10 120 70 190 30 S320 60 390 20"/><path d="M20 270 C90 240 160 290 230 255 S340 280 385 250"/><path d="M330 120 l40 -25 M335 135 l45 -10 M340 150 l40 5"/></svg></div>`}
     <div class="tr-flash"></div>
@@ -3074,7 +3314,8 @@ function Trailer({ id, onClose }) {
         <span class="tr-kicker">${d ? d.round + ' · ' + (d.home ? 'Tigers – ' + d.opponent : d.opponent + ' – Tigers') : 'Carico il trailer…'}</span>
         <h2 class="tr-h">Trailer<br/><em>della partita</em></h2>
         <button class="btn fire tr-play" disabled=${!d} onClick=${start}><${Icon} n="play"/>Play · alza il volume</button></div>`}
-    ${started && d && html`<div class="tr-stage">
+    ${started && d && gta && html`<div class="tr-stage">${d.v === 3 ? html`<${Gta3} d=${d} t=${stage / 30}/>` : d.v === 2 ? html`<${Gta2} d=${d} t=${stage / 30}/>` : html`<${GtaShow} d=${d} t=${stage / 30}/>`}</div><div class="tr-bar"><i></i></div>`}
+    ${started && d && !gta && html`<div class="tr-stage">
       ${scene.kind === 'intro' && html`<div class="tr-center" key="intro">
         ${stage >= 0 && stage < 4 && html`<span class="tr-kicker tr-in" key="k">Signore e signori</span>`}
         ${stage >= 1 && stage < 4 && html`<span class="tr-sub tr-in" key="g">${d.round}</span>`}
@@ -3314,6 +3555,324 @@ function PunkShow({ d, t }) {
     <div class="tr-disc tr-spin big"><img src="tigers-stemma.png" alt=""/></div>
     <h2 class="tr-h tr-slam">Fino all’ultimo<br/><em>secondo.</em></h2>
     <span class="tr-kicker tr-in">Tigers vs ${d.opponent} · ${d.when}</span></div>`;
+}
+
+/* ===== tema GTA: tramonto della Florida, poster dei giocatori, stelle del ricercato ===== */
+const PALMS = html`<svg class="gt-palms" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="#1a0b2e">
+  <path d="M40 300 C44 230 50 170 62 120 L66 121 C56 170 52 230 50 300Z"/><path d="M62 120 C40 100 10 104 -6 118 C18 104 44 108 62 122Z"/><path d="M62 120 C72 92 100 82 124 88 C98 90 78 102 64 123Z"/><path d="M62 120 C50 88 26 76 4 80 C28 84 48 98 60 122Z"/><path d="M62 120 C86 108 112 114 126 130 C104 118 84 116 64 124Z"/>
+  <path d="M345 300 C342 240 336 190 322 150 L326 148 C340 190 348 240 355 300Z"/><path d="M322 150 C300 128 270 130 252 146 C276 132 300 136 320 152Z"/><path d="M322 150 C336 124 366 116 392 124 C364 124 344 136 324 153Z"/><path d="M322 150 C314 120 292 106 268 108 C294 116 310 130 320 152Z"/>
+  <rect x="0" y="270" width="400" height="30"/><path d="M0 270 L20 250 L30 270 L60 240 L70 270 L110 255 L120 270 L170 232 L180 270 L230 248 L240 270 L300 236 L310 270 L360 252 L370 270 L400 244 L400 270Z"/></g></svg>`;
+function Stars({ n = 5, on = 5 }) { return html`<div class="gt-stars">${Array.from({ length: n }, (_, i) => html`<svg viewBox="0 0 24 24" class=${i < on ? 'on' : ''} style=${`--i:${i}`}><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.8-6.3 3.8 1.7-7L2 9.2l7.1-.6z"/></svg>`)}</div>`; }
+function GtaShow({ d, t }) {
+  const P = d.people, G = d.gta, squad = P.slice(0, 12);
+  const sky = html`<div class="gt-sky"><div class="gt-sun"></div></div>${PALMS}`;
+  // intro: la radio di notte
+  if (t < d.sections[0].t - 0.01) {
+    const I = d.intro, at = (k) => t >= I[k] - 0.01;
+    return html`<div class="gt-scene gt-intro">${sky}
+      <div class="gt-radio ${at('radio') ? 'on' : ''}"><span>FM</span><b>${at('radio') ? '105.7' : '··· ·'}</b><i>Radio Tigers</i></div>
+      <div class="gt-intro-txt">
+        ${t < I.giornata - 0.01 && at('buonasera') && html`<h2 class="gt-neon pink gt-in" key="b">Buonasera, Sordio</h2>`}
+        ${at('giornata') && t < I.polisportiva - 0.01 && html`<span class="gt-sub gt-in" key="g">${d.round}</span>`}
+        ${at('opponent') && t < I.polisportiva - 0.01 && html`<h3 class="gt-brush small gt-in" key="o">${d.opponent}</h3>`}
+        ${at('contro') && t < I.polisportiva - 0.01 && html`<span class="gt-sub gt-in" key="c">contro</span>`}
+        ${at('polisportiva') && html`<span class="gt-sub gt-in" key="p">la Polisportiva</span>`}
+        ${at('tigers') && html`<h1 class="gt-brush gt-slam" key="t">Tigers</h1>`}
+        ${t >= I.tigers + 2.2 && html`<span class="gt-tag gt-in" key="w">${d.opponent} – Tigers · ${d.when}</span>`}
+      </div></div>`;
+  }
+  // presentazioni: titolo di reparto o giocatore
+  let pi = -1; P.forEach((p, i) => { if (t >= p.tNum - 0.01) pi = i; });
+  let si = -1; d.sections.forEach((s, i) => { if (t >= s.t - 0.01) si = i; });
+  if (t < G.qa[0].tq - 0.01) {
+    if (si >= 0 && (pi < 0 || d.sections[si].t > P[pi].tNum)) return html`<div class="gt-scene gt-section" key=${'s' + si}>${sky}<span class="gt-sub gt-in">${d.round}</span><h2 class="gt-brush gt-slam">${d.sections[si].label}</h2><div class="gt-line"></div></div>`;
+    const p = P[pi], st = t >= (p.tNick ?? 1e9) ? 3 : t >= p.tLast ? 2 : t >= p.tName ? 1 : 0, coach = isNaN(+p.num);
+    const k = clamp01((t - p.tName) / Math.max(0.5, (p.tNick + 1.2) - p.tName)), side = pi % 2 ? -1 : 1;
+    const cut = p.poster.replace('/gta/', '/gta/cut/');
+    return html`<div class=${'gt-scene gt-person' + (st === 3 ? ' nicked' : '')} key=${'p' + pi}>${html`<div class="gt-sky" style=${`transform:translateX(${side * (k * 6 - 3)}%) scale(1.12)`}><div class="gt-sun"></div></div>`}<div class="gt-palmw" style=${`transform:translateX(${side * (3 - k * 9)}%) scale(1.1)`}>${PALMS}</div>
+      <div class="gt-bignum" style=${`transform:translateX(${side * (k * 10 - 5)}%)`}>${coach ? p.num : p.num}</div>
+      ${st >= 1 && html`<img class="gt-cut gt-rise" src=${cut} alt="" style=${`--k:${k};--side:${side}`} key="c"/>`}
+      ${st === 3 && html`<div class="gt-flash" key="fl"></div>`}
+      <div class="gt-lower">
+        <span class="gt-role">${p.role}</span>
+        ${st >= 1 && html`<span class="gt-first gt-in" key="f">${p.first}</span>`}
+        ${st >= 2 && html`<span class="gt-last gt-slam" key="l">${p.last}</span>`}
+        ${st === 3 && p.nick && html`<span class="gt-nick gt-slam" key="n">${p.nick}</span>`}
+      </div>
+      <div class="gt-count">${pi < 12 ? (pi + 1) + ' / 12' : 'Staff'}</div></div>`;
+  }
+  // botta e risposta: motori, colpo, notte
+  if (t < G.ch[0].t - 0.01) {
+    const qi = G.qa.filter((q) => t >= q.tq - 0.01).length - 1, q = G.qa[qi], ans = q.ta && t >= q.ta - 0.01;
+    if (qi === 0) { const k = clamp01((t - q.tq) / 1.6); return html`<div class="gt-scene gt-dash" key="qa0">${sky}
+      <svg class="gt-gauge" viewBox="0 0 200 120"><path d="M20 110 A80 80 0 0 1 180 110" class="arc"/><path d="M20 110 A80 80 0 0 1 180 110" class="arc on" style=${`stroke-dasharray:${251 * k} 400`}/><line x1="100" y1="110" x2="100" y2="40" class="needle" transform=${`rotate(${-90 + 180 * k} 100 110)`}/><circle cx="100" cy="110" r="7" class="hub"/></svg>
+      <h2 class="gt-neon cyan gt-in">${q.q}</h2>${ans && html`<h1 class="gt-brush gt-slam">${q.a}</h1>`}</div>`; }
+    if (qi === 1) return html`<div class="gt-scene gt-heist" key="qa1">${sky}<${Stars} on=${ans ? 5 : Math.min(5, Math.floor((t - q.tq) * 6))}/><h2 class="gt-neon pink gt-in">${q.q}</h2>${ans && html`<h1 class="gt-brush gt-slam">${q.a}</h1>`}</div>`;
+    return html`<div class="gt-scene gt-night" key="qa2"><div class="gt-moon"></div>${PALMS}<h2 class="gt-neon cyan gt-in">${q.q}</h2></div>`;
+  }
+  // ritornello: "Siamo i Tigers" + "colpo grosso!" + risposte, ogni volta con i poster diversi
+  const ci = G.ch.filter((c) => t >= c.t - 0.01).length - 1;
+  if (t < G.outro - 0.01) {
+    const c = G.ch[ci], colpo = t >= c.colpo - 0.01, resp = c.resp && t >= c.resp.t - 0.01;
+    const pair = [squad[(ci * 3) % 12], squad[(ci * 3 + 1) % 12], squad[(ci * 3 + 2) % 12]];
+    const cover = ci === 0 || ci === 4;
+    return html`<div class=${'gt-scene gt-chant' + (ci % 2 ? ' alt' : '')} key=${'c' + ci}>
+      <div class="gt-sky dusk"><div class="gt-sun"></div></div>${PALMS}
+      ${cover ? html`<div class="gt-squad">${squad.map((p, i) => html`<img src=${p.poster.replace('/gta/', '/gta/cut/')} alt="" style=${`--i:${i}`}/>`)}</div>`
+        : html`<div class="gt-trio">${pair.map((p, i) => html`<img src=${p.poster.replace('/gta/', '/gta/cut/')} alt="" style=${`--i:${i}`}/>`)}</div>`}
+      <div class="gt-police"></div>
+      <div class="gt-chant-txt"><${Stars} on=${5}/>
+        <h1 class="gt-brush gt-slam">Siamo i Tigers</h1>
+        ${colpo && html`<h2 class="gt-neon pink gt-slam" key="cg">colpo grosso!</h2>`}
+        ${resp && html`<span class="gt-resp gt-in" key="r">${c.resp.text}</span>`}
+      </div></div>`;
+  }
+  // finale: copertina con tutta la squadra
+  return html`<div class="gt-scene gt-final">
+    <div class="gt-sky"><div class="gt-sun"></div></div>${PALMS}
+    <div class="gt-squad all">${P.map((p, i) => html`<img src=${p.poster.replace('/gta/', '/gta/cut/')} alt="" style=${`--i:${i}`}/>`)}</div>
+    <div class="gt-final-txt"><${Stars} on=${5}/><h1 class="gt-brush gt-slam">Tigers</h1><span class="gt-tag gt-in">${d.round} · ${d.opponent} – Tigers · ${d.when}</span></div></div>`;
+}
+
+/* ===== tema GTA, seconda versione: trailer cinematografico ===== */
+const ez = (x) => (x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2);
+const lerpN = (a, b, k) => a + (b - a) * k;
+function Logo7({ k = 1 }) { return html`<div class="g2-logo" style=${`--k:${k}`}><span class="w">Tigers</span><span class="n">VII</span></div>`; }
+function Art({ src, s = 1, x = 0, y = 0, f = '' }) { return html`<div class="g2-art" style=${f ? `filter:${f}` : ''}><img src=${src} alt="" style=${`transform:translate(${x.toFixed(2)}%,${y.toFixed(2)}%) scale(${s.toFixed(3)})`}/></div>`; }
+function Hud({ stars, show }) {
+  if (!show) return null;
+  return html`<div class="g2-hud"><div class="g2-wanted">${Array.from({ length: 5 }, (_, i) => html`<svg viewBox="0 0 24 24" class=${i < stars ? 'on' : ''}><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.8-6.3 3.8 1.7-7L2 9.2l7.1-.6z"/></svg>`)}</div></div>`;
+}
+function Road({ t, speed = 1, night = false }) {
+  const ph = (t * speed) % 1, H = [];
+  for (let k = 0; k < 16; k++) { const u = (k + ph) / 16, y = 55 + 45 * u * u; H.push(html`<line x1="0" y1=${y} x2="100" y2=${y} style=${`opacity:${(0.15 + u * 0.85).toFixed(2)}`}/>`); }
+  const V = []; for (let k = -10; k <= 10; k++) V.push(html`<line x1=${50 + k * 1.2} y1="55" x2=${50 + k * 14} y2="100"/>`);
+  return html`<div class=${'g2-road' + (night ? ' night' : '')}><div class="g2-rsky"><div class="g2-rsun"></div></div><svg class="g2-sky2" viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M0 20 V14 h4 v-5 h3 v3 h4 v-8 h3 v6 h5 v-3 h3 v5 h6 v-10 h2 v-2 h2 v12 h5 v-6 h4 v4 h5 v-9 h3 v9 h6 v-5 h3 v3 h4 v-7 h4 v7 h5 v-4 h4 v6 h5 v4 Z"/></svg><svg class="g2-grid" viewBox="0 0 100 100" preserveAspectRatio="none">${H}${V}</svg></div>`;
+}
+function Gta2({ d, t }) {
+  const P = d.people, G = d.gta, B = d.beats || [], fr = Math.floor(t * 24);
+  const fx = html`<div class="g2-grain" style=${`background-position:${(fr * 37) % 211}px ${(fr * 53) % 197}px`}></div><div class="g2-vig"></div><div class="g2-bars"></div>`;
+  const fade = t > d.outro ? clamp01((t - d.outro) / 1.2) : 0;
+  let body;
+  // ---- intro: tramonto, autoradio, poi il logo
+  if (t < d.sections[0].t - 0.01) {
+    const I = d.intro, lines = [[I.buonasera, 'Buonasera, Sordio…'], [4.28, '…qui è Radio Tigers.'], [I.giornata, 'Settima giornata…'], [I.opponent, 'La Petrarca contro…'], [I.polisportiva, '…la Polisportiva…']];
+    const cur = lines.filter(([x]) => t >= x - 0.01).pop(), logo = t >= I.tigers - 0.01, lk = clamp01((t - I.tigers) / 0.5);
+    const freq = t < I.radio ? (88 + ((t * 7) % 20)).toFixed(1) : '105.7';
+    body = html`<div class="g2-scene">
+      <div class=${'g2-intro' + (logo ? ' dim' : '')} style=${`transform:scale(${(1 + t * 0.01).toFixed(3)})`}><div class="gt-sky"><div class="gt-sun"></div></div>${PALMS}</div>
+      ${!logo && html`<div class="g2-radio"><span>FM</span><b>${freq}</b><i>Radio Tigers</i></div>`}
+      ${!logo && cur && html`<div class="g2-subt" key=${cur[1]}>${cur[1]}</div>`}
+      ${logo && html`<div class="g2-center"><${Logo7} k=${lk}/><div class="g2-sweep" style=${`--p:${clamp01((t - I.tigers - 0.6) / 1.6)}`}></div>${t > I.tigers + 1.4 && html`<span class="g2-cap gt-in">La Petrarca – Tigers · ${d.when}</span>`}</div>`}
+    </div>`;
+  } else if (t < G.qa[0].tq - 0.01) {
+    // ---- presentazioni
+    let pi = -1; P.forEach((p, i) => { if (t >= p.tNum - 0.01) pi = i; });
+    let si = -1; d.sections.forEach((x, i) => { if (t >= x.t - 0.01) si = i; });
+    const secOn = si >= 0 && (pi < 0 || d.sections[si].t > P[pi].tNum);
+    if (secOn) {
+      const S = d.sections[si], nxt = P.find((p) => p.tNum > S.t), k = clamp01((t - S.t) / 2.5);
+      body = html`<div class="g2-scene" key=${'s' + si}>
+        ${nxt && html`<${Art} src=${nxt.art} s=${1.25 - k * 0.08} f="blur(10px) brightness(.35) saturate(1.3)"/>`}
+        <div class="g2-center"><span class="g2-kick gt-in">Capitolo ${si + 1}</span><h2 class="g2-title gt-in">${S.label}</h2><div class="g2-sweep" style=${`--p:${k}`}></div></div></div>`;
+    } else {
+      const p = P[pi], coach = isNaN(+p.num), st = t >= p.tNick ? 3 : t >= p.tLast ? 2 : t >= p.tName ? 1 : 0;
+      const end = Math.min(...[P[pi + 1] ? P[pi + 1].tNum : 1e9, ...d.sections.map((x) => x.t).filter((x) => x > p.tNum), G.qa[0].tq]);
+      const k = ez(clamp01((t - p.tNum) / Math.max(1, end - p.tNum))), dir = pi % 2 ? 1 : -1;
+      const whip = clamp01((t - p.tNum) / 0.28), punch = st === 3 ? Math.max(0, 1 - (t - p.tNick) / 0.3) : 0;
+      const s0 = lerpN(1.55, 1.1, k) + punch * 0.05, x0 = dir * lerpN(-3, 2, k) + dir * (1 - whip) * 45, y0 = lerpN(2, 0, k);
+      const f = (st === 0 ? 'brightness(.42) saturate(.55)' : 'saturate(1.18) contrast(1.06)') + (whip < 1 ? ` blur(${((1 - whip) * 9).toFixed(1)}px)` : '');
+      const nk = st === 3 ? clamp01((t - p.tNick) / 0.35) : 0;
+      body = html`<div class="g2-scene" key=${'p' + pi}>
+        <${Art} src=${p.art} s=${s0} x=${x0} y=${y0} f=${f}/>
+        ${punch > 0 && html`<div class="g2-flash" style=${`opacity:${(punch * 0.55).toFixed(2)}`}></div>`}
+        <div class="g2-num" style=${`opacity:${st === 0 ? 1 : Math.max(0, 1 - (t - p.tName) / 0.3).toFixed(2)}`}>${coach ? p.num : p.num}</div>
+        <div class="g2-card">
+          <span class="g2-tag">${coach ? p.role : '#' + p.num + ' · ' + p.role}</span>
+          ${st >= 1 && html`<span class="g2-first gt-in" key="f">${p.first}</span>`}
+          ${st >= 2 && html`<span class="g2-last gt-in" key="l">${p.last}</span>`}
+          ${st === 3 && p.nick && html`<span class="g2-nick" key="n" style=${`transform:rotate(-6deg) scale(${(1.6 - 0.6 * ez(nk)).toFixed(3)});opacity:${Math.min(1, nk * 3).toFixed(2)}`}>${p.nick}</span>`}
+        </div>
+        <${Hud} show=${true} stars=${Math.min(5, si + 1)}/>
+        <div class="g2-count">${pi < 12 ? String(pi + 1).padStart(2, '0') + ' / 12' : 'Staff'}</div></div>`;
+    }
+  } else if (t < G.ch[0].t - 0.01) {
+    // ---- botta e risposta sulla strada al neon
+    const qi = G.qa.filter((q) => t >= q.tq - 0.01).length - 1, q = G.qa[qi], ans = q.ta && t >= q.ta - 0.01;
+    const speed = 0.6 + (t - G.qa[0].tq) * 0.35;
+    body = html`<div class="g2-scene" key=${'q' + qi}>
+      <${Road} t=${t} speed=${speed} night=${qi === 2}/>
+      <div class="g2-center top">
+        ${qi === 1 && html`<div class="g2-bigstars">${Array.from({ length: 5 }, (_, i) => html`<svg viewBox="0 0 24 24" class=${(ans || t - q.tq > i * 0.12) ? 'on' : ''}><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.8-6.3 3.8 1.7-7L2 9.2l7.1-.6z"/></svg>`)}</div>`}
+        <h2 class="g2-q gt-in">${q.q}</h2>
+        ${ans && html`<h1 class="g2-a gt-slam">${q.a}</h1>`}
+      </div></div>`;
+  } else if (t < d.gta.outro - 0.01) {
+    // ---- ritornello: montaggio che taglia ogni due battiti
+    const b0 = B.findIndex((b) => b >= G.ch[0].t - 0.05), bi = B.filter((b) => b <= t + 0.01).length - 1, n = Math.max(0, bi - b0);
+    const shot = Math.floor(n / 2), sT = B[b0 + shot * 2] ?? G.ch[0].t, sE = B[b0 + shot * 2 + 2] ?? sT + 1;
+    const order = [0, 5, 9, 2, 11, 7, 3, 12, 1, 8, 4, 10, 6, 13], p = P[order[shot % 14]];
+    const k = clamp01((t - sT) / (sE - sT)), cut = Math.max(0, 1 - (t - sT) / 0.12), last = B[bi] ?? t, beat = Math.max(0, 1 - (t - last) / 0.22);
+    const c = G.ch.filter((x) => t >= x.t - 0.01).pop(), ci = G.ch.indexOf(c), colpo = t >= c.colpo - 0.01, resp = c.resp && t >= c.resp.t - 0.01;
+    const dir = shot % 2 ? 1 : -1;
+    body = html`<div class="g2-scene">
+      <${Art} src=${p.art} s=${1.32 - k * 0.16 + beat * 0.02} x=${dir * (k * 6 - 3)} y=${4 - k * 4} f=${`saturate(1.25) contrast(1.08) brightness(${(0.78 + beat * 0.12).toFixed(2)})`}/>
+      <div class=${'g2-police ' + (bi % 2 ? 'r' : 'b')} style=${`opacity:${(0.18 + beat * 0.3).toFixed(2)}`}></div>
+      ${cut > 0 && html`<div class="g2-flash" style=${`opacity:${(cut * 0.6).toFixed(2)}`}></div>`}
+      <div class="g2-chant" style=${`transform:scale(${(1 + beat * 0.035).toFixed(3)})`}>
+        <h1 class="g2-big" key=${'s' + ci}>Siamo i Tigers</h1>
+        ${colpo && html`<h2 class="g2-script" key=${'c' + ci}>colpo grosso!</h2>`}
+        ${resp && html`<span class="g2-resp gt-in" key=${'r' + ci}>${c.resp.text}</span>`}
+      </div>
+      <${Hud} show=${true} stars=${5}/>
+      <div class="g2-who">${p.nick} · #${p.num}</div></div>`;
+  } else {
+    // ---- titolo finale
+    const k = clamp01((t - d.gta.outro) / 6);
+    body = html`<div class="g2-scene">
+      <div class="g2-strip" style=${`transform:translateX(${(-k * 40).toFixed(2)}%)`}>${P.map((p) => html`<img src=${p.art} alt=""/>`)}</div>
+      <div class="g2-darken"></div>
+      <div class="g2-center"><${Logo7} k=${clamp01((t - d.gta.outro) / 0.6)}/><span class="g2-cap gt-in">${d.round} · La Petrarca – Tigers</span><span class="g2-date gt-in">${d.when}</span></div></div>`;
+  }
+  return html`<div class="g2">${body}${fx}<div class="g2-black" style=${`opacity:${fade.toFixed(2)}`}></div></div>`;
+}
+
+/* ===== tema GTA, terza versione: social e telefono (presentazioni) + copertina del gioco (drop e finale) ===== */
+const G3I = {
+  heart: html`<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8.2 3.4 4.5 7 4.5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.6 0 6 3.7 4.5 7.3C19.5 16.4 12 21 12 21z"/></svg>`,
+  chat: html`<svg viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>`,
+  share: html`<svg viewBox="0 0 24 24"><path d="M14 4l7 7-7 7v-4c-6 0-9 2-11 6 1-7 4-11 11-12z"/></svg>`,
+  eye: html`<svg viewBox="0 0 24 24"><path d="M12 5c5 0 9 4.5 10 7-1 2.5-5 7-10 7S3 14.5 2 12c1-2.5 5-7 10-7zm0 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg>`,
+};
+const kfmt = (n) => (n >= 1000 ? (n / 1000).toFixed(1).replace('.', ',') + 'k' : String(n));
+const ROLE_LINE = { Portiere: 'tra i pali c’è', Difensore: 'in difesa c’è', Laterale: 'sulla fascia c’è', Attaccante: 'in attacco c’è', Pivot: 'là davanti c’è', 'Vice allenatore': 'in panchina c’è', Allenatore: 'e a guidarli c’è' };
+const COMMENTS = [['curva_sordio', (p) => `dai ${p.nick.toUpperCase()}!!`], ['tigers_ultras', () => 'stasera si fa il colpo'], ['zia_rosa', (p) => `forza ${p.first}!!`], ['palazzetto_mazzini', () => 'mostruoso'], ['banda_tigers', (p) => `#${p.num} in campo`], ['mister_fan', () => 'questo non lo ferma nessuno'], ['radio.tigers', () => 'più forte che si sente!'], ['sordio_by_night', (p) => `${p.nick} ${p.nick} ${p.nick}`]];
+/* commenti per giocatore: tifo e prese in giro (dall'inno della squadra e dalle ultime partite) */
+const TEASE = {
+  Adamoli: ['spogliatoio_sordio', 'Jaki para tutto. Tranne le porte dello spogliatoio quando perdiamo'],
+  Napolitano: ['pagelle_ignoranti', 'Nuccio, prima di parare consegna le pagelle. Sono passati 12 mesi'],
+  Merlini: ['jolly_terzo_tempo', 'Rich, il terzo tempo esiste. Ti teniamo il posto al bancone'],
+  Balducci: ['magazzino_tigers', 'due metri di Duccio e finalmente una maglia che non è un pericolo pubblico'],
+  Ardito: ['ortopedia_lodi', 'se Nico tenta un doppio passo, chiamateci prima'],
+  Gnarra: ['radar_tigers', 'Ross oltre la metà campo avvistato solo nel giochino dell\u2019app'],
+  Moroni: ['calzature_moro', 'Moro ha più paia di scarpe che gol. Il negozio ringrazia'],
+  Ascia: ['pizzeria_sordio', 'Ascia salta tre uomini, poi si ricorda che la ragazza lo aspetta'],
+  Zacchetti: ['pronto_soccorso_lodi', 'Riki in campo: reparto ortopedia già in allerta'],
+  Collini: ['barriera_avversaria', 'quando tira Cri la barriera chiede il cambio'],
+  Manitto: ['nico_50', 'Manny, il dribbling su di me in allenamento non era necessario'],
+  Albergo: ['arbitro_csi', 'Ciccio mi applaude ogni volta. Comincio a preoccuparmi'],
+  Carafa: ['penelope_tigers', 'Ale rientra in campo domani. Lo dice da tre mesi'],
+  Mastronardi: ['wayne_enterprises', 'Mister, stasera il mantello lascialo in macchina'],
+};
+function Avatar({ src }) { return html`<span class="g3-av"><img src=${src} alt=""/></span>`; }
+function Hearts({ t0, t }) {
+  const k = t - t0; if (k < 0 || k > 2.4) return null; const r = rng('h' + t0);
+  return html`<div class="g3-hearts">${Array.from({ length: 10 }, (_, i) => { const d = i * 0.09, u = clamp01((k - d) / 1.8); if (u <= 0) return null; const x = 70 + r() * 22, w = Math.sin((u * 6 + i) * 1.3) * 3; return html`<i style=${`left:${(x + w).toFixed(1)}%;bottom:${(18 + u * 46).toFixed(1)}%;opacity:${(1 - u).toFixed(2)};transform:scale(${(0.6 + r() * 0.8).toFixed(2)})`}>${G3I.heart}</i>`; })}</div>`;
+}
+/* copertina: riquadri inclinati con il bordo nero */
+const LAYOUTS = [
+  [[-3, 6, 62, 50, -4], [58, 3, 46, 28, 5], [55, 30, 48, 29, -3], [-4, 55, 52, 38, 3], [45, 58, 60, 36, -5]],
+  [[-4, 4, 52, 31, 3], [45, 2, 59, 45, -4], [-5, 34, 55, 33, -2], [48, 46, 56, 27, 4], [-3, 66, 106, 30, -2]],
+  [[-2, 3, 48, 40, 4], [43, 5, 60, 32, -3], [-6, 42, 58, 30, -3], [50, 36, 54, 36, 5], [8, 70, 90, 28, 2]],
+];
+const mirror = (L) => L.map(([x, y, w, h, r]) => [100 - x - w, y, w, h, -r]);
+function Cover({ arts, layout, k = 1, shift = 0 }) {
+  return html`<div class="g3-cover">${layout.map(([x, y, w, h, r], i) => { const a = arts[(i + shift) % arts.length], step = layout.length > 5 ? 0.04 : 0.12, kk = clamp01(k * (layout.length > 5 ? 1 + step * (layout.length - 1) : 1.6) - i * step), s = 1.25 - 0.25 * ez(kk);
+    return html`<div class="g3-panel" style=${`left:${x}%;top:${y}%;width:${w}%;height:${h}%;transform:rotate(${r}deg) scale(${s.toFixed(3)});opacity:${Math.min(1, kk * 3).toFixed(2)}`}><img src=${a} alt=""/></div>`; })}</div>`;
+}
+function Gta3({ d, t }) {
+  const P = d.people, G = d.gta, B = d.beats || [], ARTS = P.map((p) => p.art);
+  const viewers = 1240 + Math.floor(t * 41);
+  const fade = t > d.outro ? clamp01((t - d.outro) / 1.2) : 0;
+  const top = (label = '@radio.tigers') => html`<div class="g3-top"><span class="g3-live">LIVE</span><span class="g3-eye">${G3I.eye}${kfmt(viewers)}</span><span class="g3-handle"><img src="tigers-stemma.png" alt=""/>${label}</span></div>`;
+  let body;
+  if (t < d.sections[0].t - 0.01) {
+    // ---- intro: la diretta di Radio Tigers parte, sottotitoli automatici parola per parola
+    const I = d.intro, W = [[2.08, 'Buonasera,'], [3.18, 'Sordio…'], [4.28, 'qui'], [4.46, 'è'], [4.64, 'Radio'], [4.96, 'Tigers.'], [6.34, 'Settima'], [6.62, 'giornata…'], [7.58, 'La'], [7.74, 'Petrarca'], [8.2, 'contro…'], [8.92, 'la'], [9.94, 'Polisportiva…']];
+    const said = W.filter(([x]) => t >= x - 0.01), line = said.length <= 6 ? said : said.length <= 11 ? said.slice(6) : said.slice(11);
+    const tig = t >= I.tigers - 0.01, notif = t >= I.tigers + 1.6, nk = clamp01((t - I.tigers - 1.6) / 0.4);
+    body = html`<div class="g3-scene g3-intro">
+      <div class="g3-wall">${ARTS.slice(0, 9).map((a, i) => html`<img src=${a} alt="" style=${`transform:translateY(${((t * (i % 2 ? 6 : -6)) % 40).toFixed(1)}px)`}/>`)}</div>
+      <div class="g3-dim"></div>
+      ${top()}
+      <div class="g3-host"><span class="g3-ring"><img src="tigers-stemma.png" alt=""/></span><b>Radio Tigers</b><span>è in diretta</span></div>
+      ${!tig && line.length > 0 && html`<div class="g3-cc">${line.map(([, w]) => html`<span>${w}</span>`)}</div>`}
+      ${tig && html`<div class="g3-band gt-slam"><em>la Polisportiva</em><b>TIGERS</b></div>`}
+      ${notif && html`<div class="g3-notif" style=${`transform:translateY(${((1 - ez(nk)) * -140).toFixed(0)}%)`}><img src="tigers-stemma.png" alt=""/><div><b>Radio Tigers</b><span>La Petrarca – Tigers · ${d.when}</span></div><i>ora</i></div>`}
+    </div>`;
+  } else if (t < G.qa[0].tq - 0.01) {
+    let pi = -1; P.forEach((p, i) => { if (t >= p.tNum - 0.01) pi = i; });
+    let si = -1; d.sections.forEach((x, i) => { if (t >= x.t - 0.01) si = i; });
+    const S = d.sections[si], secOn = pi < 0 || S.t > P[pi].tNum;
+    const inSec = P.filter((p) => p.tNum >= S.t && (!d.sections[si + 1] || p.tNum < d.sections[si + 1].t));
+    if (secOn) {
+      // ---- reparto: si scorre alla storia successiva, con l'hashtag
+      const k = ez(clamp01((t - S.t) / 0.5)), nx = inSec[0];
+      body = html`<div class="g3-scene">
+        ${nx && html`<div class="g3-bg blur"><img src=${nx.art} alt=""/></div>`}
+        <div class="g3-swipe" style=${`transform:translateY(${((1 - k) * 100).toFixed(1)}%)`}>
+          <span class="g3-small">${d.round} · La Petrarca – Tigers</span>
+          <h2 class="g3-hash">#${S.label.replace(/\s+/g, '')}</h2>
+          <span class="g3-small">${inSec.length} ${inSec.length === 1 ? 'storia' : 'storie'}</span>
+        </div>${top()}</div>`;
+    } else {
+      // ---- giocatore: diretta verticale
+      const p = P[pi], coach = isNaN(+p.num), st = t >= p.tNick ? 3 : t >= p.tLast ? 2 : t >= p.tName ? 1 : 0;
+      const end = Math.min(...[P[pi + 1] ? P[pi + 1].tNum : 1e9, ...d.sections.map((x) => x.t).filter((x) => x > p.tNum), G.qa[0].tq]);
+      const k = clamp01((t - p.tNum) / Math.max(1, end - p.tNum)), swipe = ez(clamp01((t - p.tNum) / 0.35));
+      const likes = 800 + pi * 977 + Math.floor(Math.max(0, t - p.tNum) * (st === 3 ? 2400 : 300));
+      const cm = 40 + pi * 37 + Math.floor(Math.max(0, t - p.tNum) * 22);
+      const idx = inSec.indexOf(p), times = [p.tName, p.tLast, p.tNick].filter((x) => t >= x), shown = times.map((_, i) => { const x = TEASE[p.last]; return i === 2 && x ? [x[0], () => x[1]] : COMMENTS[(pi * 3 + i) % COMMENTS.length]; });
+      const stamp = st === 3 ? clamp01((t - p.tNick) / 0.3) : 0;
+      body = html`<div class="g3-scene" key=${'p' + pi}>
+        <div class="g3-bg" style=${`transform:translateY(${((1 - swipe) * 100).toFixed(1)}%)`}><img src=${p.art} alt="" style=${`transform:scale(${(1.18 - k * 0.12).toFixed(3)}) translateY(${(k * 2).toFixed(2)}%)`}/></div>
+        <div class="g3-shade"></div>
+        <div class="g3-prog">${inSec.map((q, i) => html`<i><b style=${`width:${i < idx ? 100 : i > idx ? 0 : (k * 100).toFixed(1)}%`}></b></i>`)}</div>
+        ${top()}
+        <div class="g3-mid">
+          ${st >= 1 && html`<span class="g3-pre">${ROLE_LINE[p.role] || ''}</span>`}
+          ${st === 2 && html`<span class="g3-surname gt-in">${p.first} ${p.last}</span>`}
+          ${st === 3 && html`<div class="g3-nickband" style=${`transform:rotate(-3deg) scale(${(1.5 - 0.5 * ez(stamp)).toFixed(3)});opacity:${Math.min(1, stamp * 3).toFixed(2)}`}>${p.nick}</div>`}
+        </div>
+        <div class="g3-side"><div><i>${G3I.heart}</i>${kfmt(likes)}</div><div><i>${G3I.chat}</i>${kfmt(cm)}</div><div><i>${G3I.share}</i>Condividi</div></div>
+        <div class="g3-comments">${shown.map(([u, f], i) => html`<div class="g3-cmt gt-in" key=${i}><b>@${u}</b> ${f(p)}</div>`)}</div>
+        <div class="g3-user"><b>@${p.nick.toLowerCase()}${coach ? '' : '_' + p.num}</b><span>${p.first} ${p.last} · ${coach ? p.role : '#' + p.num + ' ' + p.role.toLowerCase()} · #Tigers #colpogrosso</span></div>
+        ${st === 3 && html`<${Hearts} t0=${p.tNick} t=${t}/>`}
+      </div>`;
+    }
+  } else if (t < G.ch[0].t - 0.01) {
+    // ---- domande e risposte: la chat di gruppo
+    const Q = G.qa, msgs = [];
+    Q.forEach((q, i) => { if (t >= q.tq - 0.01) msgs.push({ me: false, txt: q.q, k: 'q' + i }); if (q.ta && t >= q.ta - 0.01) msgs.push({ me: true, txt: q.a, k: 'a' + i }); });
+    const typing = t >= Q[2].tq + 1.4;
+    body = html`<div class="g3-scene g3-chat">
+      <div class="g3-chathead"><span class="g3-ring sm"><img src="tigers-stemma.png" alt=""/></span><div><b>Banda Tigers</b><span>14 membri · online</span></div></div>
+      <div class="g3-msgs">${msgs.map((m) => html`<div class=${'g3-msg ' + (m.me ? 'me' : 'them')} key=${m.k}>${!m.me && html`<b>Radio Tigers</b>`}${m.txt}</div>`)}${typing && html`<div class="g3-msg me typing"><i></i><i></i><i></i></div>`}</div>
+      <div class="g3-input"><span>Scrivi un messaggio…</span></div></div>`;
+  } else if (t < G.outro - 0.01) {
+    // ---- drop: la copertina del gioco, si rimescola ogni due battiti
+    const b0 = B.findIndex((b) => b >= G.ch[0].t - 0.05), bi = B.filter((b) => b <= t + 0.01).length - 1, n = Math.max(0, bi - b0), blk = Math.floor(n / 2);
+    const bt = B[b0 + blk * 2] ?? G.ch[0].t, k = clamp01((t - bt) / 0.45), last = B[bi] ?? t, beat = Math.max(0, 1 - (t - last) / 0.2);
+    const base = LAYOUTS[blk % 3], L = blk % 2 ? mirror(base) : base;
+    const c = G.ch.filter((x) => t >= x.t - 0.01).pop(), ci = G.ch.indexOf(c), colpo = t >= c.colpo - 0.01, resp = c.resp && t >= c.resp.t - 0.01;
+    body = html`<div class="g3-scene g3-drop">
+      <${Cover} arts=${ARTS} layout=${L} k=${k} shift=${(blk * 5) % 14} key=${'b' + blk}/>
+      <div class="g3-title" style=${`transform:scale(${(1 + beat * 0.04).toFixed(3)})`}>
+        <b key=${'s' + ci}>Siamo i Tigers</b>
+        ${colpo && html`<span class="g3-strip" key=${'c' + ci}>Colpo grosso!</span>`}
+        ${resp && html`<span class="g3-strip alt" key=${'r' + ci}>${c.resp.text}</span>`}
+      </div></div>`;
+  } else {
+    // ---- finale: copertina con tutti e 14, viva fino all'ultima nota (si rimescola ogni due battiti)
+    const r = rng('final'), ft = t - G.outro, bi = B.filter((b) => b <= t + 0.01).length - 1, b0 = B.findIndex((b) => b >= G.outro - 0.05);
+    const blk = Math.max(0, Math.floor((bi - b0) / 2)), bt = B[b0 + blk * 2] ?? G.outro, k = blk === 0 ? clamp01(ft / 1.2) : clamp01((t - bt) / 0.45), beat = Math.max(0, 1 - (t - (B[bi] ?? t)) / 0.2);
+    const tiles = P.map((p, i) => { const col = i % 4, row = Math.floor(i / 4); if (row === 3) return [col * 52 - 4, row * 21 + 3, 56, 28, r() * 6 - 3]; return [col * 25 - 2 + (row % 2) * 6, row * 21 + 3, 30, 25, r() * 8 - 4]; });
+    body = html`<div class="g3-scene g3-drop">
+      <div class="g3-zoom" style=${`transform:scale(${(1 + ft * 0.012).toFixed(3)}) rotate(${(ft * 0.15).toFixed(2)}deg)`}><${Cover} arts=${ARTS} layout=${tiles} k=${blk === 0 ? k : 1} shift=${blk * 3} key=${'f' + blk}/></div>
+      ${blk > 0 && k < 1 && html`<div class="g2-flash" style=${`opacity:${((1 - k) * 0.35).toFixed(2)}`}></div>`}
+      <div class="g3-title end" style=${`transform:translateY(-50%) scale(${(1 + beat * 0.05).toFixed(3)})`}><b>Tigers</b><span class="g3-strip">La Petrarca – Tigers</span><span class="g3-strip alt">${d.when}</span></div></div>`;
+  }
+  return html`<div class="g3">${body}<div class="g2-black" style=${`opacity:${fade.toFixed(2)}`}></div></div>`;
 }
 
 /* ===== QUINTO · analisi video degli avversari =====
