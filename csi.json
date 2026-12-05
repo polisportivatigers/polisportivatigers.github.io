@@ -1,10 +1,22 @@
 {
- "checkedAt": "2026-12-04T09:17:41.328Z",
+ "checkedAt": "2026-12-04T22:07:40.841Z",
  "source": "Portale CSI tramite automazione ChatGPT",
  "standings": [
   {
-   "name": "U.S. i Dispettosi",
+   "name": "Daniel San Zelo",
    "position": 1,
+   "points": 18,
+   "played": 7,
+   "wins": 6,
+   "draws": 0,
+   "losses": 1,
+   "gf": 41,
+   "ga": 17,
+   "notes": ""
+  },
+  {
+   "name": "U.S. i Dispettosi",
+   "position": 2,
    "points": 18,
    "played": 7,
    "wins": 6,
@@ -15,20 +27,20 @@
    "notes": ""
   },
   {
-   "name": "Daniel San Zelo",
-   "position": 2,
-   "points": 18,
-   "played": 6,
-   "wins": 6,
+   "name": "Don Lorenzo Milani Club",
+   "position": 3,
+   "points": 15,
+   "played": 7,
+   "wins": 5,
    "draws": 0,
-   "losses": 0,
-   "gf": 38,
-   "ga": 13,
+   "losses": 2,
+   "gf": 28,
+   "ga": 27,
    "notes": ""
   },
   {
    "name": "Atletico Gerre",
-   "position": 3,
+   "position": 4,
    "points": 13,
    "played": 7,
    "wins": 4,
@@ -40,7 +52,7 @@
   },
   {
    "name": "Spartak Comazzo",
-   "position": 4,
+   "position": 5,
    "points": 13,
    "played": 7,
    "wins": 4,
@@ -48,18 +60,6 @@
    "losses": 2,
    "gf": 28,
    "ga": 31,
-   "notes": ""
-  },
-  {
-   "name": "Don Lorenzo Milani Club",
-   "position": 5,
-   "points": 12,
-   "played": 6,
-   "wins": 4,
-   "draws": 0,
-   "losses": 2,
-   "gf": 24,
-   "ga": 24,
    "notes": ""
   },
   {
@@ -363,6 +363,12 @@
    3,
    "2026-11-30",
    "21:00"
+  ],
+  "2615A38": [
+   3,
+   4,
+   "2026-11-30",
+   "21:45"
   ],
   "2615A39": [
    2,
