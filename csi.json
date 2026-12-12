@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-09T22:01:25.730Z",
+ "checkedAt": "2026-12-11T22:04:23.735Z",
  "source": "Portale CSI tramite automazione ChatGPT",
  "standings": [
   {
@@ -29,18 +29,30 @@
   {
    "name": "Don Lorenzo Milani Club",
    "position": 3,
-   "points": 15,
-   "played": 7,
+   "points": 16,
+   "played": 8,
    "wins": 5,
-   "draws": 0,
+   "draws": 1,
    "losses": 2,
-   "gf": 28,
-   "ga": 27,
+   "gf": 30,
+   "ga": 29,
+   "notes": ""
+  },
+  {
+   "name": "Spartak Comazzo",
+   "position": 4,
+   "points": 14,
+   "played": 8,
+   "wins": 4,
+   "draws": 2,
+   "losses": 2,
+   "gf": 30,
+   "ga": 33,
    "notes": ""
   },
   {
    "name": "Atletico Gerre",
-   "position": 4,
+   "position": 5,
    "points": 13,
    "played": 7,
    "wins": 4,
@@ -51,38 +63,26 @@
    "notes": ""
   },
   {
-   "name": "Spartak Comazzo",
-   "position": 5,
-   "points": 13,
+   "name": "Mirmidoni",
+   "position": 6,
+   "points": 12,
    "played": 7,
    "wins": 4,
-   "draws": 1,
-   "losses": 2,
-   "gf": 28,
-   "ga": 31,
+   "draws": 0,
+   "losses": 3,
+   "gf": 32,
+   "ga": 22,
    "notes": ""
   },
   {
    "name": "Polisportiva Tigers Casalmaiocco Sordio A.S.D.",
-   "position": 6,
+   "position": 7,
    "points": 11,
    "played": 7,
    "wins": 3,
    "draws": 2,
    "losses": 2,
    "gf": 22,
-   "ga": 18,
-   "notes": ""
-  },
-  {
-   "name": "Mirmidoni",
-   "position": 7,
-   "points": 9,
-   "played": 6,
-   "wins": 3,
-   "draws": 0,
-   "losses": 3,
-   "gf": 23,
    "ga": 18,
    "notes": ""
   },
@@ -102,12 +102,12 @@
    "name": "Lodifutsal 2009",
    "position": 9,
    "points": 6,
-   "played": 6,
+   "played": 7,
    "wins": 2,
    "draws": 0,
-   "losses": 4,
-   "gf": 25,
-   "ga": 26,
+   "losses": 5,
+   "gf": 29,
+   "ga": 35,
    "notes": ""
   },
   {
@@ -164,6 +164,12 @@
    4,
    4,
    "2026-10-29",
+   "20:30"
+  ],
+  "2615A12": [
+   9,
+   4,
+   "2026-12-10",
    "20:30"
   ],
   "2615A13": [
@@ -393,6 +399,12 @@
    4,
    "2026-10-27",
    "22:00"
+  ],
+  "2615R75": [
+   2,
+   2,
+   "2026-12-11",
+   "21:00"
   ]
  }
 }
