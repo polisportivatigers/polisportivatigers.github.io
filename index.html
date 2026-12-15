@@ -1125,6 +1125,16 @@ html.gaming,html.gaming body{overflow:hidden}
 @media (prefers-reduced-motion:no-preference){.g3-title b,.g3-strip{animation:gtslam2 .3s cubic-bezier(.2,1.4,.3,1) both}}
 .g3-zoom{position:absolute;inset:-4%;transform-origin:50% 50%}
 .g3-comments{bottom:118px}.g3-cmt{max-width:min(100%,330px)}
+
+/* navigazione a cinque sezioni (dic 2026) */
+.mtop-act{display:flex;align-items:center;gap:8px}
+.subnav{max-width:1160px;margin:0 auto 18px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.subnav::-webkit-scrollbar{display:none}
+.subnav a{position:relative;flex:0 0 auto;padding:8px 14px;border-radius:999px;background:var(--surface-2);color:var(--muted);font-family:var(--f-data);font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.subnav a.on{background:var(--blu);color:#fff}
+.subnav .mdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2EBE80;margin-left:6px;vertical-align:middle}
+.mbar.five{overflow:hidden;gap:2px}
+.mbar.five a{flex:1 1 0!important;min-width:0!important;padding-inline:2px!important;font-size:10.5px;letter-spacing:.03em}
 </style>
 <div id="app"></div>
 <script src="https://unpkg.com/htm@3.1.1/preact/standalone.umd.js"></script>
@@ -2353,7 +2363,14 @@ function LiveFeed({ m }) {
       ${S.canWrite && !m.live.finished ? html`<button class="iconbtn" aria-label="Annulla evento" onClick=${() => removeEvent(m, e.id)}><${Icon} n="x" s=${14}/></button>` : html`<span></span>`}</div>`)}</div>`
     : html`<p class="muted">Gol, cambi e annotazioni compariranno qui in ordine di registrazione.</p>`}</article>`;
 }
-async function saveLive(m, L, extra) { await put('matches', m.id, { ...S.matches[m.id], live: L, ...(extra || {}) }); if (S.canPublish) autoPublish(6000); }
+// la copia pubblica (versione claude.ai) si aggiorna solo quando cambia qualcosa che interessa a chi segue da fuori:
+// punteggio, tempo di gioco, inizio o fine gara. Falli, cambi e cartellini restano nell'archivio e si pubblicano col resto.
+function liveKey(L) { L = L || {}; return JSON.stringify([liveScore({ live: L }), L.period || '', !!L.finished, !!(L.started || (L.events || []).length)]); }
+async function saveLive(m, L, extra) {
+  const before = liveKey(S.matches[m.id]?.live);
+  await put('matches', m.id, { ...S.matches[m.id], live: L, ...(extra || {}) });
+  if (S.canPublish && (extra?.status || liveKey(L) !== before)) autoPublish(6000);
+}
 async function removeEvent(m, eid) { const L = clone(m.live); L.events = L.events.filter((e) => e.id !== eid); await saveLive(m, L); }
 function ClockForm({ m, el, onClose }) {
   const L = m.live;
@@ -4704,6 +4721,20 @@ const ROUTES = [
   ['impostazioni', 'Impostazioni', 'gear', Impostazioni, 'Altro'],
 ];
 // pagine aperte dalle notifiche: non compaiono nei menu
+// cinque sezioni principali: le pagine restano tutte, raccolte per argomento (barra di sotto-sezioni in cima alla pagina)
+const NAV = [
+  { id: 'home', label: 'Home', icon: 'home', routes: ['home', 'squadra'] },
+  { id: 'partite', label: 'Partite', icon: 'whistle', routes: ['calendario', 'partita', 'live', 'statistiche'] },
+  { id: 'campionato', label: 'Campionato', icon: 'trophy', routes: ['classifica', 'campionato', 'avversari'] },
+  { id: 'allenamenti', label: 'Allenamenti', icon: 'cone', routes: ['allenamenti', 'taccuino'] },
+  { id: 'tecnica', label: 'Area tecnica', icon: 'board', routes: ['davide'] },
+];
+const SUB_LABEL = { home: 'Panoramica', squadra: 'La squadra', calendario: 'Calendario', partita: 'Centro partita', live: 'Live', statistiche: 'Statistiche', classifica: 'Classifica', campionato: 'Campionato CSI', avversari: 'Avversari', allenamenti: 'Programma', taccuino: 'Taccuino', davide: 'Area Davide' };
+const MBAR_SHORT = { campionato: 'Campion.', allenamenti: 'Allenam.', tecnica: 'Tecnica' };
+const navOf = (route) => NAV.find((g) => g.routes.includes(route)) || null;
+// ogni sezione riapre l'ultima pagina vista al suo interno
+const LAST_IN = {};
+const navHref = (g) => '#' + (LAST_IN[g.id] && g.routes.includes(LAST_IN[g.id]) ? LAST_IN[g.id] : g.routes[0]);
 const HIDDEN_ROUTES = [['mvp', 'MVP', 'trophy', MvpPage, ''], ['presenze', 'Presenze', 'check', Presenze, '']];
 const ALL_ROUTES = () => ROUTES.concat(HIDDEN_ROUTES);
 function parseHash() { const h = decodeURIComponent((location.hash || '').slice(1)); const [r, ...rest] = h.split('~'); return { route: ALL_ROUTES().some((x) => x[0] === r) ? r : 'home', arg: rest.join('~') || '' }; }
@@ -4714,7 +4745,7 @@ function pageTop(smooth) { const m = document.getElementById('main'); const b = 
 let wiping = false;
 function pageWipe(dir) {
   const main = document.getElementById('main');
-  if (!main || wiping || matchMedia('(prefers-reduced-motion: reduce)').matches || document.querySelector('.in2,.trailer,.scrim')) return null;
+  if (!main || wiping || matchMedia('(prefers-reduced-motion: reduce), (max-width: 900px), (hover: none)').matches || document.querySelector('.in2,.trailer,.scrim')) return null;
   const r = main.getBoundingClientRect(), W = r.width, H = innerHeight;
   const ov = document.createElement('div'); ov.className = 'pwipe'; ov.style.cssText = `left:${r.left}px;width:${W}px`;
   const inner = getComputedStyle(main).overflowY === 'auto';
@@ -4739,7 +4770,6 @@ function pageWipe(dir) {
     requestAnimationFrame(step); };
 }
 
-const MBAR_LABEL = { home: 'Home', squadra: 'Squadra', calendario: 'Gare', partita: 'Partita', live: 'Live', statistiche: 'Statistiche', classifica: 'Classifica', campionato: 'Campionato', avversari: 'Avversari', allenamenti: 'Allenam.', davide: 'Davide', taccuino: 'Taccuino', impostazioni: 'Impostaz.' };
 
 function App() {
   const s = useStore();
@@ -4753,19 +4783,23 @@ function App() {
   // la voce della pagina aperta resta sempre visibile al centro della barra
   useEffect(() => { const b = mbar.current; const on = b && b.querySelector('.on'); if (on) b.scrollTo({ left: on.offsetLeft - (b.clientWidth - on.offsetWidth) / 2, behavior: 'smooth' }); }, [loc.route]);
   useEffect(() => { window.__login = () => { setMenu(false); setLoginOpen(true); }; }, []);
-  const [intro, setIntro] = useState(() => { if (HIDDEN_ROUTES.some((r) => r[0] === parseHash().route)) return false; try { return !sessionStorage.getItem('quinto-intro-seen'); } catch (e) { return true; } });
-  useEffect(() => { window.__showIntro = () => setIntro(true); let prev = parseHash().route; const f = () => { const nl = parseHash(); const a = ROUTES.findIndex((x) => x[0] === prev), b = ROUTES.findIndex((x) => x[0] === nl.route); const run = nl.route !== prev ? pageWipe(b >= a ? 1 : -1) : null; prev = nl.route; setLoc(nl); setMenu(false); pageTop(false); if (run) requestAnimationFrame(run); }; addEventListener('hashchange', f); return () => removeEventListener('hashchange', f); }, []);
+  const [intro, setIntro] = useState(() => { if (HIDDEN_ROUTES.some((r) => r[0] === parseHash().route)) return false; try { return !localStorage.getItem('quinto-intro-seen') && !sessionStorage.getItem('quinto-intro-seen'); } catch (e) { return true; } });
+  useEffect(() => { window.__showIntro = () => setIntro(true); let prev = parseHash().route; const f = () => { const nl = parseHash(); const ord = (r) => { const g = navOf(r); return g ? NAV.indexOf(g) * 10 + g.routes.indexOf(r) : 99; }; const a = ord(prev), b = ord(nl.route); const run = nl.route !== prev ? pageWipe(b >= a ? 1 : -1) : null; prev = nl.route; setLoc(nl); setMenu(false); pageTop(false); if (run) requestAnimationFrame(run); }; addEventListener('hashchange', f); return () => removeEventListener('hashchange', f); }, []);
   const go = (route, arg) => { const h = '#' + route + (arg ? '~' + encodeURIComponent(arg) : ''); if (location.hash === h) { setLoc(parseHash()); } else location.hash = h; };
   const R = ALL_ROUTES().find((r) => r[0] === loc.route);
   const View = R[3];
   const live = matchList().find((m) => m.live && m.live.started && !m.live.finished);
-  let groups = []; ROUTES.forEach((r) => { if (!groups.length || groups[groups.length - 1][0] !== r[4]) groups.push([r[4], []]); groups[groups.length - 1][1].push(r); });
+  const grp = navOf(loc.route);
+  if (grp) LAST_IN[grp.id] = loc.route;
+  const staffBtn = s.loggedIn ? html`<button class="iconbtn" aria-label="Esci dall'area staff" title="Esci" onClick=${() => { logout(); toast('Sei uscito: ora consulti come tutti'); }}><${Icon} n="user"/></button>`
+    : html`<button class="iconbtn" aria-label="Accesso staff" title="Accesso staff" onClick=${() => setLoginOpen(true)}><${Icon} n="lock"/></button>`;
   return html`<div class="shell">
     <aside class=${'side' + (menu ? ' open' : '')} aria-label="Navigazione principale">
       <button class="iconbtn close-side" aria-label="Chiudi menu" onClick=${() => setMenu(false)}><${Icon} n="x"/></button>
       <a class="brand" href="#home">QUINT<span class="o"><img src="tigers-stemma.png" alt=""/></span></a>
       <div class="brand-sub">Polisportiva Tigers</div>
-      <nav class="nav">${groups.map(([g, rs]) => html`<div class="nav-group">${g}</div>${rs.map((r) => html`<a href=${'#' + r[0]} class=${loc.route === r[0] ? 'on' : ''} aria-current=${loc.route === r[0] ? 'page' : null}><${Icon} n=${r[2]}/>${r[1]}${r[0] === 'live' && live ? html`<span class="badge">ON</span>` : ''}</a>`)}`)}</nav>
+      <nav class="nav">${NAV.map((g) => html`<a href=${navHref(g)} class=${grp === g ? 'on' : ''} aria-current=${grp === g ? 'page' : null}><${Icon} n=${g.icon}/>${g.label}${g.id === 'partite' && live ? html`<span class="badge">LIVE</span>` : ''}</a>`)}
+        <div class="nav-group">Altro</div><a href="#impostazioni" class=${loc.route === 'impostazioni' ? 'on' : ''}><${Icon} n="gear"/>Impostazioni</a></nav>
       <div class="side-foot">
         ${s.loggedIn ? html`<div class="who"><${Icon} n="user"/>MISTER · staff</div>` : ''}
         <span>${s.canWrite ? 'Modifica attiva' : s.loggedIn ? 'Accesso staff senza permessi di salvataggio' : 'Consultazione libera'}${s.stale ? ' · dati forse non aggiornati' : ''}</span>
@@ -4775,19 +4809,17 @@ function App() {
       </div>
     </aside>
     <main class="main" id="main">
-      <div class="mtop"><a class="brand" href="#home">QUINT<span class="o"><img src="tigers-stemma.png" alt=""/></span></a>${s.loggedIn && html`<span class="pill fire">MISTER · staff</span>`}</div>
+      <div class="mtop"><a class="brand" href="#home">QUINT<span class="o"><img src="tigers-stemma.png" alt=""/></span></a><span class="mtop-act">${s.loggedIn && html`<span class="pill fire">STAFF</span>`}<a class="iconbtn" href="#impostazioni" aria-label="Impostazioni"><${Icon} n="gear"/></a>${staffBtn}</span></div>
       ${s.canWrite && s.canPublish && (s.pubDirty > 0 || s.publishing) && html`<div class="page" style="margin-bottom:16px"><${PublishBar}/></div>`}
-      ${s.phase === 'loading' ? html`<div class="page"><p class="muted">Apro lo spogliatoio…</p></div>` : html`<${View} go=${go} arg=${loc.arg} key=${loc.route}/>`}
+      ${s.phase === 'loading' ? html`<div class="page"><p class="muted">Apro lo spogliatoio…</p></div>` : html`${grp && grp.routes.length > 1 && html`<nav class="subnav" aria-label=${grp.label}>${grp.routes.map((id) => html`<a href=${'#' + id} class=${loc.route === id ? 'on' : ''} aria-current=${loc.route === id ? 'page' : null}>${SUB_LABEL[id]}${id === 'live' && live ? html`<span class="mdot" aria-label="in corso"></span>` : ''}</a>`)}</nav>`}<${View} go=${go} arg=${loc.arg} key=${loc.route}/>`}
       ${s.error && html`<div class="page" style="margin-top:16px"><div class="callout warn"><${Icon} n="info"/>${s.error}</div></div>`}
     </main>
-    <nav class="mbar" aria-label="Sezioni" ref=${mbar}>
-      ${ROUTES.map((r) => html`<a href=${'#' + r[0]} class=${loc.route === r[0] ? 'on' : ''} aria-current=${loc.route === r[0] ? 'page' : null}><${Icon} n=${r[2]}/>${MBAR_LABEL[r[0]] || r[1]}${r[0] === 'live' && live ? html`<span class="mdot" aria-label="in corso"></span>` : ''}</a>`)}
-      ${s.loggedIn ? html`<button onClick=${() => { logout(); toast('Sei uscito: ora consulti come tutti'); }}><${Icon} n="user"/>Esci</button>`
-        : html`<button onClick=${() => setLoginOpen(true)}><${Icon} n="lock"/>Staff</button>`}
+    <nav class="mbar five" aria-label="Sezioni" ref=${mbar}>
+      ${NAV.map((g) => html`<a href=${navHref(g)} class=${grp === g ? 'on' : ''} aria-current=${grp === g ? 'page' : null}><${Icon} n=${g.icon}/>${MBAR_SHORT[g.id] || g.label}${g.id === 'partite' && live ? html`<span class="mdot" aria-label="partita in corso"></span>` : ''}</a>`)}
     </nav>
     ${loginOpen && html`<${LoginModal} onClose=${() => setLoginOpen(false)}/>`}
     ${trailerId && html`<${Trailer} id=${trailerId} onClose=${() => setTrailerId(null)}/>`}
-    ${intro && html`<${Intro} onDone=${() => { setIntro(false); try { sessionStorage.setItem('quinto-intro-seen', '1'); } catch (e) {} }}/>`}
+    ${intro && html`<${Intro} onDone=${() => { setIntro(false); try { localStorage.setItem('quinto-intro-seen', '1'); } catch (e) {} }}/>`}
     <${Toaster}/>
   </div>`;
 }
