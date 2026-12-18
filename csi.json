@@ -406,5 +406,799 @@
    "2026-12-11",
    "21:00"
   ]
+ },
+ "teams": {
+  "2615A1": [
+   "Atletico Gerre",
+   "Polisportiva Tigers Casalmaiocco Sordio A.S.D.",
+   "2026-10-19",
+   "21:00"
+  ],
+  "2615A10": [
+   "La Petrarca Pub",
+   "U.S. i Dispettosi",
+   "2026-10-29",
+   "21:30"
+  ],
+  "2615A11": [
+   "Polisportiva Tigers Casalmaiocco Sordio A.S.D.",
+   "Atalantina",
+   "2026-10-29",
+   "20:30"
+  ],
+  "2615A12": [
+   "Mirmidoni",
+   "Lodifutsal 2009",
+   "2026-12-10",
+   "20:30"
+  ],
+  "2615A13": [
+   "Daniel San Zelo",
+   "Atletico Gerre",
+   "2026-11-02",
+   "21:45"
+  ],
+  "2615A14": [
+   "Marescoglio",
+   "U.S. i Dispettosi",
+   "2026-11-03",
+   "21:15"
+  ],
+  "2615A15": [
+   "Izanese",
+   "Don Lorenzo Milani Club",
+   "2026-11-03",
+   "21:30"
+  ],
+  "2615A16": [
+   "La Petrarca Pub",
+   "Atalantina",
+   "2026-11-05",
+   "21:30"
+  ],
+  "2615A17": [
+   "Mirmidoni",
+   "Polisportiva Tigers Casalmaiocco Sordio A.S.D.",
+   "2026-11-05",
+   "20:30"
+  ],
+  "2615A18": [
+   "Spartak Comazzo",
+   "Lodifutsal 2009",
+   "2026-11-06",
+   "21:00"
+  ],
+  "2615A19": [
+   "Atletico Gerre",
+   "Mirmidoni",
+   "2026-11-09",
+   "21:00"
+  ],
+  "2615A2": [
+   "Spartak Comazzo",
+   "Daniel San Zelo",
+   "2026-10-23",
+   "21:00"
+  ],
+  "2615A20": [
+   "Atalantina",
+   "Izanese",
+   "2026-11-10",
+   "21:00"
+  ],
+  "2615A21": [
+   "Don Lorenzo Milani Club",
+   "Marescoglio",
+   "2026-11-10",
+   "22:00"
+  ],
+  "2615A22": [
+   "Polisportiva Tigers Casalmaiocco Sordio A.S.D.",
+   "Spartak Comazzo",
+   "2026-11-12",
+   "20:30"
+  ],
+  "2615A23": [
+   "U.S. i Dispettosi",
+   "Daniel San Zelo",
+   "2026-11-12",
+   "21:30"
+  ],
+  "2615A24": [
+   "Lodifutsal 2009",
+   "La Petrarca Pub",
+   "2026-11-13",
+   "22:00"
+  ],
+  "2615A25": [
+   "Atletico Gerre",
+   "Atalantina",
+   "2026-11-16",
+   "21:00"
+  ],
+  "2615A26": [
+   "Daniel San Zelo",
+   "Lodifutsal 2009",
+   "2026-11-16",
+   "21:45"
+  ],
+  "2615A27": [
+   "Marescoglio",
+   "Polisportiva Tigers Casalmaiocco Sordio A.S.D.",
+   "2026-11-17",
+   "21:15"
+  ],
+  "2615A28": [
+   "Izanese",
+   "Spartak Comazzo",
+   "2026-11-17",
+   "21:30"
+  ],
+  "2615A29": [
+   "U.S. i Dispettosi",
+   "Don Lorenzo Milani Club",
+   "2026-11-19",
+   "21:30"
+  ],
+  "2615A3": [
+   "Don Lorenzo Milani Club",
+   "Atalantina",
+   "2026-10-20",
+   "22:00"
+  ],
+  "2615A30": [
+   "La Petrarca Pub",
+   "Mirmidoni",
+   "2026-11-19",
+   "21:30"
+  ],
+  "2615A31": [
+   "Atalantina",
+   "Daniel San Zelo",
+   "2026-11-24",
+   "21:00"
+  ],
+  "2615A32": [
+   "Don Lorenzo Milani Club",
+   "Atletico Gerre",
+   "2026-11-24",
+   "22:00"
+  ],
+  "2615A33": [
+   "Polisportiva Tigers Casalmaiocco Sordio A.S.D.",
+   "Izanese",
+   "2026-11-26",
+   "20:30"
+  ],
+  "2615A34": [
+   "U.S. i Dispettosi",
+   "Mirmidoni",
+   "2026-11-26",
+   "21:30"
+  ],
+  "2615A35": [
+   "Spartak Comazzo",
+   "La Petrarca Pub",
+   "2026-11-27",
+   "21:00"
+  ],
+  "2615A36": [
+   "Lodifutsal 2009",
+   "Marescoglio",
+   "2026-11-27",
+   "22:00"
+  ],
+  "2615A37": [
+   "Atletico Gerre",
+   "U.S. i Dispettosi",
+   "2026-11-30",
+   "21:00"
+  ],
+  "2615A38": [
+   "Daniel San Zelo",
+   "Don Lorenzo Milani Club",
+   "2026-11-30",
+   "21:45"
+  ],
+  "2615A39": [
+   "Marescoglio",
+   "Atalantina",
+   "2026-12-01",
+   "21:15"
+  ],
+  "2615A4": [
+   "Marescoglio",
+   "La Petrarca Pub",
+   "2026-10-20",
+   "21:15"
+  ],
+  "2615A40": [
+   "Izanese",
+   "Lodifutsal 2009",
+   "2026-12-01",
+   "21:30"
+  ],
+  "2615A41": [
+   "La Petrarca Pub",
+   "Polisportiva Tigers Casalmaiocco Sordio A.S.D.",
+   "2026-12-03",
+   "21:30"
+  ],
+  "2615A42": [
+   "Mirmidoni",
+   "Spartak Comazzo",
+   "2026-12-03",
+   "20:30"
+  ],
+  "2615A43": [
+   "Izanese",
+   "Marescoglio",
+   "2026-12-15",
+   "21:30"
+  ],
+  "2615A44": [
+   "La Petrarca Pub",
+   "Daniel San Zelo",
+   "2026-12-17",
+   "21:30"
+  ],
+  "2615A45": [
+   "Polisportiva Tigers Casalmaiocco Sordio A.S.D.",
+   "U.S. i Dispettosi",
+   "2026-12-17",
+   "20:30"
+  ],
+  "2615A46": [
+   "Mirmidoni",
+   "Atalantina",
+   "2026-12-17",
+   "20:30"
+  ],
+  "2615A47": [
+   "Spartak Comazzo",
+   "Atletico Gerre",
+   "2026-12-18",
+   "21:00"
+  ],
+  "2615A48": [
+   "Lodifutsal 2009",
+   "Don Lorenzo Milani Club",
+   "2026-12-18",
+   "22:00"
+  ],
+  "2615A49": [
+   "Atletico Gerre",
+   "La Petrarca Pub",
+   "2027-01-11",
+   "21:00"
+  ],
+  "2615A5": [
+   "Izanese",
+   "Mirmidoni",
+   "2026-10-20",
+   "21:30"
+  ],
+  "2615A50": [
+   "Daniel San Zelo",
+   "Izanese",
+   "2027-01-11",
+   "21:45"
+  ],
+  "2615A51": [
+   "Atalantina",
+   "Lodifutsal 2009",
+   "2027-01-12",
+   "21:00"
+  ],
+  "2615A52": [
+   "Don Lorenzo Milani Club",
+   "Polisportiva Tigers Casalmaiocco Sordio A.S.D.",
+   "2027-01-12",
+   "22:00"
+  ],
+  "2615A53": [
+   "Marescoglio",
+   "Mirmidoni",
+   "2027-01-12",
+   "21:15"
+  ],
+  "2615A54": [
+   "U.S. i Dispettosi",
+   "Spartak Comazzo",
+   "2027-01-14",
+   "21:30"
+  ],
+  "2615A55": [
+   "Atalantina",
+   "U.S. i Dispettosi",
+   "2027-01-19",
+   "21:00"
+  ],
+  "2615A56": [
+   "La Petrarca Pub",
+   "Izanese",
+   "2027-01-21",
+   "21:30"
+  ],
+  "2615A57": [
+   "Polisportiva Tigers Casalmaiocco Sordio A.S.D.",
+   "Daniel San Zelo",
+   "2027-01-21",
+   "20:30"
+  ],
+  "2615A58": [
+   "Mirmidoni",
+   "Don Lorenzo Milani Club",
+   "2027-01-21",
+   "20:30"
+  ],
+  "2615A59": [
+   "Spartak Comazzo",
+   "Marescoglio",
+   "2027-01-22",
+   "21:00"
+  ],
+  "2615A6": [
+   "U.S. i Dispettosi",
+   "Lodifutsal 2009",
+   "2026-10-22",
+   "21:30"
+  ],
+  "2615A60": [
+   "Lodifutsal 2009",
+   "Atletico Gerre",
+   "2027-01-22",
+   "22:00"
+  ],
+  "2615A61": [
+   "Atletico Gerre",
+   "Marescoglio",
+   "2027-01-25",
+   "21:00"
+  ],
+  "2615A62": [
+   "Daniel San Zelo",
+   "Mirmidoni",
+   "2027-01-25",
+   "21:45"
+  ],
+  "2615A63": [
+   "Atalantina",
+   "Spartak Comazzo",
+   "2027-01-26",
+   "21:00"
+  ],
+  "2615A64": [
+   "Don Lorenzo Milani Club",
+   "La Petrarca Pub",
+   "2027-01-26",
+   "22:00"
+  ],
+  "2615A65": [
+   "U.S. i Dispettosi",
+   "Izanese",
+   "2027-01-28",
+   "21:30"
+  ],
+  "2615A66": [
+   "Lodifutsal 2009",
+   "Polisportiva Tigers Casalmaiocco Sordio A.S.D.",
+   "2027-01-29",
+   "22:00"
+  ],
+  "2615A7": [
+   "Marescoglio",
+   "Daniel San Zelo",
+   "2026-10-27",
+   "21:15"
+  ],
+  "2615A8": [
+   "Atletico Gerre",
+   "Izanese",
+   "2026-10-26",
+   "21:00"
+  ],
+  "2615A9": [
+   "Don Lorenzo Milani Club",
+   "Spartak Comazzo",
+   "2026-10-27",
+   "22:00"
+  ],
+  "2615R100": [
+   "Polisportiva Tigers Casalmaiocco Sordio A.S.D.",
+   "La Petrarca Pub",
+   "2027-03-11",
+   "20:30"
+  ],
+  "2615R101": [
+   "Lodifutsal 2009",
+   "Izanese",
+   "2027-03-12",
+   "22:00"
+  ],
+  "2615R102": [
+   "Spartak Comazzo",
+   "Mirmidoni",
+   "2027-03-12",
+   "21:00"
+  ],
+  "2615R103": [
+   "Daniel San Zelo",
+   "Atalantina",
+   "2027-03-15",
+   "21:45"
+  ],
+  "2615R104": [
+   "Atletico Gerre",
+   "Don Lorenzo Milani Club",
+   "2027-03-15",
+   "21:00"
+  ],
+  "2615R105": [
+   "Izanese",
+   "Polisportiva Tigers Casalmaiocco Sordio A.S.D.",
+   "2027-03-16",
+   "21:30"
+  ],
+  "2615R106": [
+   "Marescoglio",
+   "Lodifutsal 2009",
+   "2027-03-16",
+   "21:15"
+  ],
+  "2615R107": [
+   "La Petrarca Pub",
+   "Spartak Comazzo",
+   "2027-03-18",
+   "21:30"
+  ],
+  "2615R108": [
+   "Mirmidoni",
+   "U.S. i Dispettosi",
+   "2027-03-18",
+   "20:30"
+  ],
+  "2615R109": [
+   "Daniel San Zelo",
+   "La Petrarca Pub",
+   "2027-03-22",
+   "21:45"
+  ],
+  "2615R110": [
+   "Atletico Gerre",
+   "Spartak Comazzo",
+   "2027-03-22",
+   "21:00"
+  ],
+  "2615R111": [
+   "Marescoglio",
+   "Izanese",
+   "2027-03-23",
+   "21:15"
+  ],
+  "2615R112": [
+   "Don Lorenzo Milani Club",
+   "Lodifutsal 2009",
+   "2027-03-23",
+   "22:00"
+  ],
+  "2615R113": [
+   "Atalantina",
+   "Mirmidoni",
+   "2027-03-23",
+   "21:00"
+  ],
+  "2615R114": [
+   "U.S. i Dispettosi",
+   "Polisportiva Tigers Casalmaiocco Sordio A.S.D.",
+   "2027-04-01",
+   "21:30"
+  ],
+  "2615R115": [
+   "Atalantina",
+   "Don Lorenzo Milani Club",
+   "2027-04-06",
+   "21:00"
+  ],
+  "2615R116": [
+   "Polisportiva Tigers Casalmaiocco Sordio A.S.D.",
+   "Atletico Gerre",
+   "2027-04-08",
+   "20:30"
+  ],
+  "2615R117": [
+   "La Petrarca Pub",
+   "Marescoglio",
+   "2027-04-08",
+   "21:30"
+  ],
+  "2615R118": [
+   "Mirmidoni",
+   "Izanese",
+   "2027-04-08",
+   "20:30"
+  ],
+  "2615R119": [
+   "Lodifutsal 2009",
+   "U.S. i Dispettosi",
+   "2027-04-09",
+   "22:00"
+  ],
+  "2615R120": [
+   "Daniel San Zelo",
+   "Spartak Comazzo",
+   "2027-04-05",
+   "21:45"
+  ],
+  "2615R121": [
+   "Daniel San Zelo",
+   "Polisportiva Tigers Casalmaiocco Sordio A.S.D.",
+   "2027-04-12",
+   "21:45"
+  ],
+  "2615R122": [
+   "Atletico Gerre",
+   "Lodifutsal 2009",
+   "2027-04-12",
+   "21:00"
+  ],
+  "2615R123": [
+   "Izanese",
+   "La Petrarca Pub",
+   "2027-04-13",
+   "21:30"
+  ],
+  "2615R124": [
+   "Marescoglio",
+   "Spartak Comazzo",
+   "2027-04-13",
+   "21:15"
+  ],
+  "2615R125": [
+   "Don Lorenzo Milani Club",
+   "Mirmidoni",
+   "2027-04-13",
+   "22:00"
+  ],
+  "2615R126": [
+   "U.S. i Dispettosi",
+   "Atalantina",
+   "2027-04-15",
+   "21:30"
+  ],
+  "2615R127": [
+   "Don Lorenzo Milani Club",
+   "U.S. i Dispettosi",
+   "2027-04-20",
+   "22:00"
+  ],
+  "2615R128": [
+   "Atalantina",
+   "Atletico Gerre",
+   "2027-04-20",
+   "21:00"
+  ],
+  "2615R129": [
+   "Polisportiva Tigers Casalmaiocco Sordio A.S.D.",
+   "Marescoglio",
+   "2027-04-22",
+   "20:30"
+  ],
+  "2615R130": [
+   "Mirmidoni",
+   "La Petrarca Pub",
+   "2027-04-22",
+   "20:30"
+  ],
+  "2615R131": [
+   "Lodifutsal 2009",
+   "Daniel San Zelo",
+   "2027-04-23",
+   "22:00"
+  ],
+  "2615R132": [
+   "Spartak Comazzo",
+   "Izanese",
+   "2027-04-23",
+   "21:00"
+  ],
+  "2615R67": [
+   "Izanese",
+   "Daniel San Zelo",
+   "2027-02-02",
+   "21:30"
+  ],
+  "2615R68": [
+   "Polisportiva Tigers Casalmaiocco Sordio A.S.D.",
+   "Don Lorenzo Milani Club",
+   "2027-02-04",
+   "20:30"
+  ],
+  "2615R69": [
+   "La Petrarca Pub",
+   "Atletico Gerre",
+   "2027-02-04",
+   "21:30"
+  ],
+  "2615R70": [
+   "Mirmidoni",
+   "Marescoglio",
+   "2027-02-04",
+   "20:30"
+  ],
+  "2615R71": [
+   "Lodifutsal 2009",
+   "Atalantina",
+   "2027-02-05",
+   "22:00"
+  ],
+  "2615R72": [
+   "Spartak Comazzo",
+   "U.S. i Dispettosi",
+   "2027-02-05",
+   "21:00"
+  ],
+  "2615R73": [
+   "Daniel San Zelo",
+   "Marescoglio",
+   "2027-02-08",
+   "21:45"
+  ],
+  "2615R74": [
+   "Izanese",
+   "Atletico Gerre",
+   "2027-02-09",
+   "21:30"
+  ],
+  "2615R75": [
+   "Spartak Comazzo",
+   "Don Lorenzo Milani Club",
+   "2026-12-11",
+   "21:00"
+  ],
+  "2615R76": [
+   "Atalantina",
+   "Polisportiva Tigers Casalmaiocco Sordio A.S.D.",
+   "2027-02-09",
+   "21:00"
+  ],
+  "2615R77": [
+   "U.S. i Dispettosi",
+   "La Petrarca Pub",
+   "2027-02-11",
+   "21:30"
+  ],
+  "2615R78": [
+   "Lodifutsal 2009",
+   "Mirmidoni",
+   "2027-02-12",
+   "22:00"
+  ],
+  "2615R79": [
+   "Daniel San Zelo",
+   "U.S. i Dispettosi",
+   "2027-02-15",
+   "21:45"
+  ],
+  "2615R80": [
+   "Izanese",
+   "Atalantina",
+   "2027-02-16",
+   "21:30"
+  ],
+  "2615R81": [
+   "Marescoglio",
+   "Don Lorenzo Milani Club",
+   "2027-02-16",
+   "21:15"
+  ],
+  "2615R82": [
+   "La Petrarca Pub",
+   "Lodifutsal 2009",
+   "2027-02-18",
+   "21:30"
+  ],
+  "2615R83": [
+   "Mirmidoni",
+   "Atletico Gerre",
+   "2027-02-18",
+   "20:30"
+  ],
+  "2615R84": [
+   "Spartak Comazzo",
+   "Polisportiva Tigers Casalmaiocco Sordio A.S.D.",
+   "2027-02-19",
+   "21:00"
+  ],
+  "2615R85": [
+   "Atletico Gerre",
+   "Daniel San Zelo",
+   "2027-02-22",
+   "21:00"
+  ],
+  "2615R86": [
+   "Don Lorenzo Milani Club",
+   "Izanese",
+   "2027-02-23",
+   "22:00"
+  ],
+  "2615R87": [
+   "Atalantina",
+   "La Petrarca Pub",
+   "2027-02-23",
+   "21:00"
+  ],
+  "2615R88": [
+   "U.S. i Dispettosi",
+   "Marescoglio",
+   "2027-02-25",
+   "21:30"
+  ],
+  "2615R89": [
+   "Polisportiva Tigers Casalmaiocco Sordio A.S.D.",
+   "Mirmidoni",
+   "2027-02-25",
+   "20:30"
+  ],
+  "2615R90": [
+   "Lodifutsal 2009",
+   "Spartak Comazzo",
+   "2027-02-26",
+   "22:00"
+  ],
+  "2615R91": [
+   "Izanese",
+   "U.S. i Dispettosi",
+   "2027-03-02",
+   "21:30"
+  ],
+  "2615R92": [
+   "Marescoglio",
+   "Atletico Gerre",
+   "2027-03-02",
+   "21:15"
+  ],
+  "2615R93": [
+   "Polisportiva Tigers Casalmaiocco Sordio A.S.D.",
+   "Lodifutsal 2009",
+   "2027-03-04",
+   "20:30"
+  ],
+  "2615R94": [
+   "La Petrarca Pub",
+   "Don Lorenzo Milani Club",
+   "2027-03-04",
+   "21:30"
+  ],
+  "2615R95": [
+   "Mirmidoni",
+   "Daniel San Zelo",
+   "2027-03-04",
+   "20:30"
+  ],
+  "2615R96": [
+   "Spartak Comazzo",
+   "Atalantina",
+   "2027-03-05",
+   "21:00"
+  ],
+  "2615R97": [
+   "Don Lorenzo Milani Club",
+   "Daniel San Zelo",
+   "2027-03-09",
+   "22:00"
+  ],
+  "2615R98": [
+   "Atalantina",
+   "Marescoglio",
+   "2027-03-09",
+   "21:00"
+  ],
+  "2615R99": [
+   "U.S. i Dispettosi",
+   "Atletico Gerre",
+   "2027-03-11",
+   "21:30"
+  ]
  }
 }

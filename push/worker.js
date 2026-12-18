@@ -155,45 +155,68 @@ const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').tr
 function teamRow(rows, name) { const n = norm(name); return rows.find((r) => norm(r.name) === n) || rows.find((r) => norm(r.name).includes(n) || n.includes(norm(r.name))) || null; }
 const pois = (l, k) => { let f = 1; for (let i = 2; i <= k; i++) f *= i; return Math.exp(-l) * Math.pow(l, k) / f; };
 const odd = (p, m = BET.margin) => Math.max(1.1, Math.min(25, Math.round((1 / Math.max(p, 0.01) / m) * 20) / 20));
+/* m = { homeTeam, awayTeam, tigersHome? }: quote per qualsiasi partita del girone */
 function marketsFor(m, rows) {
-  const us = rows.find((r) => /tigers/i.test(r.name)), them = teamRow(rows, m.opponent);
+  const h = teamRow(rows, m.homeTeam), a = teamRow(rows, m.awayTeam);
   const per = (r, k, d) => (r && r.played ? r[k] / r.played : d);
   const avgGf = rows.length ? rows.reduce((s, r) => s + (r.played ? r.gf / r.played : 0), 0) / rows.length : 4;
-  let lu = (per(us, 'gf', avgGf) + per(them, 'ga', avgGf)) / 2, lt = (per(them, 'gf', avgGf) + per(us, 'ga', avgGf)) / 2;
-  if (m.home) lu *= 1.08; else lt *= 1.08;
-  lu = Math.max(0.6, Math.min(12, lu)); lt = Math.max(0.6, Math.min(12, lt));
-  let pw = 0, pd = 0, pl = 0; const grid = [];
-  for (let a = 0; a <= 20; a++) for (let b = 0; b <= 20; b++) { const p = pois(lu, a) * pois(lt, b); if (a > b) pw += p; else if (a === b) pd += p; else pl += p; grid.push([a, b, p]); }
-  const line = Math.max(2.5, Math.round(lu + lt) - 0.5); let over = 0; grid.forEach(([a, b, p]) => { if (a + b > line) over += p; });
-  const exact = grid.filter(([a, b]) => a <= 9 && b <= 9).sort((x, y) => y[2] - x[2]).slice(0, 9).map(([a, b, p]) => ({ pick: a + '-' + b, label: (m.home ? a + '–' + b : b + '–' + a), odds: odd(p, 1.25) }));
+  let lh = (per(h, 'gf', avgGf) + per(a, 'ga', avgGf)) / 2 * 1.08, la = (per(a, 'gf', avgGf) + per(h, 'ga', avgGf)) / 2;
+  lh = Math.max(0.6, Math.min(12, lh)); la = Math.max(0.6, Math.min(12, la));
+  let p1 = 0, px = 0, p2 = 0; const grid = [];
+  for (let x = 0; x <= 20; x++) for (let y = 0; y <= 20; y++) { const p = pois(lh, x) * pois(la, y); if (x > y) p1 += p; else if (x === y) px += p; else p2 += p; grid.push([x, y, p]); }
+  const line = Math.max(2.5, Math.round(lh + la) - 0.5); let over = 0; grid.forEach(([x, y, p]) => { if (x + y > line) over += p; });
+  const exact = grid.filter(([x, y]) => x <= 9 && y <= 9).sort((u, v) => v[2] - u[2]).slice(0, 9).map(([x, y, p]) => ({ pick: x + '-' + y, label: x + '–' + y, odds: odd(p, 1.25) }));
+  const win = (t) => (isUs(t) ? 'Vincono i Tigers' : 'Vince ' + shortName(t));
   return [
-    { id: '1x2', title: 'Esito finale', picks: [{ pick: 'W', label: 'Vincono i Tigers', odds: odd(pw) }, { pick: 'D', label: 'Pareggio', odds: odd(pd) }, { pick: 'L', label: 'Vince ' + m.opponent, odds: odd(pl) }] },
+    { id: '1x2', title: 'Esito finale', picks: [{ pick: '1', label: win(m.homeTeam), odds: odd(p1) }, { pick: 'X', label: 'Pareggio', odds: odd(px) }, { pick: '2', label: win(m.awayTeam), odds: odd(p2) }] },
     { id: 'ou', title: 'Gol totali', line, picks: [{ pick: 'O', label: 'Più di ' + String(line).replace('.', ','), odds: odd(over) }, { pick: 'U', label: 'Meno di ' + String(line).replace('.', ','), odds: odd(1 - over) }] },
     { id: 'cs', title: 'Risultato esatto', picks: exact },
   ];
 }
+const isUs = (t) => /tigers/i.test(t || '');
+const shortName = (t) => (isUs(t) ? 'Tigers' : String(t || '').replace(/\s+(A\.?S\.?D\.?|S\.?S\.?D\.?)$/i, '').trim());
+const giornata = (code) => { const n = +String(code || '').replace(/^\D*\d*[A-Z]/, ''); return n ? Math.ceil(n / 6) : 0; };
+/* tutte le partite del girone: calendario CSI (con i nomi delle squadre, se la lettura li ha) + le nostre dall'app (orari aggiornati, partite annullate) */
+async function fixtures(env) {
+  const csi = await csiData(env), ms = await matches(env), out = {};
+  const sc = (csi && csi.scores) || {}, teams = (csi && csi.teams) || {};
+  for (const [code, t] of Object.entries(teams)) {
+    if (!t || !t[0] || !t[1]) continue; const s = sc[code] || [];
+    out['csi-' + code] = { id: 'csi-' + code, code, giornata: giornata(code), date: s[2] || t[2], time: s[3] || t[3], homeTeam: t[0], awayTeam: t[1], score: s[0] != null ? [s[0], s[1]] : null, status: s[0] != null ? 'played' : 'scheduled' };
+  }
+  for (const m of ms) {
+    if (m.phase === 'Amichevole' || !m.date) continue;
+    const id = m.code ? 'csi-' + m.code : m.id, prev = out[id] || {};
+    const us = 'Tigers', homeTeam = m.home ? us : m.opponent, awayTeam = m.home ? m.opponent : us;
+    let score = prev.score || null;
+    if (m.status === 'played' && m.our != null && m.their != null) score = m.home ? [m.our, m.their] : [m.their, m.our];
+    else if (!score && m.code && sc[m.code] && sc[m.code][0] != null) score = [sc[m.code][0], sc[m.code][1]];
+    out[id] = { ...prev, id, ref: m.id, code: m.code, giornata: giornata(m.code) || prev.giornata || 0, date: m.date, time: m.time, homeTeam: prev.homeTeam && isUs(prev.homeTeam) === !!m.home ? prev.homeTeam : homeTeam, awayTeam: prev.awayTeam && isUs(prev.awayTeam) === !m.home ? prev.awayTeam : awayTeam, status: m.status === 'cancelled' ? 'cancelled' : score ? 'played' : m.status, score, tigers: true };
+  }
+  return Object.values(out).map((f) => ({ ...f, tigers: f.tigers || isUs(f.homeTeam) || isUs(f.awayTeam), at: romeTime(f.date, f.time) }));
+}
 async function betBoard(env) {
   const csi = await csiData(env), rows = (csi && csi.standings) || [], now = Date.now();
-  const list = (await matches(env)).filter((m) => m.status === 'scheduled' && m.date && m.phase !== 'Amichevole').map((m) => ({ ...m, at: romeTime(m.date, m.time) })).filter((m) => m.at > now).sort((a, b) => a.at - b.at);
-  return list.map((m) => ({ id: m.id, date: m.date, time: m.time, opponent: m.opponent, home: !!m.home, round: m.round, closes: m.at, markets: marketsFor(m, rows) }));
+  const list = (await fixtures(env)).filter((f) => f.status === 'scheduled' && f.date && f.at > now).sort((a, b) => a.giornata - b.giornata || a.at - b.at);
+  return list.map((f) => ({ id: f.id, date: f.date, time: f.time, giornata: f.giornata, homeTeam: f.homeTeam, awayTeam: f.awayTeam, tigers: !!f.tigers, closes: f.at, markets: marketsFor(f, rows) }));
 }
-function scoreOf(m, csi) {
-  if (m.status === 'played' && m.our != null && m.their != null) return [m.our, m.their];
-  const sc = csi && csi.scores && m.code && csi.scores[m.code];
-  if (sc && sc[0] != null) return m.home ? [sc[0], sc[1]] : [sc[1], sc[0]];
-  return null;
-}
-const betWins = (b, us, them) => (b.market === '1x2' ? b.pick === (us > them ? 'W' : us === them ? 'D' : 'L') : b.market === 'ou' ? (b.pick === 'O' ? us + them > b.line : us + them < b.line) : b.market === 'cs' ? b.pick === us + '-' + them : false);
+/* risultato in ordine casa–ospiti; le giocate fatte prima del girone completo usavano W/D/L dal punto di vista dei Tigers */
+const betWins = (b, f, [x, y]) => {
+  if (b.market === '1x2') { if (/^[WDL]$/.test(b.pick)) { const [us, them] = isUs(f.homeTeam) ? [x, y] : [y, x]; return b.pick === (us > them ? 'W' : us === them ? 'D' : 'L'); } return b.pick === (x > y ? '1' : x === y ? 'X' : '2'); }
+  if (b.market === 'ou') return b.pick === 'O' ? x + y > b.line : x + y < b.line;
+  if (b.market === 'cs') return b.pick === x + '-' + y;
+  return false;
+};
 async function settleBets(env) {
   const { results: open } = await env.DB.prepare("SELECT * FROM bets WHERE status='open'").all(); if (!open.length) return;
-  const csi = await csiData(env), ms = await matches(env), byId = Object.fromEntries(ms.map((m) => [m.id, m]));
+  const byId = Object.fromEntries((await fixtures(env)).map((f) => [f.id, f]));
   const paid = {};
   for (const b of open) {
-    const m = byId[b.match]; if (!m) continue;
-    if (m.status === 'cancelled') { await env.DB.batch([env.DB.prepare("UPDATE bets SET status='void',payout=stake,settled=? WHERE id=?").bind(Date.now(), b.id), env.DB.prepare('UPDATE wallets SET credits=credits+? WHERE id=?').bind(b.stake, b.wallet)]); continue; }
-    const sc = scoreOf(m, csi); if (!sc) continue;
-    const win = betWins(b, sc[0], sc[1]), pay = win ? Math.floor(b.stake * b.odds) : 0;
-    await env.DB.batch([env.DB.prepare('UPDATE bets SET status=?,payout=?,settled=?,result=? WHERE id=?').bind(win ? 'won' : 'lost', pay, Date.now(), sc[0] + '-' + sc[1], b.id),
+    const f = byId[b.match]; if (!f) continue;
+    if (f.status === 'cancelled') { await env.DB.batch([env.DB.prepare("UPDATE bets SET status='void',payout=stake,settled=? WHERE id=?").bind(Date.now(), b.id), env.DB.prepare('UPDATE wallets SET credits=credits+? WHERE id=?').bind(b.stake, b.wallet)]); continue; }
+    if (!f.score) continue;
+    const win = betWins(b, f, f.score), pay = win ? Math.floor(b.stake * b.odds) : 0;
+    await env.DB.batch([env.DB.prepare('UPDATE bets SET status=?,payout=?,settled=?,result=? WHERE id=?').bind(win ? 'won' : 'lost', pay, Date.now(), f.score[0] + '-' + f.score[1], b.id),
       env.DB.prepare('UPDATE wallets SET credits=credits+?,won=won+?,lost=lost+? WHERE id=?').bind(pay, win ? 1 : 0, win ? 0 : 1, b.wallet)]);
     if (win) paid[b.wallet] = (paid[b.wallet] || 0) + pay;
   }
@@ -255,7 +278,7 @@ async function handle(req, env) {
       if (!Number.isInteger(stake) || stake < 1 || stake > BET.maxStake) return J({ error: `Puntata da 1 a ${BET.maxStake} crediti` }, 400);
       const r = await env.DB.prepare('UPDATE wallets SET credits=credits-? WHERE id=? AND credits>=?').bind(stake, id, stake).run();
       if (!r.meta.changes) return J({ error: 'Crediti insufficienti' }, 400);
-      const title = m.home ? 'Tigers – ' + m.opponent : m.opponent + ' – Tigers';
+      const title = shortName(m.homeTeam) + ' – ' + shortName(m.awayTeam);
       await env.DB.prepare('INSERT INTO bets(wallet,match,title,market,pick,label,line,stake,odds,status,payout,at) VALUES(?,?,?,?,?,?,?,?,?,?,0,?)').bind(id, m.id, title, mk.id, pk.pick, mk.title + ': ' + pk.label, mk.line || null, stake, pk.odds, 'open', Date.now()).run();
       w = await env.DB.prepare('SELECT * FROM wallets WHERE id=?').bind(id).first();
     }
