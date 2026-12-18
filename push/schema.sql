@@ -6,3 +6,7 @@ CREATE TABLE IF NOT EXISTS votes (match TEXT, voter TEXT, player TEXT, at INTEGE
 CREATE TABLE IF NOT EXISTS games (id INTEGER PRIMARY KEY AUTOINCREMENT, shooter TEXT, keeper TEXT, goals INTEGER, dev TEXT, at INTEGER);
 CREATE INDEX IF NOT EXISTS games_at ON games(at);
 CREATE INDEX IF NOT EXISTS games_dev ON games(dev, at);
+CREATE TABLE IF NOT EXISTS wallets (id TEXT PRIMARY KEY, name TEXT, player TEXT, credits INTEGER, created INTEGER, bonus_day TEXT, won INTEGER DEFAULT 0, lost INTEGER DEFAULT 0);
+CREATE TABLE IF NOT EXISTS bets (id INTEGER PRIMARY KEY AUTOINCREMENT, wallet TEXT, match TEXT, title TEXT, market TEXT, pick TEXT, label TEXT, line REAL, stake INTEGER, odds REAL, status TEXT DEFAULT 'open', payout INTEGER DEFAULT 0, result TEXT, at INTEGER, settled INTEGER);
+CREATE INDEX IF NOT EXISTS bets_status ON bets(status);
+CREATE INDEX IF NOT EXISTS bets_wallet ON bets(wallet, at);

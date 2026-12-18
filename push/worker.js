@@ -52,6 +52,7 @@ async function deliver(env, msg, to, key) {
   if (key) { const r = await env.DB.prepare('INSERT OR IGNORE INTO sent(key,at) VALUES(?,?)').bind(key, Date.now()).run(); if (!r.meta.changes) return { skipped: true }; }
   let q = 'SELECT * FROM subs', args = [];
   if (to === 'players') q += " WHERE player<>''";
+  else if (to && to.bettors) q += ' WHERE id IN (SELECT id FROM wallets)';
   else if (Array.isArray(to)) { if (!to.length) return { sent: 0 }; q += ' WHERE player IN (' + to.map(() => '?').join(',') + ')'; args = to; }
   const { results } = await env.DB.prepare(q).bind(...args).all();
   const out = await Promise.allSettled(results.map((s) => pushOne(env, s, msg)));
@@ -79,7 +80,7 @@ async function matches(env) {
   do {
     const r = await fetch(`https://firestore.googleapis.com/v1/projects/${env.FB_PROJECT}/databases/(default)/documents/matches?pageSize=300&key=${env.FB_KEY}` + (page ? '&pageToken=' + page : ''));
     if (!r.ok) break; const j = await r.json();
-    (j.documents || []).forEach((d) => { const f = d.fields || {}; out.push({ id: d.name.split('/').pop(), date: fv(f.date), time: fv(f.time), opponent: fv(f.opponent), venue: fv(f.venue), home: fv(f.home), status: fv(f.status) }); });
+    (j.documents || []).forEach((d) => { const f = d.fields || {}; out.push({ id: d.name.split('/').pop(), date: fv(f.date), time: fv(f.time), opponent: fv(f.opponent), venue: fv(f.venue), home: fv(f.home), status: fv(f.status), our: fv(f.ourScore), their: fv(f.theirScore), code: fv(f.sourceCode), round: fv(f.round), phase: fv(f.phase) }); });
     page = j.nextPageToken || '';
   } while (page);
   return out;
@@ -139,6 +140,75 @@ async function gameRank(env) {
 }
 
 /* ---------- richieste dall'app ---------- */
+/* ---------- QUINTO BET: scommesse per gioco con crediti finti ----------
+   Si gioca solo con le notifiche attive: il portafoglio è legato all'iscrizione del telefono (subs.id).
+   Quote calcolate dalla classifica CSI (gol fatti e subiti a partita, modello di Poisson), bloccate al momento della giocata.
+   Ogni domenica +5 crediti a tutti; le giocate si pagano quando la partita ha il risultato. Niente soldi veri, mai. */
+const BET = { start: 5, weekly: 5, maxStake: 50, margin: 1.08 };
+const RANK_MS = 60000; let csiCache = null;
+async function csiData(env) {
+  if (csiCache && csiCache.t > Date.now() - RANK_MS) return csiCache.d;
+  const d = await fetch(env.SITE.replace(/\/$/, '') + '/csi.json', { cf: { cacheTtl: 300 } }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  csiCache = { t: Date.now(), d }; return d;
+}
+const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+function teamRow(rows, name) { const n = norm(name); return rows.find((r) => norm(r.name) === n) || rows.find((r) => norm(r.name).includes(n) || n.includes(norm(r.name))) || null; }
+const pois = (l, k) => { let f = 1; for (let i = 2; i <= k; i++) f *= i; return Math.exp(-l) * Math.pow(l, k) / f; };
+const odd = (p, m = BET.margin) => Math.max(1.1, Math.min(25, Math.round((1 / Math.max(p, 0.01) / m) * 20) / 20));
+function marketsFor(m, rows) {
+  const us = rows.find((r) => /tigers/i.test(r.name)), them = teamRow(rows, m.opponent);
+  const per = (r, k, d) => (r && r.played ? r[k] / r.played : d);
+  const avgGf = rows.length ? rows.reduce((s, r) => s + (r.played ? r.gf / r.played : 0), 0) / rows.length : 4;
+  let lu = (per(us, 'gf', avgGf) + per(them, 'ga', avgGf)) / 2, lt = (per(them, 'gf', avgGf) + per(us, 'ga', avgGf)) / 2;
+  if (m.home) lu *= 1.08; else lt *= 1.08;
+  lu = Math.max(0.6, Math.min(12, lu)); lt = Math.max(0.6, Math.min(12, lt));
+  let pw = 0, pd = 0, pl = 0; const grid = [];
+  for (let a = 0; a <= 20; a++) for (let b = 0; b <= 20; b++) { const p = pois(lu, a) * pois(lt, b); if (a > b) pw += p; else if (a === b) pd += p; else pl += p; grid.push([a, b, p]); }
+  const line = Math.max(2.5, Math.round(lu + lt) - 0.5); let over = 0; grid.forEach(([a, b, p]) => { if (a + b > line) over += p; });
+  const exact = grid.filter(([a, b]) => a <= 9 && b <= 9).sort((x, y) => y[2] - x[2]).slice(0, 9).map(([a, b, p]) => ({ pick: a + '-' + b, label: (m.home ? a + '–' + b : b + '–' + a), odds: odd(p, 1.25) }));
+  return [
+    { id: '1x2', title: 'Esito finale', picks: [{ pick: 'W', label: 'Vincono i Tigers', odds: odd(pw) }, { pick: 'D', label: 'Pareggio', odds: odd(pd) }, { pick: 'L', label: 'Vince ' + m.opponent, odds: odd(pl) }] },
+    { id: 'ou', title: 'Gol totali', line, picks: [{ pick: 'O', label: 'Più di ' + String(line).replace('.', ','), odds: odd(over) }, { pick: 'U', label: 'Meno di ' + String(line).replace('.', ','), odds: odd(1 - over) }] },
+    { id: 'cs', title: 'Risultato esatto', picks: exact },
+  ];
+}
+async function betBoard(env) {
+  const csi = await csiData(env), rows = (csi && csi.standings) || [], now = Date.now();
+  const list = (await matches(env)).filter((m) => m.status === 'scheduled' && m.date && m.phase !== 'Amichevole').map((m) => ({ ...m, at: romeTime(m.date, m.time) })).filter((m) => m.at > now).sort((a, b) => a.at - b.at);
+  return list.map((m) => ({ id: m.id, date: m.date, time: m.time, opponent: m.opponent, home: !!m.home, round: m.round, closes: m.at, markets: marketsFor(m, rows) }));
+}
+function scoreOf(m, csi) {
+  if (m.status === 'played' && m.our != null && m.their != null) return [m.our, m.their];
+  const sc = csi && csi.scores && m.code && csi.scores[m.code];
+  if (sc && sc[0] != null) return m.home ? [sc[0], sc[1]] : [sc[1], sc[0]];
+  return null;
+}
+const betWins = (b, us, them) => (b.market === '1x2' ? b.pick === (us > them ? 'W' : us === them ? 'D' : 'L') : b.market === 'ou' ? (b.pick === 'O' ? us + them > b.line : us + them < b.line) : b.market === 'cs' ? b.pick === us + '-' + them : false);
+async function settleBets(env) {
+  const { results: open } = await env.DB.prepare("SELECT * FROM bets WHERE status='open'").all(); if (!open.length) return;
+  const csi = await csiData(env), ms = await matches(env), byId = Object.fromEntries(ms.map((m) => [m.id, m]));
+  const paid = {};
+  for (const b of open) {
+    const m = byId[b.match]; if (!m) continue;
+    if (m.status === 'cancelled') { await env.DB.batch([env.DB.prepare("UPDATE bets SET status='void',payout=stake,settled=? WHERE id=?").bind(Date.now(), b.id), env.DB.prepare('UPDATE wallets SET credits=credits+? WHERE id=?').bind(b.stake, b.wallet)]); continue; }
+    const sc = scoreOf(m, csi); if (!sc) continue;
+    const win = betWins(b, sc[0], sc[1]), pay = win ? Math.floor(b.stake * b.odds) : 0;
+    await env.DB.batch([env.DB.prepare('UPDATE bets SET status=?,payout=?,settled=?,result=? WHERE id=?').bind(win ? 'won' : 'lost', pay, Date.now(), sc[0] + '-' + sc[1], b.id),
+      env.DB.prepare('UPDATE wallets SET credits=credits+?,won=won+?,lost=lost+? WHERE id=?').bind(pay, win ? 1 : 0, win ? 0 : 1, b.wallet)]);
+    if (win) paid[b.wallet] = (paid[b.wallet] || 0) + pay;
+  }
+  for (const [w, c] of Object.entries(paid)) { const s = await env.DB.prepare('SELECT * FROM subs WHERE id=?').bind(w).first(); if (s) await pushOne(env, s, { t: 'Giocata vincente!', b: `+${c} crediti su Quinto Bet`, u: '#scommesse', tag: 'bet-' + w }).catch(() => {}); }
+}
+const romeDay = (ms) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Rome', year: 'numeric', month: '2-digit', day: '2-digit' }).format(ms);
+const romeWeekday = (ms) => new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Rome', weekday: 'short' }).format(ms);
+async function weeklyBonus(env) {
+  const now = Date.now(); if (romeWeekday(now) !== 'Sun') return;
+  const day = romeDay(now);
+  const r = await env.DB.prepare('UPDATE wallets SET credits=credits+?, bonus_day=? WHERE bonus_day IS NULL OR bonus_day<>?').bind(BET.weekly, day, day).run();
+  if (r.meta.changes) await deliver(env, { t: 'Quinto Bet', b: `È domenica: +${BET.weekly} crediti per le tue giocate`, u: '#scommesse', tag: 'bet-bonus' }, { bettors: true }, 'betbonus:' + day).catch(() => {});
+}
+async function betRank(env) { const { results } = await env.DB.prepare('SELECT name, credits, won, lost FROM wallets ORDER BY credits DESC, won DESC, created ASC LIMIT 30').all(); return results; }
+
 const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET,POST,OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type,Authorization', 'Access-Control-Max-Age': '86400' };
 const J = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { ...CORS, 'Content-Type': 'application/json' } });
 const str = (v, n = 200) => typeof v === 'string' ? v.slice(0, n) : '';
@@ -158,6 +228,40 @@ async function handle(req, env) {
     return J({ ok: true, rank: await gameRank(env) });
   }
   if (p === '/game/rank') return J({ rank: await gameRank(env) });
+  /* Quinto Bet */
+  if (p === '/bet/board' && req.method === 'GET') return J({ matches: await betBoard(env), rank: await betRank(env), weekly: BET.weekly });
+  if (p.startsWith('/bet/') && req.method === 'POST') {
+    const id = await sha(str(body.endpoint, 1000));
+    const sub = await env.DB.prepare('SELECT * FROM subs WHERE id=?').bind(id).first();
+    if (!sub) return J({ error: 'Attiva le notifiche per giocare' }, 403);
+    let w = await env.DB.prepare('SELECT * FROM wallets WHERE id=?').bind(id).first();
+    if (p === '/bet/join') {
+      const name = str(body.name, 24).trim().replace(/\s+/g, ' ');
+      if (!w) {
+        if (name.length < 2) return J({ error: 'Scegli un nome di almeno 2 lettere' }, 400);
+        const dup = await env.DB.prepare('SELECT 1 FROM wallets WHERE lower(name)=lower(?)').bind(name).first();
+        if (dup) return J({ error: 'Questo nome è già in uso' }, 409);
+        await env.DB.prepare('INSERT INTO wallets(id,name,player,credits,created,bonus_day,won,lost) VALUES(?,?,?,?,?,?,0,0)').bind(id, name, sub.player || '', BET.start, Date.now(), romeWeekday(Date.now()) === 'Sun' ? romeDay(Date.now()) : null).run();
+        w = await env.DB.prepare('SELECT * FROM wallets WHERE id=?').bind(id).first();
+      }
+    }
+    if (!w) return J({ wallet: null });
+    if (p === '/bet/place') {
+      const board = await betBoard(env), m = board.find((x) => x.id === str(body.match, 80));
+      if (!m || m.closes <= Date.now()) return J({ error: 'Giocate chiuse per questa partita' }, 400);
+      const mk = m.markets.find((x) => x.id === body.market), pk = mk && mk.picks.find((x) => x.pick === body.pick);
+      const stake = body.stake;
+      if (!pk) return J({ error: 'Scelta non valida' }, 400);
+      if (!Number.isInteger(stake) || stake < 1 || stake > BET.maxStake) return J({ error: `Puntata da 1 a ${BET.maxStake} crediti` }, 400);
+      const r = await env.DB.prepare('UPDATE wallets SET credits=credits-? WHERE id=? AND credits>=?').bind(stake, id, stake).run();
+      if (!r.meta.changes) return J({ error: 'Crediti insufficienti' }, 400);
+      const title = m.home ? 'Tigers – ' + m.opponent : m.opponent + ' – Tigers';
+      await env.DB.prepare('INSERT INTO bets(wallet,match,title,market,pick,label,line,stake,odds,status,payout,at) VALUES(?,?,?,?,?,?,?,?,?,?,0,?)').bind(id, m.id, title, mk.id, pk.pick, mk.title + ': ' + pk.label, mk.line || null, stake, pk.odds, 'open', Date.now()).run();
+      w = await env.DB.prepare('SELECT * FROM wallets WHERE id=?').bind(id).first();
+    }
+    const { results: bets } = await env.DB.prepare('SELECT match,title,label,stake,odds,status,payout,result,at FROM bets WHERE wallet=? ORDER BY at DESC LIMIT 30').bind(id).all();
+    return J({ wallet: { name: w.name, credits: w.credits, won: w.won, lost: w.lost }, bets });
+  }
   if (p === '/sub' && req.method === 'POST') {
     const s = body.sub || {}, k = s.keys || {};
     if (!(/^https:\/\//.test(s.endpoint || '') || (env.TEST_TOKEN && /^http:\/\/localhost:/.test(s.endpoint || ''))) || !k.p256dh || !k.auth) return J({ error: 'iscrizione non valida' }, 400);
@@ -216,5 +320,5 @@ async function handle(req, env) {
 
 export default {
   async fetch(req, env) { try { return await handle(req, env); } catch (e) { return J({ error: String(e && e.message || e) }, 500); } },
-  async scheduled(ev, env, ctx) { ctx.waitUntil(Promise.allSettled([reminders(env), closePolls(env)])); },
+  async scheduled(ev, env, ctx) { ctx.waitUntil(Promise.allSettled([reminders(env), closePolls(env), settleBets(env), weeklyBonus(env)])); },
 };

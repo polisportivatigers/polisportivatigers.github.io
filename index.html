@@ -1135,6 +1135,37 @@ html.gaming,html.gaming body{overflow:hidden}
 .subnav .mdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2EBE80;margin-left:6px;vertical-align:middle}
 .mbar.five{overflow:hidden;gap:2px}
 .mbar.five a{flex:1 1 0!important;min-width:0!important;padding-inline:2px!important;font-size:10.5px;letter-spacing:.03em}
+
+/* QUINTO BET */
+.bet-gate{gap:4px}
+.bet-join{gap:12px}.bet-h{font-family:var(--f-display);font-size:22px;text-transform:uppercase}
+.bet-wallet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.bet-wallet>div{background:var(--surface);padding:12px 14px;display:grid;gap:2px}
+.bet-wallet span{font:700 11px var(--f-data);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.bet-wallet b{font:900 34px/1 var(--f-display);font-variant-numeric:tabular-nums}
+.bet-wallet>div:first-child b{color:var(--fiamma)}
+.bet-wallet .bet-who{grid-column:1/-1;padding:8px 14px;font:700 13px var(--f-data);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.bet-match{display:grid;gap:12px}
+.bet-title{margin:0;font:900 26px/1 var(--f-display);text-transform:uppercase}
+.bet-mk{display:grid;gap:6px}
+.bet-mkt{font:700 12px var(--f-data);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.bet-picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:6px}
+.bet-picks.cs{grid-template-columns:repeat(3,minmax(0,1fr))}
+.bet-pick{display:grid;gap:2px;justify-items:center;text-align:center;padding:9px 6px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;font:600 13px/1.2 var(--f-body)}
+.bet-pick b{font:900 20px/1 var(--f-display);color:var(--fiamma);font-variant-numeric:tabular-nums}
+.bet-pick.on{border-color:var(--fiamma);background:color-mix(in srgb,var(--fiamma) 12%,var(--surface))}
+.bet-pick:disabled{cursor:default;opacity:.75}
+.bet-row{align-items:center}.bet-rv{display:grid;justify-items:end;gap:2px;text-align:right}
+.bet-st{font:700 11px var(--f-data);letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:99px;background:var(--surface-2);color:var(--muted)}
+.bet-st.won{background:#1E7A4C;color:#fff}.bet-st.lost{background:var(--bad-soft);color:var(--sconfitta)}
+.bet-rank{align-items:center}.bet-rank.me{background:color-mix(in srgb,var(--fiamma) 10%,transparent);border-radius:10px}
+.bet-pos{width:28px;font:900 22px var(--f-display);color:var(--muted);text-align:center}.bet-cr{font:900 24px var(--f-display);color:var(--fiamma);font-variant-numeric:tabular-nums}
+.bet-sl{display:grid;gap:4px}.bet-sl>b{font:900 24px/1.05 var(--f-display);text-transform:uppercase}
+.bet-stake{display:flex;align-items:center;gap:10px}.bet-stake output{min-width:3ch;text-align:center;font:900 34px var(--f-display);font-variant-numeric:tabular-nums}
+.bet-stake .btn{min-width:44px;font-size:22px}
+.bet-row{grid-template-columns:minmax(0,1fr) auto}
+.bet-row .ttl,.bet-rank .ttl{display:grid;gap:2px}
+.bet-rank{padding-inline:8px}
 </style>
 <div id="app"></div>
 <script src="https://unpkg.com/htm@3.1.1/preact/standalone.umd.js"></script>
@@ -3085,6 +3116,55 @@ function Presenze({ go, arg }) {
 }
 
 /* ---------- MVP: votazione dei tifosi ---------- */
+/* ---------- QUINTO BET: scommesse per gioco con crediti finti ----------
+   Si gioca con le notifiche attive (come giocatore o tifoso): il portafoglio è legato a questo telefono.
+   Quote, crediti e pagamenti li gestisce il postino; ogni domenica +5 crediti a tutti. Niente soldi veri. */
+IC.coin = 'M12 3a9 9 0 100 18 9 9 0 000-18zm0 4v10M9 9.5c0-1.4 1.3-2 3-2s3 .8 3 2-1.3 1.7-3 2-3 .8-3 2 1.3 2 3 2 3-.6 3-2';
+const fmtOdds = (o) => o.toFixed(2).replace('.', ',');
+const betStatus = { open: ['In corso', ''], won: ['Vinta', 'won'], lost: ['Persa', 'lost'], void: ['Annullata', ''] };
+function Scommesse({ go }) {
+  useStore();
+  const [board, setBoard] = useState(null), [me, setMe] = useState(undefined), [err, setErr] = useState('');
+  const [name, setName] = useState(''), [slip, setSlip] = useState(null), [stake, setStake] = useState(1), [busy, setBusy] = useState(false), [tab, setTab] = useState('gioca');
+  const loc = pushLocal(), on = pushSupported() && loc.on && Notification.permission === 'granted', ready = on && loc.chose;
+  const player = loc.player ? pubRoster().find((x) => x.id === loc.player) : null;
+  const call = async (path, extra = {}) => { const sub = await currentSub(); if (!sub) throw new Error('Attiva le notifiche per giocare'); return pushApi(path, { endpoint: sub.endpoint, ...extra }); };
+  const load = async () => { try { setBoard(await pushApi('/bet/board')); setErr(''); } catch (e) { setErr('Quinto Bet non risponde: riprova tra poco'); } if (ready) { try { setMe(await call('/bet/me')); } catch (e) { setMe({ wallet: null }); } } };
+  useEffect(() => { load(); }, [ready]);
+  useEffect(() => { if (player && !name) setName(player.name); }, [player && player.id]);
+  if (!pushReady()) return html`<div class="page"><${PageHead} eyebrow="Quinto Bet" title="Presto in campo."/></div>`;
+  const join = async () => { setBusy(true); try { setMe(await call('/bet/join', { name: name.trim() })); toast('Benvenuto in Quinto Bet!'); } catch (e) { toast(e.message, true); } setBusy(false); };
+  const place = async () => { setBusy(true); try { setMe(await call('/bet/place', { match: slip.m.id, market: slip.k.id, pick: slip.p.pick, stake })); toast('Giocata fatta: in bocca al lupo!'); setSlip(null); setStake(1); const b = await pushApi('/bet/board').catch(() => null); if (b) setBoard(b); } catch (e) { toast(e.message, true); } setBusy(false); };
+  const w = me && me.wallet, credits = w ? w.credits : 0, maxStake = Math.min(50, credits);
+  const title = (m) => (m.home ? 'Tigers – ' + m.opponent : m.opponent + ' – Tigers');
+  return html`<div class="page bet">
+    <${PageHead} eyebrow="Quinto Bet" title="Scommetti, ma per gioco." lead=${`Crediti finti, niente soldi veri. Ogni domenica +${(board && board.weekly) || 5} crediti a tutti.`}/>
+    ${!ready && html`<article class="card stack bet-gate"><b>Per giocare attiva le notifiche</b><span class="muted">Il tuo portafoglio di crediti è legato a questo telefono: attiva le notifiche e scegli se sei un giocatore o un tifoso.</span></article><${NotifyCard}/>`}
+    ${ready && me && !w && html`<article class="card stack bet-join">
+      <b class="bet-h">Il tuo nome in classifica</b>
+      <${Field} label=${player ? 'Sei ' + player.name + ': puoi usare il tuo nome o un soprannome' : 'Scegli un nome da tifoso'}><input id="bet-name" maxlength="24" value=${name} onInput=${(e) => setName(e.target.value)} placeholder="Es. Curva Sordio"/></${Field}>
+      <button class="btn fire" disabled=${busy || name.trim().length < 2} onClick=${join}><${Icon} n="coin"/>Entra e ricevi 5 crediti</button></article>`}
+    ${w && html`<section class="bet-wallet"><div><span>Crediti</span><b>${credits}</b></div><div><span>Vinte</span><b>${w.won}</b></div><div><span>Perse</span><b>${w.lost}</b></div><div class="bet-who">${w.name}</div></section>`}
+    ${err && html`<p class="muted">${err}</p>`}
+    <${Seg} value=${tab} onChange=${setTab} options=${[['gioca', 'Partite'], ['mie', 'Le mie giocate'], ['classifica', 'Classifica']]}/>
+    ${tab === 'gioca' && html`${board ? (board.matches.length ? board.matches.map((m) => html`<article class="card bet-match">
+        <div class="card-h"><span class="eyebrow">${m.round || ''} · ${fmtDate(m.date)} ore ${m.time || ''}</span><span class=${'pill ' + (m.home ? 'blue' : 'fire')}>${m.home ? 'In casa' : 'Trasferta'}</span></div>
+        <h3 class="bet-title">${title(m)}</h3>
+        ${m.markets.map((k) => html`<div class="bet-mk"><span class="bet-mkt">${k.title}</span><div class=${'bet-picks' + (k.id === 'cs' ? ' cs' : '')}>${k.picks.map((p) => html`<button type="button" class=${'bet-pick' + (slip && slip.m.id === m.id && slip.k.id === k.id && slip.p.pick === p.pick ? ' on' : '')} disabled=${!w} onClick=${() => { setSlip({ m, k, p }); setStake(Math.min(stake, Math.max(1, maxStake))); }}><span>${p.label}</span><b>${fmtOdds(p.odds)}</b></button>`)}</div></div>`)}
+        ${!w && html`<p class="small muted" style="margin:0">${ready ? 'Entra in Quinto Bet per giocare.' : 'Attiva le notifiche per giocare.'}</p>`}
+      </article>`) : html`<${Empty} title="Nessuna partita in programma">Le giocate si aprono per le prossime partite del campionato.</${Empty}>`) : html`<p class="muted">Carico le quote…</p>`}`}
+    ${tab === 'mie' && html`${w ? (me.bets.length ? html`<div class="list">${me.bets.map((b) => { const [lab, cls] = betStatus[b.status] || ['', '']; return html`<div class="lrow bet-row"><div class="ttl"><b>${b.label}</b><span class="small muted">${b.title}${b.result ? ' · finita ' + b.result.replace('-', '–') : ''}</span></div>
+        <div class="bet-rv"><span class=${'bet-st ' + cls}>${lab}</span><span class="small">${b.stake} × ${fmtOdds(b.odds)}${b.status === 'won' ? ' = +' + b.payout : ''}</span></div></div>`; })}</div>` : html`<p class="muted">Ancora nessuna giocata.</p>`) : html`<p class="muted">Entra in Quinto Bet per vedere le tue giocate.</p>`}`}
+    ${tab === 'classifica' && html`${board && board.rank.length ? html`<div class="list">${board.rank.map((r, i) => html`<div class=${'lrow bet-rank' + (w && r.name === w.name ? ' me' : '')}><span class="bet-pos">${i + 1}</span><div class="ttl"><b>${r.name}</b><span class="small muted">${r.won} vinte · ${r.lost} perse</span></div><b class="bet-cr">${r.credits}</b></div>`)}</div>` : html`<p class="muted">La classifica si riempie con le prime giocate.</p>`}`}
+    <p class="small muted">Quinto Bet è un gioco tra amici: i crediti non valgono nulla, non si comprano e non si convertono. Le giocate si chiudono all'inizio della partita e si pagano appena c'è il risultato.</p>
+    ${slip && html`<${Modal} title="La tua giocata" onClose=${() => setSlip(null)}>
+      <div class="stack"><div class="bet-sl"><span class="small muted">${title(slip.m)} · ${slip.k.title}</span><b>${slip.p.label}</b><span>Quota <b>${fmtOdds(slip.p.odds)}</b></span></div>
+        <div class="bet-stake"><button type="button" class="btn line" disabled=${stake <= 1} onClick=${() => setStake(stake - 1)} aria-label="Meno">−</button><output>${stake}</output><button type="button" class="btn line" disabled=${stake >= maxStake} onClick=${() => setStake(stake + 1)} aria-label="Più">+</button>
+          <button type="button" class="btn ghost sm" disabled=${maxStake < 1} onClick=${() => setStake(Math.max(1, maxStake))}>Tutto</button></div>
+        <p style="margin:0">Se vinci ricevi <b>${Math.floor(stake * slip.p.odds)} crediti</b>. Ne hai ${credits}.</p>
+        <div class="row"><button class="btn line" onClick=${() => setSlip(null)}>Annulla</button><button class="btn fire" disabled=${busy || credits < stake || stake < 1} onClick=${place}>Gioca ${stake} ${stake === 1 ? 'credito' : 'crediti'}</button></div></div></${Modal}>`}
+  </div>`;
+}
 function MvpPage({ go }) {
   useStore();
   const [d, setD] = useState(null), [err, setErr] = useState(false), [busy, setBusy] = useState(false);
@@ -4718,18 +4798,19 @@ const ROUTES = [
   ['partita', 'Centro partita', 'whistle', CentroPartita, 'Partite'], ['live', 'Live partita', 'live', Live, 'Partite'], ['statistiche', 'Statistiche', 'chart', Statistiche, 'Partite'],
   ['classifica', 'Classifica', 'trophy', Classifica, 'Campionato'], ['campionato', 'Campionato CSI', 'ball', Campionato, 'Campionato'], ['avversari', 'Avversari', 'target', Avversari, 'Campionato'],
   ['allenamenti', 'Allenamenti', 'cone', Allenamenti, 'Allenamento'], ['davide', 'Area Davide', 'board', Davide, 'Allenamento'], ['taccuino', 'Taccuino', 'note', Taccuino, 'Allenamento'],
+  ['scommesse', 'Quinto Bet', 'coin', Scommesse, 'Partite'],
   ['impostazioni', 'Impostazioni', 'gear', Impostazioni, 'Altro'],
 ];
 // pagine aperte dalle notifiche: non compaiono nei menu
 // cinque sezioni principali: le pagine restano tutte, raccolte per argomento (barra di sotto-sezioni in cima alla pagina)
 const NAV = [
   { id: 'home', label: 'Home', icon: 'home', routes: ['home', 'squadra'] },
-  { id: 'partite', label: 'Partite', icon: 'whistle', routes: ['calendario', 'partita', 'live', 'statistiche'] },
+  { id: 'partite', label: 'Partite', icon: 'whistle', routes: ['calendario', 'partita', 'live', 'statistiche', 'scommesse'] },
   { id: 'campionato', label: 'Campionato', icon: 'trophy', routes: ['classifica', 'campionato', 'avversari'] },
   { id: 'allenamenti', label: 'Allenamenti', icon: 'cone', routes: ['allenamenti', 'taccuino'] },
   { id: 'tecnica', label: 'Area tecnica', icon: 'board', routes: ['davide'] },
 ];
-const SUB_LABEL = { home: 'Panoramica', squadra: 'La squadra', calendario: 'Calendario', partita: 'Centro partita', live: 'Live', statistiche: 'Statistiche', classifica: 'Classifica', campionato: 'Campionato CSI', avversari: 'Avversari', allenamenti: 'Programma', taccuino: 'Taccuino', davide: 'Area Davide' };
+const SUB_LABEL = { home: 'Panoramica', squadra: 'La squadra', calendario: 'Calendario', partita: 'Centro partita', live: 'Live', statistiche: 'Statistiche', scommesse: 'Quinto Bet', classifica: 'Classifica', campionato: 'Campionato CSI', avversari: 'Avversari', allenamenti: 'Programma', taccuino: 'Taccuino', davide: 'Area Davide' };
 const MBAR_SHORT = { campionato: 'Campion.', allenamenti: 'Allenam.', tecnica: 'Tecnica' };
 const navOf = (route) => NAV.find((g) => g.routes.includes(route)) || null;
 // ogni sezione riapre l'ultima pagina vista al suo interno
