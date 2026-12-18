@@ -1445,7 +1445,8 @@ const profile = () => S.club.profile || SNAPSHOT.profile;
 const trainingCfg = () => profile().trainingConfig || { mondayTime: '20:30', thursdayTime: '20:00', duration: 120 };
 /* dati ufficiali CSI letti ogni sera (file csi.json pubblicato sul sito): hanno precedenza sulle correzioni manuali più vecchie */
 let CSI = null;
-async function loadCsi() { try { const r = await fetch('csi.json', { cache: 'no-cache' }); if (r.ok) { const j = await r.json(); if (j && j.checkedAt && Array.isArray(j.standings)) { CSI = j; bump(); } } } catch (e) { /* file assente: si usano i dati dell'archivio */ } }
+let CSI_SAVED = false; /* true se la rete era lenta e si stanno mostrando i dati salvati sul telefono */
+async function loadCsi() { try { const r = await fetch('csi.json', { cache: 'no-cache' }); if (r.ok) { const j = await r.json(); if (j && j.checkedAt && Array.isArray(j.standings)) { CSI = j; CSI_SAVED = r.headers.get('X-Quinto-Saved') === '1'; bump(); } } } catch (e) { /* file assente: si usano i dati dell'archivio */ } }
 const csiNewer = (than) => !!(CSI && CSI.checkedAt > (than || ''));
 function withCsi(m) {
   const sc = CSI && m.sourceCode && CSI.scores && CSI.scores[m.sourceCode];
@@ -2503,7 +2504,7 @@ function Classifica() {
   const [edit, setEdit] = useState(null);
   const checked = standingsCheckedAt();
   return html`<div class="page">
-    <${PageHead} eyebrow="Classifica" title="Ogni punto conta." lead=${`Girone unico, 12 squadre. Valori ufficiali CSI letti il ${fmtDate(String(checked).slice(0, 10), { year: true })}${String(checked).length > 10 ? ' alle ' + new Date(checked).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }) : ''}.`}>
+    <${PageHead} eyebrow="Classifica" title="Ogni punto conta." lead=${`Girone unico, 12 squadre. Valori ufficiali CSI letti il ${fmtDate(String(checked).slice(0, 10), { year: true })}${String(checked).length > 10 ? ' alle ' + new Date(checked).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }) : ''}.${CSI_SAVED ? ' Rete lenta: dati salvati sul telefono.' : ''}`}>
       <a class="btn line" href=${CSI_LEAGUE} target="_blank" rel="noopener"><${Icon} n="ext"/>Verifica sul CSI</a>
     </${PageHead}>
     <div class="tablewrap"><table>
@@ -3022,7 +3023,8 @@ const keyBytes = (b64) => { const s = (b64 + '='.repeat((4 - (b64.length % 4)) %
 async function pushApi(path, body, staff) {
   const h = { 'Content-Type': 'application/json' };
   if (staff) { const u = window.firebase && firebase.auth().currentUser; if (!u) throw new Error('Accedi come staff'); h.Authorization = 'Bearer ' + (await u.getIdToken()); }
-  const r = await fetch(PUSH.url.replace(/\/$/, '') + path, body === undefined ? { headers: h } : { method: 'POST', headers: h, body: JSON.stringify(body) });
+  const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 8000);
+  const r = await fetch(PUSH.url.replace(/\/$/, '') + path, body === undefined ? { headers: h, signal: ctl.signal } : { method: 'POST', headers: h, body: JSON.stringify(body), signal: ctl.signal }).catch((e) => { throw new Error(e.name === 'AbortError' ? 'Rete troppo lenta, riprova' : 'Nessuna connessione'); }).finally(() => clearTimeout(tm));
   const j = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(j.error || 'errore ' + r.status);
   return j;
@@ -3056,7 +3058,10 @@ async function pushResync() {
   try { const sub = await currentSub(); const loc = pushLocal(); if (sub) { await pushApi('/sub', { sub: sub.toJSON(), player: loc.player || '' }); if (!loc.on) pushSave({ ...loc, on: true }); } else if (loc.on) pushSave({ ...loc, on: false }); } catch (e) { pushSynced = false; }
 }
 // un tocco sulla notifica con l'app già aperta: il service worker chiede di andare alla pagina giusta
-if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', (e) => { const g = e.data && e.data.go; if (typeof g === 'string' && g[0] === '#') location.hash = g; });
+if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', (e) => { const d = e.data || {}, g = d.go; if (typeof g === 'string' && g[0] === '#') location.hash = g;
+  /* versione nuova scaricata in sottofondo: se l'app è appena stata aperta si ricarica, altrimenti la si vede alla prossima apertura */
+  if (d.updated && performance.now() < 15000) location.reload();
+  if (d.fresh === '/csi.json' || (typeof d.fresh === 'string' && d.fresh.endsWith('/csi.json'))) loadCsi(); });
 
 const pubRoster = () => (S.club.pubroster && S.club.pubroster.players) || [];
 const rosterName = (id) => { const p = S.players[id]; if (p) return pName(p); const r = pubRoster().find((x) => x.id === id); return r ? r.name : ''; };
@@ -3122,20 +3127,24 @@ function Presenze({ go, arg }) {
 IC.coin = 'M12 3a9 9 0 100 18 9 9 0 000-18zm0 4v10M9 9.5c0-1.4 1.3-2 3-2s3 .8 3 2-1.3 1.7-3 2-3 .8-3 2 1.3 2 3 2 3-.6 3-2';
 const fmtOdds = (o) => o.toFixed(2).replace('.', ',');
 const betStatus = { open: ['In corso', ''], won: ['Vinta', 'won'], lost: ['Persa', 'lost'], void: ['Annullata', ''] };
+const betSaved = () => { try { return JSON.parse(localStorage.getItem('quinto-bet') || '{}'); } catch (e) { return {}; } };
+const betKeep = (o) => { try { localStorage.setItem('quinto-bet', JSON.stringify({ ...betSaved(), ...o })); } catch (e) { /* memoria piena o privata */ } };
 function Scommesse({ go }) {
   useStore();
-  const [board, setBoard] = useState(null), [me, setMe] = useState(undefined), [err, setErr] = useState('');
+  const saved0 = betSaved();
+  const [board, setBoard0] = useState(saved0.board || null), [me, setMe0] = useState(saved0.me || undefined), [err, setErr] = useState(''), [savedAt, setSavedAt] = useState(0);
+  const setBoard = (b) => { setBoard0(b); betKeep({ board: b, at: Date.now() }); }, setMe = (m) => { setMe0(m); if (m && m.wallet) betKeep({ me: m }); };
   const [name, setName] = useState(''), [slip, setSlip] = useState(null), [stake, setStake] = useState(1), [busy, setBusy] = useState(false), [tab, setTab] = useState('gioca');
   const loc = pushLocal(), on = pushSupported() && loc.on && Notification.permission === 'granted', ready = on && loc.chose;
   const player = loc.player ? pubRoster().find((x) => x.id === loc.player) : null;
   const call = async (path, extra = {}) => { const sub = await currentSub(); if (!sub) throw new Error('Attiva le notifiche per giocare'); return pushApi(path, { endpoint: sub.endpoint, ...extra }); };
-  const load = async () => { try { setBoard(await pushApi('/bet/board')); setErr(''); } catch (e) { setErr('Quinto Bet non risponde: riprova tra poco'); } if (ready) { try { setMe(await call('/bet/me')); } catch (e) { setMe({ wallet: null }); } } };
+  const load = async () => { try { setBoard(await pushApi('/bet/board')); setErr(''); setSavedAt(0); } catch (e) { const sv = betSaved(); if (sv.board) setSavedAt(sv.at || 1); else setErr('Quinto Bet non risponde: riprova tra poco'); } if (ready) { try { setMe(await call('/bet/me')); } catch (e) { if (!betSaved().me) setMe0({ wallet: null }); } } };
   useEffect(() => { load(); }, [ready]);
   useEffect(() => { if (player && !name) setName(player.name); }, [player && player.id]);
   if (!pushReady()) return html`<div class="page"><${PageHead} eyebrow="Quinto Bet" title="Presto in campo."/></div>`;
   const join = async () => { setBusy(true); try { setMe(await call('/bet/join', { name: name.trim() })); toast('Benvenuto in Quinto Bet!'); } catch (e) { toast(e.message, true); } setBusy(false); };
   const place = async () => { setBusy(true); try { setMe(await call('/bet/place', { match: slip.m.id, market: slip.k.id, pick: slip.p.pick, stake })); toast('Giocata fatta: in bocca al lupo!'); setSlip(null); setStake(1); const b = await pushApi('/bet/board').catch(() => null); if (b) setBoard(b); } catch (e) { toast(e.message, true); } setBusy(false); };
-  const w = me && me.wallet, credits = w ? w.credits : 0, maxStake = Math.min(50, credits);
+  const w = ready && me && me.wallet, credits = w ? w.credits : 0, maxStake = Math.min(50, credits);
   const title = (m) => (m.home ? 'Tigers – ' + m.opponent : m.opponent + ' – Tigers');
   return html`<div class="page bet">
     <${PageHead} eyebrow="Quinto Bet" title="Scommetti, ma per gioco." lead=${`Crediti finti, niente soldi veri. Ogni domenica +${(board && board.weekly) || 5} crediti a tutti.`}/>
@@ -3146,6 +3155,7 @@ function Scommesse({ go }) {
       <button class="btn fire" disabled=${busy || name.trim().length < 2} onClick=${join}><${Icon} n="coin"/>Entra e ricevi 5 crediti</button></article>`}
     ${w && html`<section class="bet-wallet"><div><span>Crediti</span><b>${credits}</b></div><div><span>Vinte</span><b>${w.won}</b></div><div><span>Perse</span><b>${w.lost}</b></div><div class="bet-who">${w.name}</div></section>`}
     ${err && html`<p class="muted">${err}</p>`}
+    ${savedAt > 0 && html`<p class="small muted bet-saved">Rete lenta: dati salvati${savedAt > 1 ? ' alle ' + new Date(savedAt).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }) : ''}.</p>`}
     <${Seg} value=${tab} onChange=${setTab} options=${[['gioca', 'Partite'], ['mie', 'Le mie giocate'], ['classifica', 'Classifica']]}/>
     ${tab === 'gioca' && html`${board ? (board.matches.length ? board.matches.map((m) => html`<article class="card bet-match">
         <div class="card-h"><span class="eyebrow">${m.round || ''} · ${fmtDate(m.date)} ore ${m.time || ''}</span><span class=${'pill ' + (m.home ? 'blue' : 'fire')}>${m.home ? 'In casa' : 'Trasferta'}</span></div>

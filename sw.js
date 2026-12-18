@@ -1,16 +1,40 @@
 /* QUINTO · service worker: l'app si apre anche senza rete; i dati restano gestiti da Firebase. */
-const CACHE = 'quinto-v9';
+const CACHE = 'quinto-v10';
 const SHELL = ['./', './index.html', './config.js', './manifest.webmanifest', './tigers-stemma.png', './csi-logo-s.png', './icons/icon-192.png'];
 const CDN = ['unpkg.com', 'cdnjs.cloudflare.com', 'www.gstatic.com', 'fonts.googleapis.com', 'fonts.gstatic.com'];
+const tell = (msg) => self.clients.matchAll({ type: 'window' }).then((cs) => cs.forEach((c) => c.postMessage(msg)));
+const stale = (r) => { const h = new Headers(r.headers); h.set('X-Quinto-Saved', '1'); return r.blob().then((b) => new Response(b, { status: 200, headers: h })); };
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', (e) => {
   const req = e.request; if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin === location.origin) {
-    if (req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('.json') || url.pathname.endsWith('config.js')) {
-      // pagina, configurazione e dati (csi.json, trailer): prima la rete, così gli aggiornamenti arrivano subito
-      e.respondWith(fetch(req.url, { cache: 'no-store', credentials: 'same-origin' }).then((r) => { const c = r.clone(); caches.open(CACHE).then((k) => k.put(req, c)); return r; }).catch(() => caches.match(req).then((r) => r || caches.match('./index.html'))));
+    if (req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('config.js')) {
+      // pagina e configurazione: subito dalla copia sul telefono, la versione nuova si scarica in sottofondo
+      const key = url.pathname.endsWith('/') ? './index.html' : url.pathname;
+      e.respondWith(caches.match(key, { ignoreSearch: true }).then((hit) => {
+        const copy = hit && hit.clone();
+        const net = fetch(req.url, { cache: 'no-store', credentials: 'same-origin' }).then(async (r) => {
+          if (!r.ok) return r;
+          const c = await caches.open(CACHE), txt = await r.clone().text(), old = copy ? await copy.text() : null;
+          await c.put(key, r.clone());
+          if (hit && old !== txt) tell({ updated: true });
+          return r;
+        });
+        if (hit) { e.waitUntil(net.catch(() => {})); return hit; }
+        return net.catch(() => caches.match('./index.html'));
+      }));
+    } else if (url.pathname.endsWith('.json')) {
+      // dati (csi.json, trailer): la rete ha 3 secondi, poi si usa l'ultima copia e l'aggiornamento continua in sottofondo
+      e.respondWith(caches.match(req).then((hit) => {
+        const net = fetch(req.url, { cache: 'no-store', credentials: 'same-origin' }).then(async (r) => { if (r.ok) { await (await caches.open(CACHE)).put(req, r.clone()); } return r; });
+        if (!hit) return net;
+        let late = false;
+        const slow = new Promise((ok) => setTimeout(() => { late = true; ok('slow'); }, 3000));
+        e.waitUntil(net.then(() => { if (late) tell({ fresh: url.pathname }); }).catch(() => {}));
+        return Promise.race([net.catch(() => 'down'), slow]).then((r) => (r instanceof Response ? r : stale(hit)));
+      }));
     } else if (!url.pathname.endsWith('.mp4') && (!url.pathname.endsWith('.mp3') || url.pathname.endsWith('intro.mp3'))) {
       e.respondWith(caches.match(req).then((r) => r || fetch(req).then((res) => { const c = res.clone(); caches.open(CACHE).then((k) => k.put(req, c)); return res; })));
     }
