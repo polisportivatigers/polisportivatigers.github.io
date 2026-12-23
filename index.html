@@ -1256,6 +1256,25 @@ html.gaming,html.gaming body{overflow:hidden}
 .main :is(.kpi,.callout:not(.warn)){background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;padding-inline:0}
 .main .team{font-size:15px;line-height:1.25;overflow-wrap:normal}
 .main .helpgoal{text-transform:none;letter-spacing:0;font-weight:500;border-radius:28px;box-shadow:none}
+/* INTRO nello stile della Home: stesse luci e stesso campo, caratteri e pulsanti minimal */
+.in2{--f-display:'Inter Tight','Barlow',system-ui,sans-serif;--f-body:'Inter Tight','Barlow',system-ui,sans-serif;--f-data:'Inter Tight','Barlow',system-ui,sans-serif;font-family:var(--f-body)}
+.in2 .in2-h{text-transform:none;font-weight:500;letter-spacing:-.035em;line-height:1;font-size:clamp(46px,13vw,104px)}
+.in2 .in2-tag{font-weight:500;font-size:11px;letter-spacing:.14em}
+.in2 .in2-next{border:0;font-size:14px;letter-spacing:0;text-transform:none;font-weight:400}
+.in2 .in2-next b{font-weight:500}
+.in2 .in2-enter{border-radius:30px;font-weight:500;font-size:17px;text-transform:none;letter-spacing:0;padding:19px 44px;box-shadow:none}
+.in2 .in2-enter::after{display:none}
+.in2 .in2-enter .in2-lab-off{font-size:16px;letter-spacing:0}
+.in2 .in2-enter svg{width:20px;height:20px}
+.in2 .in2-enter.off{background:transparent;color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.28) inset;animation:none}
+.in2 .in2-enter.warming{background:rgba(240,78,35,.35)}
+.in2 .in2-call{background:transparent;border-color:rgba(255,255,255,.22);color:#D6D9F0;font-weight:500;text-transform:none;letter-spacing:0}
+.in2 .in2-sound{font-weight:500;text-transform:none;letter-spacing:0}
+.in2 .in2-foot{font-weight:400}
+/* la striscia sotto l'orologio non deve coprire le schermate a tutto schermo */
+body:has(.in2,.trailer,.scrim,.gameov,.onb)::before{display:none}
+.in2 .in2-h,.in2 .in2-tag{display:none}
+.in2 .brand{opacity:1}
 </style>
 <div id="app"></div>
 <script src="https://unpkg.com/htm@3.1.1/preact/standalone.umd.js"></script>
@@ -4196,149 +4215,118 @@ const INNO = { src: 'inno-loop.mp3', start:12.2657,end:66.9255,beats:[0.7, 1.39,
 // colpi reali del loop (cassa forte = esplosione della corona, colpi leggeri = piccolo scatto)
 const INNO_HITS = {"boom": [[0.615, 0.72], [1.347, 0.59], [2.38, 0.45], [3.402, 0.45], [4.098, 0.63], [5.399, 1.0], [6.42, 0.46], [8.847, 0.82], [10.205, 0.46], [11.064, 0.45], [11.564, 0.87], [12.063, 0.85], [12.945, 0.47], [13.653, 0.48], [15.314, 0.79], [16.695, 0.79], [17.705, 0.66], [21.119, 0.56], [22.094, 0.51], [22.674, 0.63], [23.475, 0.53], [24.172, 0.53], [24.706, 0.46], [25.565, 0.51], [27.934, 0.57], [28.874, 0.87], [31.022, 0.74], [32.067, 0.72], [32.74, 0.72], [33.425, 0.59], [34.424, 0.66], [35.294, 0.5], [36.664, 0.49], [38.893, 0.89], [39.578, 0.87], [40.263, 0.91], [41.111, 0.87], [41.633, 0.68], [42.655, 0.91], [44.013, 0.93], [44.582, 0.81], [45.732, 1.0], [46.556, 1.0], [47.914, 1.0], [48.437, 1.0], [49.296, 0.99], [51.177, 0.95], [52.024, 0.92], [53.371, 1.0], [54.044, 0.91], [54.567, 0.81], [56.622, 1.0], [57.469, 1.0], [58.816, 1.0], [59.35, 1.0], [60.72, 1.0], [61.568, 1.0], [62.775, 0.97], [63.286, 0.9], [63.774, 0.89], [65.353, 0.99], [66.212, 0.84]], "tap": [[0.604, 1.0], [1.207, 1.0], [1.892, 1.0], [2.357, 0.99], [2.694, 0.99], [3.042, 0.99], [3.379, 1.0], [3.727, 1.0], [4.748, 1.0], [5.422, 1.0], [7.477, 0.74], [7.825, 1.0], [8.162, 1.0], [8.499, 1.0], [9.52, 0.74], [9.857, 0.59], [10.205, 0.78], [12.899, 1.0], [13.398, 1.0], [14.199, 1.0], [14.965, 1.0], [15.314, 1.0], [16.103, 1.0], [16.66, 1.0], [17.357, 1.0], [17.717, 1.0], [22.465, 1.0], [23.301, 1.0], [23.847, 0.76], [25.972, 0.67], [27.945, 0.65], [28.967, 0.73], [29.605, 0.89], [30.348, 0.65], [31.695, 0.79], [33.762, 0.93], [34.099, 0.88], [34.447, 0.61], [35.12, 0.63], [36.153, 0.62], [36.49, 0.78], [37.175, 0.75], [37.86, 0.65], [39.219, 0.64], [39.567, 0.61], [39.915, 0.53], [40.252, 0.61], [40.937, 0.58], [43.99, 0.65], [44.35, 0.78], [45.035, 0.73], [45.372, 0.74], [45.708, 0.93], [46.057, 0.71], [47.078, 0.68], [47.763, 0.88], [48.1, 0.7], [48.448, 0.85], [48.785, 1.0], [49.133, 0.67], [49.47, 0.99], [50.329, 0.74], [51.177, 0.76], [51.513, 0.7], [51.862, 0.88], [52.198, 1.0], [53.905, 0.65], [54.242, 0.65], [54.579, 0.59], [54.927, 0.68], [55.612, 0.94], [56.123, 0.85], [56.471, 0.72], [57.156, 0.57], [57.655, 0.94], [59.199, 0.93], [59.536, 0.68], [60.047, 0.94], [60.383, 0.86], [61.417, 0.78], [61.753, 0.83], [62.613, 0.73], [63.112, 0.82], [64.482, 0.51], [64.819, 0.74], [65.167, 0.52], [67.129, 0.85]]};
 
+/* INTRO minimal: disegnata in funzione del secondo dell'inno (stesso secondo = stessa immagine) */
+function INNO_SHOW(c, W, H, t, crest) {
+  const TAU = Math.PI * 2, INK = '#08091A', PAPER = '#F4F4F7', OR = '#F04E23', MUTE = '#8A8DA6';
+  const U = Math.min(W, H * .56), M = U * .085, cx = W / 2, cy = H * .38, ty = H * .66, L = cx - U / 2 + M;
+  const k01 = (v) => Math.max(0, Math.min(1, v)), ease = (v) => 1 - Math.pow(1 - k01(v), 4), io = (v) => { v = k01(v); return v < .5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2; };
+  let last = 0; for (const b of INNO.beats) { if (b > t) break; last = b; }
+  const beat = Math.exp(-(t - last) * 7);
+  const fill = (col, a = 1) => { c.globalAlpha = a; c.fillStyle = col; c.fillRect(0, 0, W, H); c.globalAlpha = 1; };
+  const font = (s, w) => { c.font = `${w} ${s}px 'Inter Tight','Barlow',system-ui,sans-serif`; if ('letterSpacing' in c) c.letterSpacing = (s > 30 ? -.035 : s < 14 ? .16 : 0) * s + 'px'; };
+  /* riga che sale da una maschera, allineata a sinistra come nella Home */
+  const line = (s, y, size, col, t0, w = 500) => { if (t < t0) return; c.save(); font(size, w); const fit = Math.min(1, (U - M * 2) / c.measureText(s).width); font(size * fit, w);
+    c.beginPath(); c.rect(0, y - size, W, size * 1.45); c.clip(); c.fillStyle = col; c.textAlign = 'left'; c.textBaseline = 'alphabetic'; c.fillText(s, L, y + (1 - ease((t - t0) / .5)) * size * 1.2); c.restore(); };
+  const label = (s, col = OR) => line(s.toUpperCase(), ty - U * .17, 12, col, 0, 500);
+  const dot = (x, y, r, col = OR, a = 1) => { c.globalAlpha = a; c.fillStyle = col; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); c.globalAlpha = 1; };
+  const ring = (x, y, r, a, col = PAPER, w = 1, to = 1) => { if (a <= 0 || r <= 0) return; c.globalAlpha = a; c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.arc(x, y, r, -TAU / 4, -TAU / 4 + TAU * to); c.stroke(); c.globalAlpha = 1; };
+  const seg = (x1, y1, x2, y2, a, col = PAPER, w = 1) => { c.globalAlpha = a; c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); c.globalAlpha = 1; };
+  const badge = (x, y, r, a = 1) => { if (a <= 0 || !crest || !crest.width) return; c.globalAlpha = a; c.drawImage(crest, x - r, y - r, r * 2, r * 2); c.globalAlpha = 1; };
+  const court = (p, a) => { if (p <= 0) return; const w = U * .56, h = w * 1.55, x = cx - w / 2, y = cy - h / 2 - H * .02; c.save(); c.globalAlpha = a; c.strokeStyle = PAPER; c.lineWidth = 1;
+    c.setLineDash([2 * (w + h) * io(p), 9999]); c.strokeRect(x, y, w, h); c.setLineDash([]); c.restore();
+    seg(x, y + h / 2, x + w * io(p * 1.6 - .5), y + h / 2, a); ring(cx, y + h / 2, w * .17, a, PAPER, 1, io(p * 1.6 - .6)); };
+
+  fill(INK);
+  if (t < 11.38) { /* attesa: una linea disegna il campo, poi lo stemma */
+    court(t / 7, .22);
+    const a = k01((t - 7.5) / 2.5); badge(cx, cy - H * .02, U * .17 * (1 + .03 * (1 - a)), a); ring(cx, cy - H * .02, U * .23, .5 * a, OR, 1.5, io((t - 7.5) / 3.6));
+    const q = k01(t / 11); if (t < 7.6) dot(cx + Math.sin(t * 1.3) * U * .2, cy - H * .02 + Math.cos(t * .9) * U * .32, 4 + beat * 2, OR, k01(t) * (1 - k01((t - 7) / .6)));
+    line('QUINTO · POLISPORTIVA TIGERS', ty, 12, MUTE, 1.4);
+    c.globalAlpha = 1;
+  } else if (t < 13) {
+    for (let i = 0; i < 31; i++) { const x = L + i * (U - M * 2) / 30, h = (10 + U * .28 * Math.abs(Math.sin(i * .7 + t * 6)) * Math.sin(Math.PI * i / 30)) * ease((t - 11.38) / .9) * (.55 + .45 * beat); seg(x, cy - h / 2, x, cy + h / 2, 1, i % 6 === 0 ? OR : PAPER, 2); }
+    label('Il nostro inno'); line('Sale', ty, U * .15, PAPER, 11.4, 300); line('il ritmo.', ty + U * .15, U * .15, PAPER, 11.75);
+  } else if (t < 14.26) {
+    for (let i = 0; i < 13; i++) { const y = cy - U * .32 + i * U * .053, amp = beat * U * .022 * Math.sin(Math.PI * (i + .5) / 13); c.globalAlpha = .12 + .5 * Math.sin(Math.PI * (i + .5) / 13); c.strokeStyle = i === 6 ? OR : PAPER; c.lineWidth = 1.2; c.beginPath();
+      for (let x = L; x <= L + U - M * 2; x += 5) { const q = (x - L) / (U - M * 2), yy = y + Math.sin(q * 26 - t * 30) * amp * Math.sin(Math.PI * q); x === L ? c.moveTo(x, yy) : c.lineTo(x, yy); } c.stroke(); } c.globalAlpha = 1;
+    label('Il palazzetto'); line('Trema', ty, U * .15, PAPER, 13, 300); line('il parquet.', ty + U * .15, U * .15, PAPER, 13.25);
+  } else if (t < 16.94) { /* cinque punti, poi uno */
+    court(1, .16); const m = io((t - 15.56) / .7), R = U * .26, y0 = cy - H * .02;
+    const pts = Array.from({ length: 5 }, (_, i) => { const a = -TAU / 4 + i * TAU / 5 + (t - 14.26) * .25; return [cx + Math.cos(a) * R * (1 - m), y0 + Math.sin(a) * R * (1 - m)]; });
+    pts.forEach((p, i) => { const q = ease((t - 14.26 - i * .2) / .3), n = pts[(i + 1) % 5]; if (t > 14.46 + i * .2) seg(p[0], p[1], p[0] + (n[0] - p[0]) * q, p[1] + (n[1] - p[1]) * q, .3 * (1 - m)); dot(p[0], p[1], U * .022 * q, i ? PAPER : OR, 1 - m * .9); });
+    dot(cx, y0, U * .05 * ease((t - 16) / .5), OR); ring(cx, y0, U * .05 + U * .2 * ease((t - 16.1) / .8), 1 - k01((t - 16.1) / .8), OR);
+    label('La squadra');
+    if (t < 15.56) { line('Cinque', ty, U * .15, PAPER, 14.26, 300); line('in campo.', ty + U * .15, U * .15, PAPER, 14.85); }
+    else { line('Uno', ty, U * .15, PAPER, 15.56, 300); line('per tutti.', ty + U * .15, U * .15, PAPER, 15.94); }
+  } else if (t < 22.91) {
+    const y0 = cy - H * .02; for (const b of INNO.beats) if (b > t - 2 && b <= t && b > 16.9) { const q = (t - b) / 2; ring(cx, y0, U * (.06 + .42 * ease(q)), .4 * (1 - q)); }
+    if (t < 19.4) { dot(cx, y0, U * .05 * (1 + .25 * beat)); label('Il palazzetto'); line('Senti', ty, U * .15, PAPER, 16.94, 300); line('il palazzetto.', ty + U * .15, U * .15, PAPER, 17.5); }
+    else { const q = ease((t - 19.4) / 1.4); dot(cx, y0, U * .05 * (1 - q)); badge(cx, y0, U * .17 * (.9 + .1 * q) * (1 + beat * .015), q); ring(cx, y0, U * .23, .6 * q, OR, 1.5, io((t - 19.6) / 3)); line('CINQUE IN CAMPO · TUTTI DALLA STESSA PARTE', ty, 12, MUTE, 20); }
+  } else if (t < 24.11) {
+    c.strokeStyle = OR; c.lineWidth = 2; c.beginPath(); for (let x = 0; x <= W; x += 4) { const env = Math.pow(Math.sin(Math.PI * x / W), 2), y = cy + Math.sin(x / 17 - t * 12) * env * U * (.04 + .15 * beat) * ease((t - 22.91) / .4); x ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke();
+    label('Il coro'); line('Cantiamo', ty, U * .15, PAPER, 22.91, 300); line('forte.', ty + U * .15, U * .15, PAPER, 23.65);
+  } else if (t < 25.83) { /* sipario arancione */
+    const h = H * io((t - 24.11) / .45); c.fillStyle = OR; c.fillRect(0, H - h, W, h);
+    badge(cx, cy - H * .04, U * .15, k01((t - 24.6) * 3));
+    line('Siamo', ty - U * .06, U * .24, '#fff', 24.2, 300); line('i Tigers.', ty + U * .18, U * .24, '#fff', 24.5, 600);
+  } else if (t < 28.95) { /* una sola luce */
+    const q = ease((t - 25.83) / .9), g = c.createLinearGradient(0, 0, 0, ty - U * .2); g.addColorStop(0, 'rgba(255,244,220,.28)'); g.addColorStop(1, 'rgba(255,244,220,.02)'); c.fillStyle = g; c.globalAlpha = q;
+    const sw = Math.sin((t - 25.83) * .9) * U * .06; c.beginPath(); c.moveTo(cx - 3, 0); c.lineTo(cx + 3, 0); c.lineTo(cx + sw + U * .34, ty - U * .3); c.lineTo(cx + sw - U * .34, ty - U * .3); c.fill(); c.globalAlpha = 1;
+    c.save(); c.translate(cx + sw, ty - U * .3); c.scale(1, .18); dot(0, 0, U * .34, '#FFF4DC', .12 * q); c.restore(); dot(cx + sw, ty - U * .315, U * .022, OR, q);
+    label('Casa nostra'); line('Sotto le luci', ty, U * .13, PAPER, 25.83, 300); line('di Sordio.', ty + U * .15, U * .15, PAPER, 26.5);
+  } else if (t < 32.95) { /* il tiro e il cronometro */
+    const y0 = cy - H * .02, q = k01((t - 28.95) / 3.65), x = L + (U - M * 2) * q, y = y0 + U * .16 - Math.sin(Math.PI * q) * U * .42;
+    c.strokeStyle = OR; c.lineWidth = 1.5; c.beginPath(); for (let i = 0; i <= 60; i++) { const s = q * i / 60, px = L + (U - M * 2) * s, py = y0 + U * .16 - Math.sin(Math.PI * s) * U * .42; i ? c.lineTo(px, py) : c.moveTo(px, py); } c.stroke();
+    dot(x, y, U * .026); ring(L + U - M * 2, y0 + U * .16, U * .05, .6);
+    if (t < 30.39) { label('Finché si gioca'); line('Un pallone,', ty, U * .15, PAPER, 28.95, 300); }
+    else { line('0' + Math.max(0, Math.ceil(32.6 - t)) + '″', ty - U * .03, U * .34, t > 32.6 ? OR : PAPER, 30.39, 300); line('fino all’ultimo secondo.', ty + U * .14, U * .08, MUTE, 30.6); }
+    if (t > 32.6) { ring(L + U - M * 2, y0 + U * .16, U * .05 + H * ease((t - 32.6) / .35), 1, OR, 3); }
+  } else if (t < 44.6) { /* il coro: una parola, tre colori */
+    const hits = [33.01, 34.13, 34.81, 35.85, 36.85, 37.53, 38.55, 39.59, 40.27, 43.05]; let n = 0; while (n + 1 < hits.length && hits[n + 1] <= t) n++;
+    const t0 = hits[n] - .01, [bg, fg, ac] = [[OR, '#fff', INK], [INK, PAPER, OR], [PAPER, '#0B1257', OR]][n % 3]; fill(bg);
+    const size = U * .29, step = size * 1.02, y = H * .5;
+    line('Tigers', y, size, fg, t0, n % 3 === 1 ? 300 : 600); dot(L + 6, y + size * .42, 5, ac); seg(L + 24, y + size * .42, L + 24 + (U - M * 2 - 24) * ease((t - t0) / .7), y + size * .42, .7, ac, 1.5);
+    line(String(n + 1).padStart(2, '0'), y - step, 12, fg, t0, 500);
+  } else { /* finale */
+    const q = t - 44.6, y0 = cy - H * .02; court(1, .1); badge(cx, y0, U * .2 * (.94 + .06 * ease(q / .8)) * (1 + beat * .015), ease(q / .6)); ring(cx, y0, U * .27, .7, OR, 1.5, io(q / 1.4));
+    line('Forza', ty, U * .17, PAPER, 44.9, 300); line('Tigers.', ty + U * .17, U * .17, OR, 45.2);
+  }
+  if (t >= 11.38) { const p = k01((t - 11.38) / 33.2); seg(L, H - 112, L + U - M * 2, H - 112, .14, MUTE); seg(L, H - 112, L + (U - M * 2) * p, H - 112, .8, t >= 24.11 && t < 25.83 ? '#fff' : OR); }
+  if ('letterSpacing' in c) c.letterSpacing = '0px';
+}
 function Intro({ onDone }) {
-  const [phase, setPhase] = useState(''), [lit, setLit] = useState(false), [ready, setReady] = useState(false), [on, setOn] = useState(false);
-  const cv = useRef(), disc = useRef(), eqRef = useRef(), auRef = useRef(), S0 = useRef({});
+  const [ready, setReady] = useState(false), [on, setOn] = useState(false), [phase, setPhase] = useState('');
+  const cv = useRef(), au = useRef(), left = useRef(false);
   useEffect(() => {
-    const cvEl = cv.current, ctx = cvEl.getContext('2d'), discEl = disc.current, au = auRef.current;
-    const eqb = () => (eqRef.current ? [...eqRef.current.children] : []);
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let alive = true, raf = 0, ac = null, gain = null, want = true, leaving = false, lit = false, litAt = 0;
-    let volOK = true; try { au.volume = .5; volOK = Math.abs(au.volume - .5) < .01; au.volume = 1; } catch (e) { volOK = false; }
-    const wrap = () => { if (au.currentTime >= INNO.end) au.currentTime = INNO.start + (au.currentTime - INNO.end); };
-    const lights = () => { if (lit) return; lit = true; litAt = performance.now(); setLit(true); };
-    const onPlaying = () => { lights(); setOn(true); }, onPause = () => setOn(false);
-    au.addEventListener('timeupdate', wrap); au.addEventListener('playing', onPlaying); au.addEventListener('pause', onPause);
-    const graph = () => { if (ac || volOK) return; try { const AC = window.AudioContext || window.webkitAudioContext; ac = new AC(); const s = ac.createMediaElementSource(au); gain = ac.createGain(); s.connect(gain); gain.connect(ac.destination); } catch (e) { ac = null; gain = null; } };
-    const play = (touch) => { if (leaving) return; want = true; if (touch) graph(); if (ac && ac.state !== 'running') ac.resume().catch(() => {}); if (gain) gain.gain.value = 1; else if (volOK) au.volume = 1;
-      const p = au.play(); if (p && p.catch) p.catch(() => { if (touch) lights(); }); };
-    const fade = (ms) => { leaving = true; if (au.paused) return; const t0 = performance.now(), v0 = gain ? gain.gain.value : au.volume; const st = () => { const k = Math.min(1, (performance.now() - t0) / ms), v = v0 * (1 - k) * (1 - k); if (gain) gain.gain.value = v; else if (volOK) au.volume = v; if (k < 1) requestAnimationFrame(st); else au.pause(); }; st(); };
-    Object.assign(S0.current, {
-      tap: () => { if (leaving) return; if (want && au.paused) play(true); else lights(); },
-      toggle: () => { if (au.paused) play(true); else { want = false; au.pause(); } },
-      fade,
-    });
-let W=0,H=0,vert=true,sc=1,ox=0,oy=0,mx=0,my=0;const Lm=40,Wm=20;
-function size(){const d=Math.min(2,devicePixelRatio||1);W=cvEl.clientWidth||innerWidth;H=cvEl.clientHeight||innerHeight;cvEl.width=W*d;cvEl.height=H*d;ctx.setTransform(d,0,0,d,0,0);vert=H>=W;const lw=vert?Wm:Lm,lh=vert?Lm:Wm;sc=Math.min(W*.92/lw,H*.9/lh);ox=(W-lw*sc)/2;oy=(H-lh*sc)/2}
-addEventListener('resize',size);size();
-// la tela segue la sua misura vera (sull'iPhone installato è più alta di innerHeight): così la corona resta sullo stemma
-const ro=window.ResizeObserver?new ResizeObserver(()=>size()):null;if(ro)ro.observe(cvEl);
-const move=(e)=>{mx=e.clientX/W-.5;my=e.clientY/H-.5};addEventListener('pointermove',move);
-const P=(x,y)=>vert?[ox+x*sc,oy+y*sc]:[ox+(Lm-y)*sc,oy+x*sc];
-const rnd=(a,b)=>a+Math.random()*(b-a);
-const base=[[10,37.2],[10,29],[3.5,21],[16.5,21],[10,11]],opp=[[10,2.6],[10,9],[5,15],[15,15],[10,22]];
-const us=base.map(([x,y])=>({x,y,tx:x,ty:y})),them=opp.map(([x,y])=>({x,y,tx:x,ty:y}));
-const ball={x:10,y:20,trail:[],a:1};let seq=[],step=0,t0=0,dur=1,from=null,to=null,flash=0,ph='wait',wait=0,kick=Infinity;
-function plan(){us.forEach((p,i)=>{const[bx,by]=base[i];p.tx=i?bx+rnd(-2.4,2.4):bx;p.ty=i?by+rnd(-2.5,2.5):by});them.forEach((p,i)=>{const[bx,by]=opp[i];p.tx=i?bx+rnd(-2,2):bx;p.ty=by+(i?rnd(-1.5,1.5):0)});
- const n=3+(Math.random()<.5?1:0);let cur=Math.random()<.5?1:0;seq=[cur];for(let k=0;k<n;k++){let nx;do{nx=1+Math.floor(Math.random()*4)}while(nx===cur||(k===n-1&&nx===1));seq.push(nx);cur=nx}step=0}
-function leg(now){const b=seq[step+1];from={x:ball.x,y:ball.y};if(b==null){to={x:rnd(8.6,11.4),y:-.4,shot:true};dur=.55}else{const q=us[b];q.tx+=rnd(-1.2,1.2);q.ty-=rnd(.5,2.2);to={x:q.tx,y:q.ty};dur=.75+Math.hypot(to.x-from.x,to.y-from.y)*.028}t0=now;ph='pass'}
-const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
-plan();
-// calcio d'inizio: la palla parte dal centro verso il primo giocatore dell'azione
-function line(pts,close){ctx.beginPath();pts.forEach(([x,y],i)=>{const[X,Y]=P(x,y);i?ctx.lineTo(X,Y):ctx.moveTo(X,Y)});if(close)ctx.closePath();ctx.stroke()}
-function arc(cx,cy,r){ctx.beginPath();for(let k=0;k<=40;k++){const a=Math.PI*2*k/40;const[X,Y]=P(cx+Math.cos(a)*r,cy+Math.sin(a)*r);k?ctx.lineTo(X,Y):ctx.moveTo(X,Y)}ctx.stroke()}
-function area(y,dir){ctx.beginPath();for(let k=0;k<=20;k++){const t=Math.PI/2*k/20;const[X,Y]=P(8.42-Math.sin(t)*6,y+dir*Math.cos(t)*6);k?ctx.lineTo(X,Y):ctx.moveTo(X,Y)}for(let k=20;k>=0;k--){const t=Math.PI/2*k/20;const[X,Y]=P(11.58+Math.sin(t)*6,y+dir*Math.cos(t)*6);ctx.lineTo(X,Y)}ctx.stroke()}
-function dot(x,y,r,col,glow){const[X,Y]=P(x,y);if(glow){const g=ctx.createRadialGradient(X,Y,0,X,Y,r*4);g.addColorStop(0,glow);g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(X,Y,r*4,0,7);ctx.fill()}ctx.fillStyle=col;ctx.beginPath();ctx.arc(X,Y,r,0,7);ctx.fill()}
-function pulseAt(t){if(!(t>=0))return 0;const b=INNO.beats;let lo=0,hi=b.length-1,i=-1;while(lo<=hi){const m=(lo+hi)>>1;if(b[m]<=t){i=m;lo=m+1}else hi=m-1}if(i<0)return 0;const e=INNO.energy[Math.min(INNO.energy.length-1,Math.floor(t*2))]||0;return Math.exp(-(t-b[i])*7)*Math.max(0,e-.35)/.65}
-// fari: quattro angoli che si accendono uno dopo l'altro
-// fari a ioduri metallici: scatto del relè con qualche sfarfallio, poi luce fredda e debole che in 2 secondi si scalda
-const rr=(a,b)=>a+Math.random()*(b-a);
-const lamps=[[.04,.02],[.96,.02],[.04,.98],[.96,.98]].sort(()=>Math.random()-.5).map(([x,y],i)=>({x,y,delay:i*rr(.28,.45)+rr(0,.12),warm:rr(1.6,2.4),
-  flick:[[0,.9],[.05,0],[.11,.55],[.15,0],[.24,.35]].slice(0,3+Math.floor(Math.random()*3))}));
-const lampLevel=(l,t)=>{const s=t-l.delay;if(s<0)return 0;const fe=.32;if(s<fe){let v=0;for(const[a,b]of l.flick)if(s>=a)v=b;return v}
-  const k=Math.min(1,(s-fe)/l.warm);return .18+.82*(1-Math.pow(1-k,2.2))*(k<1?(.97+.03*Math.sin(s*60)):1)};
-const warmOf=(l,t)=>Math.min(1,Math.max(0,(t-l.delay-.32)/l.warm));
-let last=performance.now(),pulse=0,light=0,lastT=-1,fk=[],dir=1,rot=0,rot2=0,wave=0,cor=0;
-const rootEl=cvEl.parentElement;
-function frame(now){if(!alive)return;const dt=Math.min(.05,(now-last)/1000);last=now;
- const since=lit?(now-litAt)/1000:-1;
- const lv=lamps.map(l=>lit?lampLevel(l,since):0);
- light=lv.reduce((a,b)=>a+b,0)/lamps.length;
- if(lit&&light>.72&&kick===Infinity){kick=now+250;setReady(true)}
- rootEl.style.setProperty('--lux',light.toFixed(3));
- const t=!au.paused?au.currentTime:-1,pt=pulseAt(t);pulse+=(pt-pulse)*(pt>pulse?.6:.2);
- eqb().forEach((b,i)=>{b.style.height=(!au.paused?3+11*Math.min(1,pulseAt(t-i*.06)+.15+.25*Math.abs(Math.sin(now/180+i))):3)+'px'});
- if(!reduce){
-  if(ph==='wait'&&lit&&now>kick){ball.x=10;ball.y=20;ball.a=1;ball.trail.length=0;from={x:10,y:20};const q=us[seq[0]];to={x:q.x,y:q.y};dur=.9;t0=now;ph='kick'}
-  if(ph==='kick'){const k=Math.min(1,(now-t0)/1000/dur),e=ease(k);ball.x=from.x+(to.x-from.x)*e;ball.y=from.y+(to.y-from.y)*e;if(k>=1){ph='reset';wait=now+250}}
-  if(ph==='reset'&&now>wait)leg(now);
-  if(ph==='pass'){const k=Math.max(0,Math.min(1,(now-t0)/1000/dur)),e=ease(k);const bend=to.shot?0:.12,nx=-(to.y-from.y)*bend,ny=(to.x-from.x)*bend;ball.x=from.x+(to.x-from.x)*e+nx*Math.sin(Math.PI*e);ball.y=from.y+(to.y-from.y)*e+ny*Math.sin(Math.PI*e);
-   if(k>=1){if(to.shot){flash=1;ph='goal';wait=now+1500}else{step++;leg(now+120);t0=now+120}}}
-  if(ph==='goal'){ball.a=Math.max(0,ball.a-dt*2.5);if(now>wait){plan();ph='back';wait=now+1300}}
-  if(ph==='back'){const q=us[seq[0]];ball.x=q.x;ball.y=q.y+.6;ball.trail.length=0;ball.a=Math.min(1,ball.a+dt*1.5);if(now>wait){ph='reset';wait=now+300}}
-  const idle=!lit?Math.sin(now/700):0;
-  us.forEach((p,i)=>{p.x+=(p.tx-p.x)*Math.min(1,dt*1.6);p.y+=(p.ty+(i?idle*.15:0)-p.y)*Math.min(1,dt*1.6)});
-  them.forEach((p,i)=>{const fx=i?p.tx+(ball.x-10)*.35:10+(ball.x-10)*.25,fy=i?p.ty+(ball.y-p.ty)*.12:p.ty;p.x+=(fx-p.x)*Math.min(1,dt*1.2);p.y+=(fy-p.y)*Math.min(1,dt*1.2)});
-  if(ph==='pass'||ph==='kick'){ball.trail.push([ball.x,ball.y]);if(ball.trail.length>30)ball.trail.shift()}else if(ball.trail.length)ball.trail.shift();
-  flash=Math.max(0,flash-dt*.9)}
- const d=Math.min(2,devicePixelRatio||1);ctx.setTransform(d,0,0,d,0,0);
- const g=ctx.createRadialGradient(W*.5,H*.45,0,W*.5,H*.45,Math.max(W,H)*.75);g.addColorStop(0,'rgba(14,22,96,'+(light*.95)+')');g.addColorStop(1,'rgba(6,10,51,'+(light*.9)+')');ctx.fillStyle='#010208';ctx.fillRect(0,0,W,H);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
- // coni di luce dei fari
- lamps.forEach((l,i)=>{const v=lv[i];if(v<=0)return;const w=warmOf(l,since);const X=l.x*W,Y=l.y*H;const r=Math.max(W,H)*1.05;
-  const cr=Math.round(170+85*w),cg=Math.round(200+44*w),cb=Math.round(255-41*w);const col='rgba('+cr+','+cg+','+cb+',';
-  const gg=ctx.createRadialGradient(X,Y,0,X,Y,r);gg.addColorStop(0,col+(v*.2)+')');gg.addColorStop(.35,col+(v*.045)+')');gg.addColorStop(1,col+'0)');ctx.fillStyle=gg;ctx.fillRect(0,0,W,H);
-  const hr=Math.min(W,H)*.09;const hg=ctx.createRadialGradient(X,Y,0,X,Y,hr);hg.addColorStop(0,col+Math.min(1,v*1.1)+')');hg.addColorStop(.25,col+(v*.45)+')');hg.addColorStop(1,col+'0)');ctx.fillStyle=hg;ctx.beginPath();ctx.arc(X,Y,hr,0,7);ctx.fill()});
- ctx.save();ctx.translate(mx*-14,my*-14);
- const la=(.018+light*.13+pulse*.06*light);ctx.lineWidth=1.4;ctx.strokeStyle='rgba(255,255,255,'+la+')';ctx.lineJoin='round';
- line([[0,0],[Wm,0],[Wm,Lm],[0,Lm]],true);line([[0,Lm/2],[Wm,Lm/2]]);arc(10,20,3);area(0,1);area(Lm,-1);
- [[10,6],[10,34],[10,10],[10,30],[10,20]].forEach(([x,y])=>dot(x,y,1.8,'rgba(255,255,255,'+(la*1.4)+')'));
- ctx.lineWidth=2;ctx.strokeStyle='rgba(255,255,255,'+(la+.06+flash*.6)+')';line([[8.5,0],[8.5,-1],[11.5,-1],[11.5,0]]);ctx.strokeStyle='rgba(255,255,255,'+(la+.04)+')';line([[8.5,Lm],[8.5,Lm+1],[11.5,Lm+1],[11.5,Lm]]);
- if(flash>0){const[X,Y]=P(10,-.5);const r=sc*(3+(1-flash)*9);const gg=ctx.createRadialGradient(X,Y,0,X,Y,r);gg.addColorStop(0,'rgba(240,78,35,'+flash*.55+')');gg.addColorStop(1,'rgba(240,78,35,0)');ctx.fillStyle=gg;ctx.beginPath();ctx.arc(X,Y,r,0,7);ctx.fill()}
- ctx.lineCap='round';for(let k=1;k<ball.trail.length;k++){const a=k/ball.trail.length;ctx.strokeStyle='rgba(255,120,80,'+a*.75*ball.a+')';ctx.lineWidth=1+a*4;line([ball.trail[k-1],ball.trail[k]])}
- const pa=.1+light*.9;ctx.globalAlpha=pa;
- them.forEach(p=>dot(p.x,p.y,Math.min(8,Math.max(4,sc*.42)),'rgba(110,130,240,.55)'));
- us.forEach((p,i)=>dot(p.x,p.y,Math.min(9,Math.max(4.5,sc*.48)),i?'#F04E23':'#F5C518',i?'rgba(240,78,35,'+(.15+pulse*.3)+')':'rgba(245,197,24,.25)'));
- ctx.globalAlpha=pa*ball.a;dot(ball.x,ball.y,Math.min(5,Math.max(2.6,sc*.24)),'#fff','rgba(255,255,255,.35)');ctx.globalAlpha=1;ctx.restore();
- const v=ctx.createRadialGradient(W*.5,H*.48,0,W*.5,H*.48,Math.min(W,H)*.62);v.addColorStop(0,'rgba(2,3,16,'+(.2+light*.18)+')');v.addColorStop(1,'rgba(6,10,51,0)');ctx.fillStyle=v;ctx.fillRect(0,0,W,H);
- const vg=ctx.createRadialGradient(W*.5,H*.5,Math.min(W,H)*.35,W*.5,H*.5,Math.max(W,H)*.8);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,'+(.75-light*.45)+')');ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
- // ----- corona attorno allo stemma, sincronizzata con i colpi del brano -----
- {const en=(x)=>INNO.energy[Math.min(INNO.energy.length-1,Math.max(0,Math.floor(x*2)))]||0;
-  if(t>=0){const a=lastT,b=t;const cross=(x)=>(a<=b?(x>a&&x<=b):(x>a||x<=b));
-   if(a>=0&&(b-a<1.5||a>b)){INNO_HITS.boom.forEach(([x,st])=>{if(cross(x)){const k=st*(.45+.55*Math.min(1,Math.max(0,(en(x)-.3)/.6)));fk.push({t:now,s:k,down:true});if(k>.6)dir=-dir}});
-    INNO_HITS.tap.forEach(([x,st])=>{if(cross(x))fk.push({t:now,s:st*.55,down:false})})}
-   lastT=t}else lastT=-1;
-  cor+=((t>=0?1:0)-cor)*Math.min(1,dt*3);
-  fk=fk.filter(f=>now-f.t<900);let burst=0,thump=0;fk.forEach(f=>{const s=(now-f.t)/1000;burst=Math.max(burst,Math.exp(-s*6)*Math.cos(s*22)*(f.down?1:.45)*f.s);thump=Math.max(thump,Math.exp(-s*12)*(f.down?1:.5)*f.s)});
-  const e=t>=0?en(t):0,drop=e>.72;rot+=dt*dir*(drop?.9:.25)*(1+thump*2);rot2-=dt*(drop?1.4:.45);wave+=dt*(drop?3.2:1.6);
-  if(cor>.01){const rc=discEl.getBoundingClientRect(),cr=cvEl.getBoundingClientRect(),cx=rc.left-cr.left+rc.width/2,cy=rc.top-cr.top+rc.height/2,R=rc.width/2;
-   ctx.save();ctx.globalAlpha=cor*Math.min(1,light*1.2);ctx.lineCap='round';
-   const hg=ctx.createRadialGradient(cx,cy,R*.95,cx,cy,R*1.5);hg.addColorStop(0,'rgba(240,78,35,'+(.12+thump*.35)+')');hg.addColorStop(1,'rgba(240,78,35,0)');ctx.fillStyle=hg;ctx.beginPath();ctx.arc(cx,cy,R*1.5,0,7);ctx.fill();
-   if(burst>.25){ctx.shadowColor='rgba(255,140,60,.8)';ctx.shadowBlur=18*burst}
-   const N=64,r0=R*1.1;for(let j=0;j<N;j++){const an=rot+j/N*Math.PI*2;let wv=Math.pow(Math.max(0,Math.cos(an-wave)),3);const nz=.5+.5*Math.sin(j*2.3+now/170)*Math.sin(j*.7-now/260);
-    const len=Math.max(R*.04,R*(.1+e*.18+wv*(.25+e*.35)+nz*.08+Math.max(0,burst)*(.6+.4*nz)+Math.min(0,burst)*.2));
-    const x0=cx+Math.cos(an)*r0,y0=cy+Math.sin(an)*r0,x1=cx+Math.cos(an)*(r0+len),y1=cy+Math.sin(an)*(r0+len);
-    const gr=ctx.createLinearGradient(x0,y0,x1,y1);gr.addColorStop(0,'rgba(240,78,35,'+(.55+e*.3)+')');gr.addColorStop(1,burst>.3||wv>.6?'rgba(255,214,90,'+(.7+burst*.3)+')':'rgba(255,120,70,'+(.5+e*.3)+')');
-    ctx.strokeStyle=gr;ctx.lineWidth=Math.max(2,R*.038);ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y1);ctx.stroke()}
-   ctx.shadowBlur=0;
-   const M=32,ri=R*1.04;for(let j=0;j<M;j++){const an=rot2+j/M*Math.PI*2;const len=R*(.05+thump*.12+.04*Math.sin(j*1.9+now/140));ctx.strokeStyle='rgba(255,244,214,'+(.25+thump*.5)+')';ctx.lineWidth=Math.max(1.5,R*.02);ctx.beginPath();ctx.moveTo(cx+Math.cos(an)*ri,cy+Math.sin(an)*ri);ctx.lineTo(cx+Math.cos(an)*(ri+len),cy+Math.sin(an)*(ri+len));ctx.stroke()}
-   ctx.restore()}
-  if(!rootEl.classList.contains('go'))discEl.style.transform=reduce?'':'scale('+(1+thump*.06*cor)+') rotate('+(Math.max(0,burst)*-3*cor)+'deg)'}
- raf=requestAnimationFrame(frame)}
-    raf = requestAnimationFrame(frame);
-    play(false);
-    return () => { alive = false; cancelAnimationFrame(raf); removeEventListener('resize', size); if (ro) ro.disconnect(); removeEventListener('pointermove', move);
-      au.removeEventListener('timeupdate', wrap); au.removeEventListener('playing', onPlaying); au.removeEventListener('pause', onPause);
-      try { au.pause(); } catch (e) {} try { ac && ac.close().catch(() => {}); } catch (e) {} };
+    const el = cv.current, c = el.getContext('2d'), a = au.current, crest = new Image(); crest.src = 'tigers-stemma.png';
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.fonts && ['300', '500', '600'].forEach((w) => document.fonts.load(w + " 40px 'Inter Tight'").catch(() => {}));
+    let raf = 0;
+    const frame = () => {
+      const d = Math.min(2, devicePixelRatio || 1), W = el.clientWidth || innerWidth, H = el.clientHeight || innerHeight;
+      if (el.width !== Math.round(W * d) || el.height !== Math.round(H * d)) { el.width = Math.round(W * d); el.height = Math.round(H * d); }
+      c.setTransform(d, 0, 0, d, 0, 0);
+      if (a.currentTime >= INNO.end) a.currentTime = INNO.start;
+      INNO_SHOW(c, W, H, still ? 50 : a.currentTime || 10, crest);
+      raf = requestAnimationFrame(frame);
+    };
+    const playing = () => { setOn(true); setReady(true); }, paused = () => setOn(false);
+    a.addEventListener('playing', playing); a.addEventListener('pause', paused);
+    frame(); a.play().catch(() => {});
+    return () => { cancelAnimationFrame(raf); a.removeEventListener('playing', playing); a.removeEventListener('pause', paused); a.pause(); };
   }, []);
-  const left = useRef(false);
-  const enter = (e) => { e.stopPropagation(); if (!ready) { if (!lit) S0.current.tap && S0.current.tap(); return; } if (left.current) return; left.current = true; S0.current.fade && S0.current.fade(1400);
-    setPhase('go'); setTimeout(() => setPhase('go out'), 700); setTimeout(onDone, 1180); };
-  return html`<div class=${'in2 ' + (lit ? 'lit ' : 'dark ') + phase} role="dialog" aria-label="Ingresso Polisportiva Tigers" onClick=${() => S0.current.tap && S0.current.tap()}>
+  const start = () => { if (au.current.paused) au.current.play().catch(() => setReady(true)); };
+  const enter = (e) => { e.stopPropagation(); if (!ready) return start(); if (left.current) return; left.current = true; setPhase('go'); setTimeout(() => setPhase('go out'), 700); setTimeout(onDone, 1180); };
+  return html`<div class=${'in2 lit ' + phase} role="dialog" aria-label="Ingresso Polisportiva Tigers" onClick=${() => !ready && start()}>
     <canvas ref=${cv} class="in2-fx" aria-hidden="true"></canvas>
     <div class="in2-stage">
       <div class="in2-top"><div class="brand" style="font-size:26px;color:#fff">QUINT<span class="o"><img src="tigers-stemma.png" alt=""/></span></div>
-        <button class=${'in2-sound' + (on ? '' : ' off')} aria-pressed=${on} onClick=${(e) => { e.stopPropagation(); S0.current.toggle && S0.current.toggle(); }}><span class="in2-eq" ref=${eqRef} aria-hidden="true"><i></i><i></i><i></i><i></i></span>${on ? 'Audio acceso' : 'Audio spento'}</button></div>
-      <div class="in2-c">
-        <div class="in2-disc" ref=${disc}><img src="tigers-stemma.png" alt="Stemma Polisportiva Tigers"/></div>
-        <span class="in2-tag">Cinque in campo · tutti dalla stessa parte</span>
-        <h1 class="in2-h"><span>Forza</span><em>Tigers.</em></h1>
-      </div>
-      <div class="in2-bottom"><button class=${'in2-enter' + (ready ? ' ready' : lit ? ' warming' : ' off')} onClick=${enter} aria-label=${ready ? 'Entra' : 'Accendi il palazzetto'}>
-        <span class="in2-lab in2-lab-on" aria-hidden=${!ready}>Entra <${Icon} n="arrowR"/></span>
-        <span class="in2-lab in2-lab-off" aria-hidden=${ready}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 2.5v2M4.9 5.4l1.4 1.4M2.5 12h2M19.1 5.4l-1.4 1.4M21.5 12h-2"/><path d="M8 14a4 4 0 118 0c0 1.6-1 2.4-1.6 3.4-.3.5-.4 1-.4 1.6h-4c0-.6-.1-1.1-.4-1.6C9 16.4 8 15.6 8 14zM10 21.5h4"/></svg>Accendi il palazzetto</span></button></div>
+        <button class=${'in2-sound' + (on ? '' : ' off')} aria-pressed=${on} onClick=${(e) => { e.stopPropagation(); au.current.paused ? start() : au.current.pause(); }}><span class="in2-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>${on ? 'Audio acceso' : 'Audio spento'}</button></div>
+      <div class="in2-c"></div>
+      <div class="in2-bottom"><button class=${'in2-enter' + (ready ? ' ready' : ' off')} onClick=${enter}><span class="in2-lab">${ready ? html`Entra <${Icon} n="arrowR"/>` : 'Accendi il palazzetto'}</span></button></div>
     </div>
     <div class="in2-wipe" aria-hidden="true"><i></i><i></i><i></i></div>
-    <audio ref=${auRef} src=${INNO.src} preload="auto" playsinline></audio>
+    <audio ref=${au} src=${INNO.src} preload="auto" playsinline></audio>
   </div>`;
 }
 
