@@ -1275,6 +1275,15 @@ html.gaming,html.gaming body{overflow:hidden}
 body:has(.in2,.trailer,.scrim,.gameov,.onb)::before{display:none}
 .in2 .in2-h,.in2 .in2-tag{display:none}
 .in2 .brand{opacity:1}
+/* intro: scritte sotto la zona sfumata di iOS, fascia dell'orologio dello stesso colore della scena */
+.in2 .in2-stage{padding-top:calc(34px + env(safe-area-inset-top,0px))}
+body:has(.in2:not(.go))::before{display:block;background:var(--top,#08091A)}
+.in2[data-light] .brand{color:#0B1257!important}
+.in2[data-light] .in2-sound{color:#0B1257;border-color:rgba(11,18,87,.22);background:transparent}
+.in2[data-orange] .in2-enter.ready{background:#fff;color:#F04E23}
+.in2[data-orange] .in2-enter.off{color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.6) inset}
+.in2[data-orange] .in2-sound{color:#fff;border-color:rgba(255,255,255,.6)}
+.in2[data-light] .in2-enter.off{color:#0B1257;box-shadow:0 0 0 1px rgba(11,18,87,.3) inset}
 </style>
 <div id="app"></div>
 <script src="https://unpkg.com/htm@3.1.1/preact/standalone.umd.js"></script>
@@ -4236,6 +4245,7 @@ function INNO_SHOW(c, W, H, t, crest) {
     c.setLineDash([2 * (w + h) * io(p), 9999]); c.strokeRect(x, y, w, h); c.setLineDash([]); c.restore();
     seg(x, y + h / 2, x + w * io(p * 1.6 - .5), y + h / 2, a); ring(cx, y + h / 2, w * .17, a, PAPER, 1, io(p * 1.6 - .6)); };
 
+  let top = INK;
   fill(INK);
   if (t < 11.38) { /* attesa: una linea disegna il campo, poi lo stemma */
     court(t / 7, .22);
@@ -4266,12 +4276,12 @@ function INNO_SHOW(c, W, H, t, crest) {
     c.strokeStyle = OR; c.lineWidth = 2; c.beginPath(); for (let x = 0; x <= W; x += 4) { const env = Math.pow(Math.sin(Math.PI * x / W), 2), y = cy + Math.sin(x / 17 - t * 12) * env * U * (.04 + .15 * beat) * ease((t - 22.91) / .4); x ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke();
     label('Il coro'); line('Cantiamo', ty, U * .15, PAPER, 22.91, 300); line('forte.', ty + U * .15, U * .15, PAPER, 23.65);
   } else if (t < 25.83) { /* sipario arancione */
-    const h = H * io((t - 24.11) / .45); c.fillStyle = OR; c.fillRect(0, H - h, W, h);
+    const h = H * io((t - 24.11) / .45); if (h > H - 45) top = OR; c.fillStyle = OR; c.fillRect(0, H - h, W, h);
     badge(cx, cy - H * .04, U * .15, k01((t - 24.6) * 3));
     line('Siamo', ty - U * .06, U * .24, '#fff', 24.2, 300); line('i Tigers.', ty + U * .18, U * .24, '#fff', 24.5, 600);
   } else if (t < 28.95) { /* una sola luce */
-    const q = ease((t - 25.83) / .9), g = c.createLinearGradient(0, 0, 0, ty - U * .2); g.addColorStop(0, 'rgba(255,244,220,.28)'); g.addColorStop(1, 'rgba(255,244,220,.02)'); c.fillStyle = g; c.globalAlpha = q;
-    const sw = Math.sin((t - 25.83) * .9) * U * .06; c.beginPath(); c.moveTo(cx - 3, 0); c.lineTo(cx + 3, 0); c.lineTo(cx + sw + U * .34, ty - U * .3); c.lineTo(cx + sw - U * .34, ty - U * .3); c.fill(); c.globalAlpha = 1;
+    const q = ease((t - 25.83) / .9), g = c.createLinearGradient(0, H * .09, 0, ty - U * .2); g.addColorStop(0, 'rgba(255,244,220,.28)'); g.addColorStop(1, 'rgba(255,244,220,.02)'); c.fillStyle = g; c.globalAlpha = q;
+    const sw = Math.sin((t - 25.83) * .9) * U * .06; c.beginPath(); c.moveTo(cx - 3, H * .09); c.lineTo(cx + 3, H * .09); c.lineTo(cx + sw + U * .34, ty - U * .3); c.lineTo(cx + sw - U * .34, ty - U * .3); c.fill(); c.globalAlpha = 1;
     c.save(); c.translate(cx + sw, ty - U * .3); c.scale(1, .18); dot(0, 0, U * .34, '#FFF4DC', .12 * q); c.restore(); dot(cx + sw, ty - U * .315, U * .022, OR, q);
     label('Casa nostra'); line('Sotto le luci', ty, U * .13, PAPER, 25.83, 300); line('di Sordio.', ty + U * .15, U * .15, PAPER, 26.5);
   } else if (t < 32.95) { /* il tiro e il cronometro */
@@ -4283,7 +4293,7 @@ function INNO_SHOW(c, W, H, t, crest) {
     if (t > 32.6) { ring(L + U - M * 2, y0 + U * .16, U * .05 + H * ease((t - 32.6) / .35), 1, OR, 3); }
   } else if (t < 44.6) { /* il coro: una parola, tre colori */
     const hits = [33.01, 34.13, 34.81, 35.85, 36.85, 37.53, 38.55, 39.59, 40.27, 43.05]; let n = 0; while (n + 1 < hits.length && hits[n + 1] <= t) n++;
-    const t0 = hits[n] - .01, [bg, fg, ac] = [[OR, '#fff', INK], [INK, PAPER, OR], [PAPER, '#0B1257', OR]][n % 3]; fill(bg);
+    const t0 = hits[n] - .01, [bg, fg, ac] = [[OR, '#fff', INK], [INK, PAPER, OR], [PAPER, '#0B1257', OR]][n % 3]; fill(bg); top = bg;
     const size = U * .29, step = size * 1.02, y = H * .5;
     line('Tigers', y, size, fg, t0, n % 3 === 1 ? 300 : 600); dot(L + 6, y + size * .42, 5, ac); seg(L + 24, y + size * .42, L + 24 + (U - M * 2 - 24) * ease((t - t0) / .7), y + size * .42, .7, ac, 1.5);
     line(String(n + 1).padStart(2, '0'), y - step, 12, fg, t0, 500);
@@ -4293,6 +4303,7 @@ function INNO_SHOW(c, W, H, t, crest) {
   }
   if (t >= 11.38) { const p = k01((t - 11.38) / 33.2); seg(L, H - 112, L + U - M * 2, H - 112, .14, MUTE); seg(L, H - 112, L + (U - M * 2) * p, H - 112, .8, t >= 24.11 && t < 25.83 ? '#fff' : OR); }
   if ('letterSpacing' in c) c.letterSpacing = '0px';
+  return top;
 }
 function Intro({ onDone }) {
   const [ready, setReady] = useState(false), [on, setOn] = useState(false), [phase, setPhase] = useState('');
@@ -4301,19 +4312,22 @@ function Intro({ onDone }) {
     const el = cv.current, c = el.getContext('2d'), a = au.current, crest = new Image(); crest.src = 'tigers-stemma.png';
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     document.fonts && ['300', '500', '600'].forEach((w) => document.fonts.load(w + " 40px 'Inter Tight'").catch(() => {}));
-    let raf = 0;
+    let raf = 0, tint = '';
+    // fascia dell'orologio, barra di stato e scritte in alto seguono il colore della scena
+    const setTint = (col) => { if (col === tint) return; tint = col; document.documentElement.style.setProperty('--top', col); document.body.style.background = col;
+      const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = col; el.parentElement.toggleAttribute('data-light', col === '#F4F4F7'); el.parentElement.toggleAttribute('data-orange', col === '#F04E23'); };
     const frame = () => {
       const d = Math.min(2, devicePixelRatio || 1), W = el.clientWidth || innerWidth, H = el.clientHeight || innerHeight;
       if (el.width !== Math.round(W * d) || el.height !== Math.round(H * d)) { el.width = Math.round(W * d); el.height = Math.round(H * d); }
       c.setTransform(d, 0, 0, d, 0, 0);
       if (a.currentTime >= INNO.end) a.currentTime = INNO.start;
-      INNO_SHOW(c, W, H, still ? 50 : a.currentTime || 10, crest);
+      setTint(INNO_SHOW(c, W, H, still ? 50 : a.currentTime || 10, crest));
       raf = requestAnimationFrame(frame);
     };
     const playing = () => { setOn(true); setReady(true); }, paused = () => setOn(false);
     a.addEventListener('playing', playing); a.addEventListener('pause', paused);
     frame(); a.play().catch(() => {});
-    return () => { cancelAnimationFrame(raf); a.removeEventListener('playing', playing); a.removeEventListener('pause', paused); a.pause(); };
+    return () => { cancelAnimationFrame(raf); a.removeEventListener('playing', playing); a.removeEventListener('pause', paused); a.pause(); document.documentElement.style.removeProperty('--top'); document.body.style.background = ''; tintBar(); };
   }, []);
   const start = () => { if (au.current.paused) au.current.play().catch(() => setReady(true)); };
   const enter = (e) => { e.stopPropagation(); if (!ready) return start(); if (left.current) return; left.current = true; setPhase('go'); setTimeout(() => setPhase('go out'), 700); setTimeout(onDone, 1180); };
