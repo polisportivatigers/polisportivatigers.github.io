@@ -4314,7 +4314,7 @@ function Intro({ onDone }) {
     document.fonts && ['300', '500', '600'].forEach((w) => document.fonts.load(w + " 40px 'Inter Tight'").catch(() => {}));
     let raf = 0, tint = '';
     // fascia dell'orologio, barra di stato e scritte in alto seguono il colore della scena
-    const setTint = (col) => { if (col === tint) return; tint = col; document.documentElement.style.setProperty('--top', col); document.body.style.background = col;
+    const setTint = (col) => { if (col === tint || left.current) return; tint = col; document.documentElement.style.setProperty('--top', col); document.body.style.background = col;
       const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = col; el.parentElement.toggleAttribute('data-light', col === '#F4F4F7'); el.parentElement.toggleAttribute('data-orange', col === '#F04E23'); };
     const frame = () => {
       const d = Math.min(2, devicePixelRatio || 1), W = el.clientWidth || innerWidth, H = el.clientHeight || innerHeight;
@@ -4330,7 +4330,9 @@ function Intro({ onDone }) {
     return () => { cancelAnimationFrame(raf); a.removeEventListener('playing', playing); a.removeEventListener('pause', paused); a.pause(); document.documentElement.style.removeProperty('--top'); document.body.style.background = ''; tintBar(); };
   }, []);
   const start = () => { if (au.current.paused) au.current.play().catch(() => setReady(true)); };
-  const enter = (e) => { e.stopPropagation(); if (!ready) return start(); if (left.current) return; left.current = true; setPhase('go'); setTimeout(() => setPhase('go out'), 700); setTimeout(onDone, 1180); };
+  const enter = (e) => { e.stopPropagation(); if (!ready) return start(); if (left.current) return; left.current = true;
+    // la Home sotto torna subito ai suoi colori, prima che l'intro inizi a sfumare
+    document.documentElement.style.removeProperty('--top'); document.body.style.background = ''; tintBar(); setPhase('go'); setTimeout(() => setPhase('go out'), 700); setTimeout(onDone, 1180); };
   return html`<div class=${'in2 lit ' + phase} role="dialog" aria-label="Ingresso Polisportiva Tigers" onClick=${() => !ready && start()}>
     <canvas ref=${cv} class="in2-fx" aria-hidden="true"></canvas>
     <div class="in2-stage">
@@ -4973,7 +4975,11 @@ function App() {
   // la voce della pagina aperta resta sempre visibile al centro della barra
   useEffect(() => { const b = mbar.current; const on = b && b.querySelector('.on'); if (on) b.scrollTo({ left: on.offsetLeft - (b.clientWidth - on.offsetWidth) / 2, behavior: 'smooth' }); }, [loc.route]);
   useEffect(() => { window.__login = () => { setMenu(false); setLoginOpen(true); }; }, []);
-  const [intro, setIntro] = useState(() => { if (HIDDEN_ROUTES.some((r) => r[0] === parseHash().route)) return false; try { return !localStorage.getItem('quinto-intro-seen') && !sessionStorage.getItem('quinto-intro-seen'); } catch (e) { return true; } });
+  // l'intro compare al primo accesso di ogni giorno (non quando l'app si apre da una notifica)
+  const introDue = () => { if (HIDDEN_ROUTES.some((r) => r[0] === parseHash().route)) return false; try { return localStorage.getItem('quinto-intro-day') !== todayISO() && !sessionStorage.getItem('quinto-intro-seen'); } catch (e) { return false; } };
+  const [intro, setIntro] = useState(introDue);
+  // sul telefono l'app può restare aperta per giorni: si ricontrolla anche quando torna in primo piano
+  useEffect(() => { const f = () => { if (document.visibilityState === 'visible' && introDue()) setIntro(true); }; document.addEventListener('visibilitychange', f); return () => document.removeEventListener('visibilitychange', f); }, []);
   useEffect(() => { window.__showIntro = () => setIntro(true); let prev = parseHash().route; const f = () => { const nl = parseHash(); const ord = (r) => { const g = navOf(r); return g ? NAV.indexOf(g) * 10 + g.routes.indexOf(r) : 99; }; const a = ord(prev), b = ord(nl.route); const run = nl.route !== prev ? pageWipe(b >= a ? 1 : -1) : null; prev = nl.route; setLoc(nl); setMenu(false); pageTop(false); if (run) requestAnimationFrame(run); }; addEventListener('hashchange', f); return () => removeEventListener('hashchange', f); }, []);
   const [onbClosed, setOnbClosed] = useState(() => { try { return !!localStorage.getItem('quinto-onb-later'); } catch (e) { return false; } });
   const onb = !intro && !onbClosed && s.phase !== 'loading' && pushSupported() && !pushLocal().chose && pubRoster().length > 0 && !HIDDEN_ROUTES.some((r) => r[0] === loc.route);
@@ -5012,7 +5018,7 @@ function App() {
     ${loginOpen && html`<${LoginModal} onClose=${() => setLoginOpen(false)}/>`}
     ${trailerId && html`<${Trailer} id=${trailerId} onClose=${() => setTrailerId(null)}/>`}
     ${onb && html`<${Onboarding} onDone=${() => setOnbClosed(true)}/>`}
-    ${intro && html`<${Intro} onDone=${() => { setIntro(false); try { localStorage.setItem('quinto-intro-seen', '1'); } catch (e) {} }}/>`}
+    ${intro && html`<${Intro} onDone=${() => { setIntro(false); try { localStorage.setItem('quinto-intro-day', todayISO()); } catch (e) {} }}/>`}
     <${Toaster}/>
   </div>`;
 }
