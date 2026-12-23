@@ -1221,6 +1221,41 @@ html.gaming,html.gaming body{overflow:hidden}
 .onb-go{height:52px;border-radius:26px;border:0;background:var(--fiamma);color:#fff;font:500 16px 'Inter Tight',sans-serif;cursor:pointer}
 .onb-back,.onb-later{background:none;border:0;color:var(--muted);font:500 14px 'Inter Tight',sans-serif;padding:12px;cursor:pointer}
 .onb-later{margin-top:18px;justify-self:center}
+
+/* STILE HOME SU TUTTE LE PAGINE (trailer, intro e minigioco restano col loro stile) */
+.main,.side,.scrim{--f-display:'Inter Tight','Barlow',system-ui,sans-serif;--f-body:'Inter Tight','Barlow',system-ui,sans-serif;--f-data:'Inter Tight','Barlow',system-ui,sans-serif;font-family:var(--f-body);font-feature-settings:"tnum"}
+:is(.main,.scrim) :is(h1,h2,h3,h4){text-transform:none;font-weight:500;letter-spacing:-.02em;line-height:1.1}
+.main h1{font-size:clamp(30px,8vw,40px);letter-spacing:-.025em}
+.main h2{font-size:24px}.main h3{font-size:19px}
+.main .phead .lead{font-size:14px;color:var(--muted)}
+:is(.main,.scrim) .eyebrow{font-weight:500;font-size:11px;letter-spacing:.14em;color:var(--fiamma)}
+.main .eyebrow svg{display:none}
+.main .card:not(.dark){background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;padding:22px 0}
+.main .card.dark{border-radius:20px;box-shadow:none}
+.main .tablewrap{border-width:1px 0;border-radius:0;background:transparent}
+.main .tablewrap th{background:transparent}
+:is(.main,.scrim) :is(th,.field>span,.kv>span,.kpi span){font-weight:500;letter-spacing:.14em}
+:is(.main,.scrim) .btn{text-transform:none;letter-spacing:0;font-weight:500;font-size:14px;border-radius:24px;padding:11px 18px}
+:is(.main,.scrim) .btn.sm{font-size:13px;padding:7px 12px}
+:is(.main,.scrim) .iconbtn{border-radius:50%}
+:is(.main,.scrim) .pill{text-transform:none;letter-spacing:0;font-weight:500}
+:is(.main,.scrim) .seg{border-radius:24px}
+:is(.main,.scrim) .seg button{text-transform:none;letter-spacing:0;font-weight:500;border-radius:20px}
+:is(.main,.scrim) .tabs button{text-transform:none;letter-spacing:0;font-weight:500;border-bottom-width:1px}
+.main .subnav{gap:4px}
+.main .subnav a{background:transparent;text-transform:none;letter-spacing:0;font-weight:500}
+.main .subnav a.on{background:var(--fg);color:var(--bg)}
+:is(.main,.scrim) :is(input,select,textarea){border-width:1px;border-radius:14px;background:transparent}
+.main :is(.team,.nick,.bet-title,.bet-h,.ntf-t,.bet-sl>b,.mvp-win b,.pres-b button){text-transform:none;font-weight:500;letter-spacing:-.01em}
+.scrim .bet-sl>b{text-transform:none;font-weight:500}
+.main :is(.bet-day,.bet-more){text-transform:none;letter-spacing:0;font-weight:500}
+.main :is(.bet-pick,.bet-wallet){background:transparent}
+.main .bet-wallet{background:var(--line)}.main .bet-wallet>div{background:var(--bg)}
+.main :is(.bet-wallet b,.bet-pick b,.bigscore,.pos,.kpi b,.counter,.bet-cr){font-weight:300;letter-spacing:-.03em}
+.main .eyebrow .graffi{display:none}
+.main :is(.kpi,.callout:not(.warn)){background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;padding-inline:0}
+.main .team{font-size:15px;line-height:1.25;overflow-wrap:normal}
+.main .helpgoal{text-transform:none;letter-spacing:0;font-weight:500;border-radius:28px;box-shadow:none}
 </style>
 <div id="app"></div>
 <script src="https://unpkg.com/htm@3.1.1/preact/standalone.umd.js"></script>
