@@ -18,7 +18,8 @@
 <style>:root{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
-<style id="app-css">/* Layout: spogliatoio a due zone — barra laterale blu (navigazione) + campo chiaro; su telefono barra in basso e menu a tutta pagina. */
+<style id="app-css">@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&display=swap');
+/* Layout: spogliatoio a due zone — barra laterale blu (navigazione) + campo chiaro; su telefono barra in basso e menu a tutta pagina. */
 :root{
   --blu:#0B1257; --notte:#060A33; --fiamma:#F04E23; --gesso:#FFFFFF;
   --vittoria:#1E9E66; --pari:#8A90AE; --sconfitta:#C42840; --giallo:#F5C518;
@@ -1171,6 +1172,55 @@ html.gaming,html.gaming body{overflow:hidden}
 .bet-day.on{background:var(--fg);border-color:var(--fg);color:var(--bg)}
 .bet-match.us{border-color:color-mix(in srgb,var(--fiamma) 45%,var(--line))}
 .bet-more{justify-self:start;background:none;border:0;padding:4px 0;color:var(--fiamma);font:700 13px var(--f-data);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+
+/* HOME MINIMAL */
+.h2{gap:0;max-width:560px;font-family:'Inter Tight',var(--f-body);font-feature-settings:"tnum";-webkit-font-smoothing:antialiased}
+.h2-lab{font:500 11px 'Inter Tight',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.h2-lab b{color:var(--fiamma);font-weight:500}
+.h2-next{padding:26px 0 8px}
+.h2-next h1{font:500 clamp(30px,9vw,40px)/1.05 'Inter Tight',sans-serif;letter-spacing:-.025em;margin:10px 0 8px;color:var(--fg);text-transform:none}
+.h2-sub{margin:0;font:400 14px/1.45 'Inter Tight',sans-serif;color:var(--muted)}
+.h2-count{display:flex;align-items:flex-end;gap:18px;margin:30px 0 26px;color:var(--fg)}
+.h2-count div{display:grid;gap:4px}.h2-count b{font:300 52px/.9 'Inter Tight',sans-serif;letter-spacing:-.04em}
+.h2-count small{font:500 10px 'Inter Tight',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.h2-count i{width:1px;height:40px;background:var(--line);align-self:center}
+.h2-pres{display:flex;gap:10px;margin-top:6px}
+.h2-pres button{flex:1;height:48px;border-radius:24px;font:500 14px 'Inter Tight',sans-serif;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer}
+.h2-pres button.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.h2 > .card{margin-top:22px}
+.h2-list{margin-top:30px;border-top:1px solid var(--line);display:grid}
+.h2-row{display:flex;align-items:center;gap:14px;padding:17px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--fg);text-align:left;cursor:pointer;font:inherit;width:100%}
+.h2-row .h2-lab{width:92px;flex:none}
+.h2-v{flex:1;min-width:0;font:500 15px 'Inter Tight',sans-serif;letter-spacing:-.01em}
+.h2-v small{display:block;font:400 12.5px 'Inter Tight',sans-serif;color:var(--muted);margin-top:2px;letter-spacing:0}
+.h2-n{font:300 26px 'Inter Tight',sans-serif;letter-spacing:-.03em}
+.h2-chev{color:var(--muted);font-size:20px}
+.h2-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;vertical-align:1px;background:var(--pari)}.h2-dot.V{background:var(--vittoria)}.h2-dot.P{background:var(--sconfitta)}
+.h2-odds{display:flex;gap:14px;font-weight:400}.h2-v .h2-odds small{display:inline;margin-top:0;color:var(--muted);font-size:11px;margin-right:4px}.h2-odds .hi{color:var(--fiamma);font-weight:600}
+.h2-live{display:inline-flex;align-items:center;gap:8px;font:500 11px 'Inter Tight',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--fiamma)}
+.h2-live i{width:6px;height:6px;border-radius:50%;background:var(--fiamma);box-shadow:0 0 0 4px rgba(240,78,35,.18)}
+.h2-vs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin:30px 0 12px;color:var(--fg)}
+.h2-vs>div{display:grid;justify-items:center;gap:10px;font:500 13px/1.25 'Inter Tight',sans-serif;color:var(--muted)}
+.h2-vs>b{font:300 58px/1 'Inter Tight',sans-serif;letter-spacing:-.05em}
+.h2.md .h2-pres{margin-top:22px}
+@media (max-width:900px){
+  .mbar.five{margin:6px 16px calc(10px + env(safe-area-inset-bottom,0px));border-radius:30px;padding:6px!important;border:0;background:var(--surface);box-shadow:0 10px 30px -12px rgba(11,18,87,.35),0 0 0 1px var(--line);gap:4px;justify-content:space-between}
+  .mbar.five a{flex:0 0 auto!important;min-width:44px!important;height:44px;border-radius:22px;padding:0 12px!important;display:flex!important;align-items:center;justify-content:center;gap:7px!important;color:var(--muted);font:500 13px 'Inter Tight',sans-serif!important;letter-spacing:0;text-transform:none;font-size:0!important}
+  .mbar.five a svg{width:21px;height:21px}
+  .mbar.five a.on{background:var(--fg);color:var(--bg);font-size:13px!important;padding:0 16px!important}
+}
+/* PRIMO AVVIO */
+.onb{position:fixed;inset:0;z-index:80;background:var(--bg);overflow-y:auto;font-family:'Inter Tight',var(--f-body);height:var(--appH,100%)}
+.onb-in{max-width:520px;margin:0 auto;padding:calc(56px + env(safe-area-inset-top,0px)) 24px calc(32px + env(safe-area-inset-bottom,0px));display:grid;gap:0}
+.onb h1{font:500 clamp(34px,10vw,44px)/1.05 'Inter Tight',sans-serif;letter-spacing:-.03em;margin:14px 0 10px;color:var(--fg);text-transform:none}
+.onb-names{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:28px}
+.onb-names button{display:flex;align-items:center;gap:10px;height:52px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:transparent;color:var(--fg);font:500 15px 'Inter Tight',sans-serif;text-align:left;cursor:pointer}
+.onb-names button span{width:22px;color:var(--muted);font-weight:400;font-feature-settings:"tnum"}
+.onb-names .fan{grid-column:1/-1;justify-content:center;background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.onb-act{display:grid;gap:10px;margin-top:34px}
+.onb-go{height:52px;border-radius:26px;border:0;background:var(--fiamma);color:#fff;font:500 16px 'Inter Tight',sans-serif;cursor:pointer}
+.onb-back,.onb-later{background:none;border:0;color:var(--muted);font:500 14px 'Inter Tight',sans-serif;padding:12px;cursor:pointer}
+.onb-later{margin-top:18px;justify-self:center}
 </style>
 <div id="app"></div>
 <script src="https://unpkg.com/htm@3.1.1/preact/standalone.umd.js"></script>
@@ -1752,74 +1802,52 @@ function Stripes({ seed = 7, count = 14, alpha = .1 }) {
 /* ===== QUINTO · panoramica, squadra, valutazioni, calendario ===== */
 
 /* ---------- PANORAMICA ---------- */
+/* Home minimal: prima la prossima partita, poi un elenco pulito. Il giorno della partita l'app passa al tema scuro. */
+const townOf = (v) => { const m = String(v || '').match(/\d{5}\s+(.+?)(\s+[A-Za-z]{2})?$/); return m ? m[1] : v || ''; };
+function useNow(ms) { const [n, setN] = useState(Date.now()); useEffect(() => { const t = setInterval(() => setN(Date.now()), ms); return () => clearInterval(t); }, []); return n; }
 function Home({ go }) {
   useStore();
-  const p = profile();
-  const rows = standingsRows();
-  const us = rows.find((r) => isTigers(r.name));
+  const now = useNow(30000);
+  const rows = standingsRows(), us = rows.find((r) => isTigers(r.name));
   const nm = nextMatch(), lp = lastPlayed(), nt = nextTraining();
-  const played = matchList().filter((m) => m.status === 'played');
-  const form = played.slice(-5).map(resultOf);
-  const total = matchList().filter((m) => m.phase === 'Girone' || !m.phase).length;
-  return html`<div class="page">
-    <${ReadOnly}/>
-    <section class="hero">
-      <${Stripes} seed=${7} count=${16}/>
-      <div class="stack" style="gap:14px">
-        <span class="eyebrow">${p.committee} · ${p.season} · ${p.category}</span>
-        <h1>Una squadra.<br/><em>Una fede.</em></h1>
-        <div class="hero-stats">
-          <div class="hstat"><b>${us ? us.position + 'º' : '—'}</b><span>Posizione CSI</span></div>
-          <div class="hstat"><b>${us ? us.points : '—'}</b><span>Punti</span></div>
-          <div class="hstat"><b>${played.length}/${total}</b><span>Gare giocate</span></div>
-          <div class="hstat"><b>${us ? (us.gf - us.ga > 0 ? '+' : '') + (us.gf - us.ga) : '—'}</b><span>Diff. reti</span></div>
-        </div>
-      </div>
-      <div class="row" style="align-self:end"><button class="btn line" style="color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.3)" onClick=${() => go('classifica')}>Classifica <${Icon} n="arrowR"/></button></div>
-    </section>
-    <${NotifyCard}/>
-
-    <div class="grid g-7-5">
-      <article class="card match">
-        <div class="card-h"><span class="eyebrow">Prossima sfida</span>${nm && html`<span class=${'pill ' + (nm.home ? 'blue' : 'fire')}>${nm.home ? 'In casa' : 'Trasferta'}</span>`}</div>
-        ${nm ? html`
-          <div class="vs">
-            <div class="team"><${Crest} name=${nm.home ? TEAM_CSI : nm.opponent}/>${nm.home ? 'Tigers' : nm.opponent}</div>
-            <div class="when"><b>${nm.time || '--:--'}</b><small>${fmtDate(nm.date, { long: true })}</small></div>
-            <div class="team"><${Crest} name=${nm.home ? nm.opponent : TEAM_CSI}/>${nm.home ? nm.opponent : 'Tigers'}</div>
-          </div>
-          <div class="place"><${Icon} n="pin"/>${nm.venue || 'Campo da definire'}</div>
-          <div class="row between"><${NavLinks} venue=${nm.venue}/><span class="muted small">${nm.round}</span></div>
-          <div class="row"><button class="btn fire" onClick=${() => go('partita', nm.id)}><${Icon} n="whistle"/>Centro partita</button><button class="btn line" onClick=${() => go('avversari', nm.opponent)}><${Icon} n="target"/>Studia ${nm.opponent}</button></div>
-        ` : html`<${Empty} title="Nessuna gara in programma">La prossima partita comparirà qui appena inserita nel calendario.</${Empty}>`}
-      </article>
-      <div class="stack" style="gap:16px">
-        <article class="card">
-          <div class="card-h"><span class="eyebrow">Allenamento</span><button class="btn ghost sm" onClick=${() => go('allenamenti')}>Tutte <${Icon} n="arrowR"/></button></div>
-          ${nt ? html`<div class="stack" style="gap:8px"><h3>${nt.title || 'Allenamento Tigers'}</h3>
-            <div class="muted">${cap(fmtDate(nt.date, { long: true }))} · ${nt.time} · ${nt.duration} min</div>
-            ${nt.objective && html`<p class="small note-line">${nt.objective}</p>`}
-            <div><button class="btn line sm" onClick=${() => go('allenamenti', nt.id)}>Apri la seduta</button></div></div>`
-          : html`<p class="muted">Nessuna seduta pianificata.</p>`}
-        </article>
-        <article class="card">
-          <div class="card-h"><span class="eyebrow">Ultimo risultato</span><button class="btn ghost sm" onClick=${() => go('calendario')}>Risultati <${Icon} n="arrowR"/></button></div>
-          ${lp ? html`<div class="row between" style="align-items:end">
-              <div><div class="bigscore">${lp.home ? lp.ourScore : lp.theirScore}–${lp.home ? lp.theirScore : lp.ourScore}</div><div class="muted small">${lp.home ? 'Tigers – ' + lp.opponent : lp.opponent + ' – Tigers'} · ${fmtDate(lp.date)}</div></div>
-              <div class="stack" style="gap:4px;justify-items:end"><span class="eyebrow" style="color:var(--muted)">Forma</span><div class="row" style="gap:4px">${form.map((r) => html`<span class=${'res ' + r} title=${{ V: 'Vittoria', N: 'Pareggio', P: 'Sconfitta' }[r]}>${r}</span>`)}</div></div>
-            </div>` : html`<p class="muted">Nessun risultato ancora.</p>`}
-        </article>
-      </div>
-    </div>
-
-    <div class="grid g3">
-      <article class="card dark" style="position:relative;overflow:hidden">
-        <div class="stack"><span class="eyebrow" style="color:#FF8A66">Polisportiva Tigers</span><h2>Forza Tigers.</h2>
-          <div><button class="btn line sm" style="color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.3)" onClick=${() => window.__showIntro && window.__showIntro()}><${Icon} n="play"/>Rivedi l’intro</button></div></div>
-      </article>
-      <button class="card" style="text-align:left;cursor:pointer" onClick=${() => go('avversari')}><div class="stack"><span class="eyebrow">Scouting</span><h3>Conosci l’avversario</h3><p class="muted">Confronto con i Tigers sui risultati del girone, con valutazione e affidabilità.</p></div></button>
-      <button class="card" style="text-align:left;cursor:pointer" onClick=${() => go('davide')}><div class="stack"><span class="eyebrow">Area Davide</span><h3>Le idee diventano gioco</h3><p class="muted">Lavagna tattica, schemi salvati, generatore di formazioni ed esercizi UEFA.</p></div></button>
-    </div>
+  const matchday = !!nm && nm.date === todayISO();
+  const loc = pushLocal(), me = pubRoster().find((x) => x.id === loc.player);
+  const [ans, setAns] = useState(() => (nm && loc.answers && loc.answers[nm.id]) || '');
+  const [bet, setBet] = useState(() => betSaved());
+  useEffect(() => { pushApi('/bet/board').then((b) => { betKeep({ board: b, at: Date.now() }); setBet(betSaved()); }).catch(() => {}); }, []);
+  // il giorno della partita tutta l'app diventa scura; uscendo dalla Home torna il tema scelto
+  useEffect(() => { if (!matchday) return; const r = document.documentElement, prev = r.getAttribute('data-theme'); r.setAttribute('data-theme', 'dark'); return () => (prev ? r.setAttribute('data-theme', prev) : r.removeAttribute('data-theme')); }, [matchday]);
+  const answer = async (a) => { try { await sendPresence(nm, a); setAns(a); } catch (e) { /* sendPresence avvisa già */ } };
+  const left = nm ? Math.max(0, new Date(nm.date + 'T' + (nm.time || '21:00') + ':00') - now) : 0;
+  const cd = [[Math.floor(left / 864e5), 'Giorni'], [Math.floor(left / 36e5) % 24, 'Ore'], [Math.floor(left / 6e4) % 60, 'Minuti']];
+  const bm = bet.board && bet.board.matches && bet.board.matches.find((m) => m.tigers), credits = bet.me && bet.me.wallet && bet.me.wallet.credits;
+  const r = lp && resultOf(lp);
+  const row = (k, to, v, sub, n, cls) => html`<button class=${'h2-row ' + (cls || '')} onClick=${() => go(to)}><span class="h2-lab">${k}</span><span class="h2-v">${v}${sub && html`<small>${sub}</small>`}</span>${n != null ? html`<span class="h2-n">${n}</span>` : html`<span class="h2-chev" aria-hidden="true">›</span>`}</button>`;
+  const presence = nm && me && html`<div class="h2-pres"><button class=${ans === 'yes' ? 'on' : ''} aria-pressed=${ans === 'yes'} onClick=${() => answer('yes')}>Ci sono</button><button class=${ans === 'no' ? 'on' : ''} aria-pressed=${ans === 'no'} onClick=${() => answer('no')}>Non ci sono</button></div>`;
+  const pushOk = pushSupported() && loc.on && loc.chose && Notification.permission === 'granted';
+  return html`<div class=${'page h2' + (matchday ? ' md' : '')}>
+    ${!nm ? html`<section class="h2-next"><span class="h2-lab">Prossima</span><h1>Nessuna partita in calendario</h1></section>`
+    : matchday ? html`<section class="h2-next" style="text-align:center">
+        <span class="h2-live"><i></i>Oggi si gioca</span>
+        <div class="h2-vs"><div><${Crest} name=${nm.home ? TEAM_CSI : nm.opponent}/><span>${nm.home ? 'Tigers' : short(nm.opponent)}</span></div><b>${nm.time || '--:--'}</b><div><${Crest} name=${nm.home ? nm.opponent : TEAM_CSI}/><span>${nm.home ? short(nm.opponent) : 'Tigers'}</span></div></div>
+        <p class="h2-sub">${[nm.meeting && 'Ritrovo ' + nm.meeting, townOf(nm.venue), nm.kit].filter(Boolean).join(' · ')}</p>
+        ${presence}
+      </section>`
+    : html`<section class="h2-next">
+        <span class="h2-lab"><b>Prossima</b> · ${nm.round || ''} · ${nm.home ? 'in casa' : 'trasferta'}</span>
+        <h1>${nm.home ? 'Tigers – ' + short(nm.opponent) : short(nm.opponent)}</h1>
+        <p class="h2-sub">${cap(fmtDate(nm.date, { long: true }))}${nm.time ? ', ' + nm.time : ''}${nm.venue ? ' · ' + townOf(nm.venue) : ''}</p>
+        <div class="h2-count" role="timer" aria-label=${`Mancano ${cd[0][0]} giorni, ${cd[1][0]} ore e ${cd[2][0]} minuti`}>${cd.map(([v, l], i) => html`${i ? html`<i></i>` : ''}<div><b>${String(v).padStart(2, '0')}</b><small>${l}</small></div>`)}</div>
+        ${presence}
+      </section>`}
+    ${!pushOk && html`<${NotifyCard}/>`}
+    <nav class="h2-list" aria-label="In breve">
+      ${matchday && nm && hasTrailer(nm.id) && html`<button class="h2-row" onClick=${() => window.__trailer && window.__trailer(nm.id)}><span class="h2-lab">Trailer</span><span class="h2-v">Guarda il video della partita</span><span class="h2-chev" aria-hidden="true">›</span></button>`}
+      ${lp && row('Ultima', 'calendario', html`<span class=${'h2-dot ' + r}></span>${{ V: 'Vittoria', N: 'Pareggio', P: 'Sconfitta' }[r]} ${lp.home ? 'con' : 'a'} ${short(lp.opponent)}`, `${lp.round || ''} · ${fmtDate(lp.date)}`, `${lp.ourScore}–${lp.theirScore}`)}
+      ${us && row('Classifica', 'classifica', `${us.points} punti`, rows[0] && !isTigers(rows[0].name) ? `${rows[0].points - us.points} dalla vetta` : 'In testa', us.position + '°')}
+      ${bm && row('Quinto Bet', 'scommesse', html`<span class="h2-odds">${bm.markets[0].picks.map((p) => html`<span class=${/Tigers/.test(p.label) ? 'hi' : ''}><small>${p.pick}</small>${fmtOdds(p.odds)}</span>`)}</span>`, matchday ? 'Giocate aperte fino alle ' + (nm.time || '') : credits != null ? credits + ' crediti' : 'Gioca con i crediti finti')}
+      ${nt && row('Allenamento', 'allenamenti', cap(fmtDate(nt.date, { long: true })) + (nt.time ? ', ' + nt.time : ''), nt.title || '')}
+    </nav>
     ${S.canWrite && html`<${Alerts} go=${go}/>`}
   </div>`;
 }
@@ -3068,6 +3096,26 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('mess
   if (d.updated && performance.now() < 15000) location.reload();
   if (d.fresh === '/csi.json' || (typeof d.fresh === 'string' && d.fresh.endsWith('/csi.json'))) loadCsi(); });
 
+/* primo avvio su un telefono nuovo: chi sei e notifiche, prima di entrare nell'app */
+function Onboarding({ onDone }) {
+  useStore();
+  const roster = pubRoster(), [who, setWho] = useState(null), [busy, setBusy] = useState(false);
+  const go = async () => {
+    setBusy(true); pushSave({ ...pushLocal(), player: who, chose: true });
+    try { const ok = await enablePush(); toast(ok ? (who ? 'Ciao ' + (roster.find((x) => x.id === who)?.name || '') + '! Riceverai convocazioni e richieste del mister' : 'Notifiche attive') : 'Notifiche non permesse su questo telefono', !ok); }
+    catch (e) { toast('Attivazione non riuscita: riprova dalla Home', true); }
+    setBusy(false); onDone();
+  };
+  return html`<div class="onb" role="dialog" aria-modal="true" aria-labelledby="onb-t">
+    <div class="onb-in">
+      <span class="h2-lab"><b>Benvenuto</b> · Polisportiva Tigers</span>
+      <h1 id="onb-t">${who === null ? 'Chi sei?' : who ? 'Ciao ' + (roster.find((x) => x.id === who)?.name || '') + '.' : 'Ciao tifoso.'}</h1>
+      <p class="h2-sub">${who === null ? 'Scegli il tuo nome per ricevere convocazioni e richieste del mister.' : who ? 'Attiva le notifiche: convocazioni, presenze e messaggi del mister arrivano qui.' : 'Attiva le notifiche: promemoria delle partite e risultati in diretta.'}</p>
+      ${who === null ? html`<div class="onb-names">${roster.map((p) => html`<button onClick=${() => setWho(p.id)}><span>${p.number ?? '–'}</span>${p.name}</button>`)}<button class="fan" onClick=${() => setWho('')}>Sono un tifoso</button></div>`
+      : html`<div class="onb-act"><button class="onb-go" disabled=${busy} onClick=${go}>${busy ? 'Un attimo…' : 'Attiva notifiche'}</button><button class="onb-back" disabled=${busy} onClick=${() => setWho(null)}>Cambia</button></div>`}
+      <button class="onb-later" onClick=${() => { try { localStorage.setItem('quinto-onb-later', '1'); } catch (e) {} onDone(); }}>Più tardi</button>
+    </div></div>`;
+}
 const pubRoster = () => (S.club.pubroster && S.club.pubroster.players) || [];
 const rosterName = (id) => { const p = S.players[id]; if (p) return pName(p); const r = pubRoster().find((x) => x.id === id); return r ? r.name : ''; };
 const matchTitle = (m) => (m.home ? `Tigers – ${short(m.opponent)}` : `${short(m.opponent)} – Tigers`);
@@ -3100,6 +3148,10 @@ function NotifyCard({ compact }) {
 }
 
 /* ---------- Presenze: risposta del giocatore ---------- */
+async function sendPresence(m, a) {
+  try { const sub = await currentSub(); if (!sub) throw new Error('nosub'); await pushApi('/presence', { endpoint: sub.endpoint, match: m.id, answer: a }); const l = pushLocal(); pushSave({ ...l, answers: { ...(l.answers || {}), [m.id]: a } }); toast(a === 'yes' ? 'Presenza confermata' : 'Assenza segnata'); }
+  catch (e) { toast('Risposta non inviata: attiva le notifiche e scegli il tuo nome in Home', true); throw e; }
+}
 function Presenze({ go, arg }) {
   useStore();
   const m = S.matches[arg] || nextMatch();
@@ -3108,11 +3160,7 @@ function Presenze({ go, arg }) {
   const [done, setDone] = useState(() => (m && loc.answers && loc.answers[m.id]) || '');
   if (!m) return html`<div class="page"><${PageHead} eyebrow="Presenze" title="Nessuna partita in arrivo."/></div>`;
   const me = pubRoster().find((x) => x.id === loc.player);
-  const answer = async (a) => {
-    setBusy(true);
-    try { const sub = await currentSub(); if (!sub) throw new Error('nosub'); await pushApi('/presence', { endpoint: sub.endpoint, match: m.id, answer: a }); const l = pushLocal(); pushSave({ ...l, answers: { ...(l.answers || {}), [m.id]: a } }); setDone(a); toast(a === 'yes' ? 'Presenza confermata' : 'Assenza segnata'); }
-    catch (e) { toast('Risposta non inviata: attiva le notifiche e scegli il tuo nome in Panoramica', true); } finally { setBusy(false); }
-  };
+  const answer = async (a) => { setBusy(true); try { await sendPresence(m, a); setDone(a); } catch (e) { /* già segnalato */ } finally { setBusy(false); } };
   return html`<div class="page">
     <${PageHead} eyebrow="Presenze" title=${me ? `Ci sei, ${me.name}?` : 'Ci sei?'} lead=${matchTitle(m) + ' · ' + matchWhen(m)}/>
     ${!me && html`<${NotifyCard}/>`}
@@ -4890,6 +4938,8 @@ function App() {
   useEffect(() => { window.__login = () => { setMenu(false); setLoginOpen(true); }; }, []);
   const [intro, setIntro] = useState(() => { if (HIDDEN_ROUTES.some((r) => r[0] === parseHash().route)) return false; try { return !localStorage.getItem('quinto-intro-seen') && !sessionStorage.getItem('quinto-intro-seen'); } catch (e) { return true; } });
   useEffect(() => { window.__showIntro = () => setIntro(true); let prev = parseHash().route; const f = () => { const nl = parseHash(); const ord = (r) => { const g = navOf(r); return g ? NAV.indexOf(g) * 10 + g.routes.indexOf(r) : 99; }; const a = ord(prev), b = ord(nl.route); const run = nl.route !== prev ? pageWipe(b >= a ? 1 : -1) : null; prev = nl.route; setLoc(nl); setMenu(false); pageTop(false); if (run) requestAnimationFrame(run); }; addEventListener('hashchange', f); return () => removeEventListener('hashchange', f); }, []);
+  const [onbClosed, setOnbClosed] = useState(() => { try { return !!localStorage.getItem('quinto-onb-later'); } catch (e) { return false; } });
+  const onb = !intro && !onbClosed && s.phase !== 'loading' && pushSupported() && !pushLocal().chose && pubRoster().length > 0 && !HIDDEN_ROUTES.some((r) => r[0] === loc.route);
   const go = (route, arg) => { const h = '#' + route + (arg ? '~' + encodeURIComponent(arg) : ''); if (location.hash === h) { setLoc(parseHash()); } else location.hash = h; };
   const R = ALL_ROUTES().find((r) => r[0] === loc.route);
   const View = R[3];
@@ -4924,6 +4974,7 @@ function App() {
     </nav>
     ${loginOpen && html`<${LoginModal} onClose=${() => setLoginOpen(false)}/>`}
     ${trailerId && html`<${Trailer} id=${trailerId} onClose=${() => setTrailerId(null)}/>`}
+    ${onb && html`<${Onboarding} onDone=${() => setOnbClosed(true)}/>`}
     ${intro && html`<${Intro} onDone=${() => { setIntro(false); try { localStorage.setItem('quinto-intro-seen', '1'); } catch (e) {} }}/>`}
     <${Toaster}/>
   </div>`;
