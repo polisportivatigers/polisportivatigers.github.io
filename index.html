@@ -4795,7 +4795,7 @@ function Impostazioni() {
   const up = (k, v) => { setF({ ...f, [k]: v }); setDirty(true); };
   const exportAll = async () => { const data = { quinto: 2, exportedAt: new Date().toISOString(), ...Object.fromEntries(COLLS_PUBLIC.concat(COLLS_STAFF).map((c) => [c, S[c]])) }; await saveFile(`quinto-backup-${todayISO()}.json`, JSON.stringify(data, null, 1)); };
   return html`<div class="page">
-    <${PageHead} eyebrow="Impostazioni" title="Facciamola vostra." lead="Dati della squadra, accessi, backup e guida."/>
+    <${PageHead} eyebrow="Impostazioni" title="Facciamola vostra." lead="Dati della squadra, accessi, backup e guida."><button class="btn line" onClick=${() => window.__showIntro && window.__showIntro()}><${Icon} n="play"/>Rivedi l’intro</button></${PageHead}>
     <div class="grid g2" style="align-items:start">
       <${PushStaff}/>
       <article class="card form"><span class="eyebrow">Identità della squadra</span>
